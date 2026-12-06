@@ -1,8 +1,9 @@
 'use client'
 
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
-  MapPin, Phone, Navigation, Database, MessageCircle
+  MapPin, Phone, Navigation, Database, MessageCircle, Star, Globe
 } from 'lucide-react'
 import type { NearbyPlace } from '@/store/app'
 
@@ -11,9 +12,20 @@ interface Props {
   index?: number
 }
 
+function externalUrl(url: string): string {
+  if (!url) return ''
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`
+}
+
 export function NearbyPlaceCard({ place, index = 0 }: Props) {
-  const mapsHref = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`
+  const [imageFailed, setImageFailed] = useState(false)
+  const isGoogle = place.source === 'google'
+  const mapsHref =
+    place.googleMapsUri ||
+    `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`
+  const websiteHref = externalUrl(place.website)
   const whatsappHref = place.whatsapp ? `https://wa.me/${place.whatsapp}` : ''
+  const showPhoto = Boolean(place.imageUrl) && !imageFailed
 
   return (
     <div
@@ -30,13 +42,28 @@ export function NearbyPlaceCard({ place, index = 0 }: Props) {
           background: `linear-gradient(135deg, ${place.imageColor} 0%, ${place.imageColor}dd 100%)`
         }}
       >
-        <div className="text-3xl sm:text-4xl drop-shadow-md group-hover:scale-110 transition-transform duration-300">
-          {place.emoji}
-        </div>
+        {showPhoto ? (
+          <img
+            src={place.imageUrl as string}
+            alt={place.name}
+            className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div className="text-3xl sm:text-4xl drop-shadow-md group-hover:scale-110 transition-transform duration-300">
+            {place.emoji}
+          </div>
+        )}
         {/* Source badge */}
         <div className="absolute top-1.5 left-1.5">
-          <span className="text-[8px] font-bold bg-black/40 text-white backdrop-blur-sm px-1.5 py-0.5 rounded">
-            OSM
+          <span
+            className={`text-[8px] font-bold px-1.5 py-0.5 rounded backdrop-blur-sm ${
+              isGoogle ? 'bg-white/90 text-blue-700' : 'bg-black/40 text-white'
+            }`}
+          >
+            {isGoogle ? 'GOOGLE' : 'OSM'}
           </span>
         </div>
       </div>
@@ -53,11 +80,20 @@ export function NearbyPlaceCard({ place, index = 0 }: Props) {
           </span>
         </div>
 
-        {/* Category */}
-        <div className="text-[11px] text-muted-foreground mb-1.5 flex items-center gap-1.5">
+        {/* Category + rating */}
+        <div className="text-[11px] text-muted-foreground mb-1.5 flex items-center gap-1.5 flex-wrap">
           <span className="text-blue-700 font-semibold">{place.category}</span>
           <span className="text-muted-foreground/40">·</span>
           <span className="capitalize">{place.type.replace(/_/g, ' ')}</span>
+          {isGoogle && typeof place.rating === 'number' && (
+            <span className="inline-flex items-center gap-0.5 font-semibold text-amber-600">
+              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+              {place.rating.toFixed(1)}
+              {place.reviewCount ? (
+                <span className="text-muted-foreground font-normal">({place.reviewCount})</span>
+              ) : null}
+            </span>
+          )}
         </div>
 
         {/* Address */}
@@ -69,10 +105,10 @@ export function NearbyPlaceCard({ place, index = 0 }: Props) {
         {/* Source attribution */}
         <div className="text-[10px] text-muted-foreground/70 mb-2 flex items-center gap-1">
           <Database className="w-2.5 h-2.5" />
-          <span>via OpenStreetMap</span>
+          <span>{isGoogle ? 'via Google Maps' : 'via OpenStreetMap'}</span>
         </div>
 
-        {/* Action row — external data: call, navigation, WhatsApp only */}
+        {/* Action row — external data: call, navigation, website, WhatsApp only */}
         <div className="flex items-center gap-1.5 pt-2 border-t border-border/50 mt-auto flex-wrap">
           <Button
             size="sm"
@@ -93,6 +129,18 @@ export function NearbyPlaceCard({ place, index = 0 }: Props) {
             >
               <Phone className="w-3.5 h-3.5 mr-1" />
               Call
+            </Button>
+          )}
+          {websiteHref && (
+            <Button
+              size="sm"
+              variant="outline"
+              className="h-7 text-[11px] border-sky-500/30 text-sky-700 hover:bg-sky-50 font-semibold"
+              onClick={() => window.open(websiteHref, '_blank', 'noopener,noreferrer')}
+              title="Website"
+            >
+              <Globe className="w-3.5 h-3.5 mr-1" />
+              Website
             </Button>
           )}
           {whatsappHref && (

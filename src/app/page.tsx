@@ -134,10 +134,11 @@ export default function Home() {
     }
   }, [user, showChatInbox, chatBusiness])
 
-  // Nearby POIs from OpenStreetMap (Overpass API)
+  // Nearby POIs from Google Places (preferred) or OpenStreetMap (fallback)
   const [nearbyPlaces, setNearbyPlaces] = useState<NearbyPlace[]>([])
   const [nearbyLoading, setNearbyLoading] = useState(false)
   const [nearbyError, setNearbyError] = useState<string | null>(null)
+  const [nearbySource, setNearbySource] = useState<'google' | 'openstreetmap' | null>(null)
 
   useEffect(() => {
     fetch('/api/categories')
@@ -146,7 +147,7 @@ export default function Home() {
       .catch(() => {})
   }, [])
 
-  // Fetch nearby places from OpenStreetMap (Overpass API)
+  // Fetch nearby places from Google Places (preferred) or OpenStreetMap
   const fetchNearbyPlaces = useCallback(async (lat: number, lng: number, radiusKm: number) => {
     setNearbyLoading(true)
     setNearbyError(null)
@@ -157,6 +158,13 @@ export default function Home() {
       const data = await res.json()
       const places = Array.isArray(data.nearby) ? data.nearby : []
       setNearbyPlaces(places)
+      setNearbySource(
+        places.length === 0
+          ? null
+          : data.source === 'google' || places[0]?.source === 'google'
+            ? 'google'
+            : 'openstreetmap'
+      )
       if (!res.ok || data.error) {
         setNearbyError(data.error || 'No nearby places found')
       } else if (places.length === 0) {
@@ -164,6 +172,7 @@ export default function Home() {
       }
     } catch {
       setNearbyPlaces([])
+      setNearbySource(null)
       setNearbyError('Could not load nearby places')
     }
     setNearbyLoading(false)
@@ -178,7 +187,10 @@ export default function Home() {
       return () => clearTimeout(timer)
     } else {
       // Clear nearby places async (no location)
-      const timer = setTimeout(() => setNearbyPlaces([]), 0)
+      const timer = setTimeout(() => {
+        setNearbyPlaces([])
+        setNearbySource(null)
+      }, 0)
       return () => clearTimeout(timer)
     }
   }, [userLat, userLng, radius, fetchNearbyPlaces])
@@ -788,7 +800,7 @@ export default function Home() {
                   </div>
                 )}
 
-                {/* ===== Nearby Places from OpenStreetMap (real nearby POIs from Overpass API) ===== */}
+                {/* ===== Nearby Places (Google Places preferred, OpenStreetMap fallback) ===== */}
                 {userLat && userLng && (
                   <div className="mt-6">
                     {/* Section header */}
@@ -798,11 +810,13 @@ export default function Home() {
                           <MapPin className="w-4 h-4 text-blue-700" />
                           Nearby Places
                           <Badge variant="outline" className="text-[10px] border-blue-500/40 text-blue-700 bg-blue-50 font-semibold ml-1">
-                            LIVE OSM DATA
+                            {nearbySource === 'google' ? 'LIVE GOOGLE DATA' : 'LIVE OSM DATA'}
                           </Badge>
                         </h2>
                         <p className="text-xs text-muted-foreground">
-                          Real businesses around your location · fetched from OpenStreetMap API
+                          {nearbySource === 'google'
+                            ? 'Real businesses around your location · fetched from Google Places API'
+                            : 'Real businesses around your location · fetched from OpenStreetMap API'}
                         </p>
                       </div>
                       {nearbyLoading && (
@@ -861,7 +875,11 @@ export default function Home() {
                         </div>
                         <div className="text-center text-[10px] text-muted-foreground mt-3 flex items-center justify-center gap-1">
                           <MapPin className="w-2.5 h-2.5" />
-                          <span>Data from OpenStreetMap contributors · {nearbyPlaces.length} places within {Math.min(radius, 5)} km radius</span>
+                          <span>
+                            {nearbySource === 'google'
+                              ? `Data from Google Maps · ${nearbyPlaces.length} places within ${Math.min(radius, 5)} km radius`
+                              : `Data from OpenStreetMap contributors · ${nearbyPlaces.length} places within ${Math.min(radius, 5)} km radius`}
+                          </span>
                         </div>
                       </>
                     )}

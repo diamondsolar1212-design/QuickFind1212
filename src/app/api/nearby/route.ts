@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { searchGoogleNearby } from '@/lib/google-places'
 
 // Haversine distance in km
 function haversine(lat1: number, lng1: number, lat2: number, lng2: number) {
@@ -88,6 +89,32 @@ export async function GET(request: NextRequest) {
     const safeRadius = Math.min(Math.max(Number.isFinite(radius) ? radius : 2000, 500), 5000)
     const safeLimit = Math.min(Math.max(Number.isFinite(limit) ? limit : 20, 1), 50)
 
+    // Google Places (New) is the preferred provider whenever it is configured.
+    // Any API/network failure falls through to the existing OpenStreetMap
+    // implementation, so the Nearby Places section never regresses.
+    try {
+      const googlePlaces = await searchGoogleNearby({
+        lat: userLat,
+        lng: userLng,
+        radius: safeRadius,
+        limit: safeLimit
+      })
+      if (googlePlaces.length > 0) {
+        return NextResponse.json({
+          nearby: googlePlaces,
+          total: googlePlaces.length,
+          source: 'google',
+          provider: 'Google Places',
+          radius: safeRadius
+        })
+      }
+    } catch (err: any) {
+      console.warn(
+        '[GET /api/nearby] Google Places unavailable, using OpenStreetMap:',
+        err?.message || err
+      )
+    }
+
     // Build Overpass QL query — fetch amenities + shops in radius
     const query = `[out:json][timeout:10];(
       node["amenity"~"restaurant|cafe|fast_food|pharmacy|hospital|clinic|doctors|bank|fuel|cinema|theatre"](around:${safeRadius},${userLat},${userLng});
@@ -137,7 +164,8 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({
         nearby: [],
         total: 0,
-        source: 'OpenStreetMap via Overpass API',
+        source: 'openstreetmap',
+        provider: 'OpenStreetMap via Overpass API',
         radius: safeRadius,
         error: 'Nearby places service is busy right now. Please try again in a moment.',
         details: lastError?.message || 'Network error'
@@ -183,7 +211,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       nearby,
       total: nearby.length,
-      source: 'OpenStreetMap via Overpass API',
+      source: 'openstreetmap',
+      provider: 'OpenStreetMap via Overpass API',
       radius: safeRadius
     })
   } catch (err: any) {

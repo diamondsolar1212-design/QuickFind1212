@@ -57,7 +57,7 @@ export interface Business {
   distance?: number
 }
 
-// Nearby Place from OpenStreetMap (Overpass API) — not in our DB
+// Nearby Place sourced from Google Places or OpenStreetMap — not in our DB
 export interface NearbyPlace {
   id: string
   name: string
@@ -72,7 +72,14 @@ export interface NearbyPlace {
   lat: number
   lng: number
   distance: number
-  source: 'openstreetmap'
+  source: 'openstreetmap' | 'google'
+  /** Google rating (0–5) and review count, when available. */
+  rating?: number
+  reviewCount?: number
+  /** Optional photo shown on the card (proxied for Google results). */
+  imageUrl?: string | null
+  /** Canonical Google Maps listing URL. */
+  googleMapsUri?: string
 }
 
 interface AppState {
