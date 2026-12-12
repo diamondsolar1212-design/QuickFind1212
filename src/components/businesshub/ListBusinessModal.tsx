@@ -22,7 +22,8 @@ import { useApp } from '@/store/app'
 import { useI18n } from '@/store/i18n'
 import { generateBusinessWebsite, withPreviewEditor, MIN_IMAGES, type BusinessData } from '@/lib/template-engine'
 import { profileFor } from '@/lib/site-engine/categories'
-import { DEFAULT_HERO_IMAGES, defaultHeroImages, sampleProducts } from '@/lib/templates/samples'
+import { directBusinessWebsite } from '@/lib/site-engine/ai-director'
+import { DEFAULT_HERO_IMAGES, defaultHeroImages } from '@/lib/templates/samples'
 import { detectCategoryFromName, suggestBusinessDetails } from '@/lib/business-details-suggestions'
 import { autoSiteContent } from '@/lib/website-autocontent'
 import { AutoDetailsPanel } from './AutoDetailsPanel'
@@ -77,6 +78,17 @@ const EMPTY_SITE_COPY: SiteCopyFields = {
 }
 
 const SITE_COPY_KEYS = Object.keys(EMPTY_SITE_COPY) as Array<keyof SiteCopyFields>
+
+// What the AI Design Director "does" while auto-create runs. Shown as a short
+// progress sequence so the generated site feels authored, not just filled in.
+const AI_BUILD_STEPS = [
+  'Reading your business details',
+  'Recognising your trade',
+  'Choosing the best of five premium designs',
+  'Writing your page copy',
+  'Placing products, photos and buttons',
+  'Building your pages'
+]
 
 /** Only non-empty overrides are stored, so templates keep their own copy by default. */
 function siteContentJson(copy: SiteCopyFields, texts: Record<string, string> = {}): string {
@@ -227,6 +239,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
     details: string
     image: string
   }>>([])
+  // -1 means idle; otherwise the current step of the AI-style build sequence.
+  const [aiStep, setAiStep] = useState(-1)
 
   const [form, setForm] = useState({
     template: 'blush-atelier',
@@ -239,22 +253,40 @@ export function ListBusinessModal({ open, onClose }: Props) {
 
   const update = (k: string, v: any) => setForm((f) => ({ ...f, [k]: v }))
 
-  // The website is composed from the business details, so the category's design
-  // family is picked as soon as the category is known. A manual choice wins.
-  const recommendedTemplate = profileFor(form.category).family
+  // The AI-style design director reads the name, category, subcategory, tags
+  // and description, recognises the trade, then ranks the five premium design
+  // families and writes trade-specific copy and catalogue samples.
+  const direction = useMemo(
+    () =>
+      directBusinessWebsite({
+        name: form.name,
+        category: form.category,
+        subcategory: form.subcategory,
+        tags: form.tags,
+        description: form.description,
+        city: form.city,
+        state: form.state
+      }),
+    [form.name, form.category, form.subcategory, form.tags, form.description, form.city, form.state]
+  )
+
+  // The director's strongest match drives the recommended family as soon as
+  // the details are known. A manual choice still wins.
+  const recommendedTemplate = direction.family
   useEffect(() => {
     if (templatePicked) return
     setForm((f) => (f.template === recommendedTemplate ? f : { ...f, template: recommendedTemplate }))
   }, [recommendedTemplate, templatePicked])
 
-  // Recommended family first, the rest keep the curated order.
-  const templateChoices = useMemo(
-    () =>
-      [...SITE_TEMPLATES].sort(
-        (a, b) => Number(b.id === recommendedTemplate) - Number(a.id === recommendedTemplate)
-      ),
-    [recommendedTemplate]
-  )
+  // The director's ranking first (best match, then alternates), the rest keep
+  // the curated order so all five designs stay reachable.
+  const templateChoices = useMemo(() => {
+    const rank = (id: string) => {
+      const index = direction.families.indexOf(id as (typeof direction.families)[number])
+      return index === -1 ? direction.families.length : index
+    }
+    return [...SITE_TEMPLATES].sort((a, b) => rank(a.id) - rank(b.id))
+  }, [direction.families])
 
   const totalImages = (profileImage ? 1 : 0) + galleryImages.length
   const allImages = useMemo(
@@ -319,22 +351,26 @@ export function ListBusinessModal({ open, onClose }: Props) {
   // to fill every heading, paragraph, button and custom link in one click.
   const autoContent = useMemo(
     () =>
-      autoSiteContent({
-        name: form.name,
-        category: form.category,
-        subcategory: form.subcategory,
-        tags: form.tags,
-        city: form.city,
-        state: form.state,
-        address: form.address,
-        description: form.description,
-        phone: form.phone,
-        email: form.email,
-        whatsapp: form.whatsapp
-      }),
+      autoSiteContent(
+        {
+          name: form.name,
+          category: form.category,
+          subcategory: form.subcategory,
+          tags: form.tags,
+          city: form.city,
+          state: form.state,
+          address: form.address,
+          description: form.description,
+          phone: form.phone,
+          email: form.email,
+          whatsapp: form.whatsapp
+        },
+        direction.content
+      ),
     [
       form.name, form.category, form.subcategory, form.tags, form.city, form.state,
-      form.address, form.description, form.phone, form.email, form.whatsapp
+      form.address, form.description, form.phone, form.email, form.whatsapp,
+      direction.content
     ]
   )
 
@@ -342,16 +378,21 @@ export function ListBusinessModal({ open, onClose }: Props) {
   // choices already made by the provider win, so auto-create never wipes work.
   const autoDesign = useMemo<DesignSnapshot>(() => {
     const profile = profileFor(form.category)
-    const family = profile.family
-    const tpl = templateById(family)
-    const photos = allImages.length > 0 ? allImages : defaultHeroImages(form.category)
-    const heroPool = Array.from(new Set([...photos, ...defaultHeroImages(form.category)]))
-    const sampleList = sampleProducts(previewBusiness, photos).map((p, i) => ({
+    const family = direction.family
+    // A template picked by hand keeps its own palette and type pairing.
+    const selectedFamily = templatePicked ? form.template : family
+    const tpl = templateById(selectedFamily)
+    const photos = allImages.length > 0 ? allImages : defaultHeroImages(direction.heroCategory)
+    const heroPool = Array.from(new Set([...photos, ...defaultHeroImages(direction.heroCategory)]))
+    // The director already mapped the trade to four believable catalogue items,
+    // so the generated site opens with its own products instead of generic
+    // placeholders. Photos are reused across the items.
+    const sampleList = direction.offerings.map((offer, i) => ({
       id: String(i + 1),
-      name: String(p.name ?? ''),
-      price: String(p.price ?? ''),
-      details: String(p.details ?? p.description ?? ''),
-      image: String(p.image ?? photos[i % Math.max(photos.length, 1)] ?? '')
+      name: String(offer.name ?? ''),
+      price: String(offer.price ?? ''),
+      details: String(offer.details ?? ''),
+      image: String(photos[i % Math.max(photos.length, 1)] ?? '')
     }))
     const sampleJson = JSON.stringify(sampleList)
     const currentJson = catalogProducts.length > 0 ? JSON.stringify(catalogProducts) : ''
@@ -369,19 +410,23 @@ export function ListBusinessModal({ open, onClose }: Props) {
     const manualLinks = linksAuto ? [] : siteLinks.filter((link) => link.label.trim() && link.url.trim())
     const autoLinks = manualLinks.length > 0 ? manualLinks : autoContent.links
     return {
-      template: templatePicked ? form.template : family,
-      themeColor: themeColor !== '#0d9488' ? themeColor : (tpl?.color || '#0d9488'),
-      fontChoice: fontChoice !== 'sans' ? fontChoice : fontForFamily(family),
-      layoutStyle: layoutStyle !== 'standard' ? layoutStyle : layoutForFamily(family),
+      template: selectedFamily,
+      themeColor: themeColor !== '#0d9488' ? themeColor : (tpl?.color || direction.themeColor || '#0d9488'),
+      fontChoice: fontChoice !== 'sans'
+        ? fontChoice
+        : (templatePicked ? fontForFamily(selectedFamily) : (direction.fontChoice || fontForFamily(family))),
+      layoutStyle: layoutStyle !== 'standard'
+        ? layoutStyle
+        : (templatePicked ? layoutForFamily(selectedFamily) : (direction.layoutStyle || layoutForFamily(family))),
       showGallery,
       showHours,
       showReviews,
       showMap,
       showProducts,
       products: JSON.stringify(sample),
-      ctaLabel: ctaLabel || profile.cta.primary,
+      ctaLabel: ctaLabel || direction.content.cta?.primary || profile.cta.primary,
       ctaUrl: ctaUrl || (tel ? `tel:${tel}` : ''),
-      cta2Label: cta2Label || profile.cta.secondary,
+      cta2Label: cta2Label || direction.content.cta?.secondary || profile.cta.secondary,
       cta2Url: cta2Url || '#offerings',
       heroImages: heroPool.slice(0, 8).join(','),
       heroAutoScroll: true,
@@ -394,7 +439,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     form.category, form.template, form.phone, form.whatsapp, templatePicked,
     themeColor, fontChoice, layoutStyle, showGallery, showHours, showReviews,
     showMap, showProducts, allImages, catalogProducts, autoSampleJson, ctaLabel,
-    ctaUrl, cta2Label, cta2Url, previewBusiness, autoContent, siteCopy, siteTexts,
+    ctaUrl, cta2Label, cta2Url, direction, autoContent, siteCopy, siteTexts,
     siteLinks, copyAuto, linksAuto
   ])
 
@@ -777,6 +822,13 @@ export function ListBusinessModal({ open, onClose }: Props) {
       return
     }
     const design = autoDesign
+    // Short, deliberate sequence so the build reads like a designer at work.
+    // The actual generation is instant and deterministic.
+    for (let i = 0; i < AI_BUILD_STEPS.length; i++) {
+      setAiStep(i)
+      await new Promise((resolve) => setTimeout(resolve, 240))
+    }
+    setAiStep(-1)
     applyAutoDesign(design)
     if (publish) {
       if (!contactReady) {
@@ -967,7 +1019,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
 
 
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && handleClose()}>
+    <Dialog open={open} onOpenChange={(o) => { if (!o && aiStep < 0) handleClose() }}>
       <DialogContent className="max-w-[1600px] sm:max-w-[1600px] w-[95vw] max-h-[95vh] overflow-y-auto p-0 gap-0 bg-card">
         {/* Header */}
         <div className="bg-gradient-to-r from-brand to-brand/80 px-6 py-5 text-brand-foreground">
@@ -1047,7 +1099,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       <div>
                         <Label className="text-xs font-semibold uppercase tracking-wide mb-2 block">Choose Template</Label>
                         <p className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-2 py-1.5 mb-2">
-                          Recommended for {form.category}: <b>{templateById(recommendedTemplate)?.name || recommendedTemplate}</b>. 5 design families · <b>FREE</b> for now — the layout is built from your products, photos and details, so each family shows your business differently.
+                          AI pick for <b>{direction.label}</b> ({Math.round(direction.confidence * 100)}% match): <b>{templateById(recommendedTemplate)?.name || recommendedTemplate}</b>. All 5 design families are <b>FREE</b> — each one lays out your products, photos and details differently, so try them and keep the one you like.
                         </p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                           {templateChoices.map((tpl) => {
@@ -1063,8 +1115,9 @@ export function ListBusinessModal({ open, onClose }: Props) {
                                 }`}
                               >
                                 {recommended && (
-                                  <span className="absolute top-1.5 right-1.5 z-10 text-[8px] font-black tracking-wider text-sky-700 bg-sky-100 border border-sky-300 rounded-full px-1.5 py-0.5">
-                                    Recommended
+                                  <span className="absolute top-1.5 right-1.5 z-10 inline-flex items-center gap-0.5 text-[8px] font-black tracking-wider text-sky-700 bg-sky-100 border border-sky-300 rounded-full px-1.5 py-0.5">
+                                    <Sparkles className="w-2.5 h-2.5" />
+                                    AI pick
                                   </span>
                                 )}
                                 {tpl.designer && !recommended && (
@@ -1541,6 +1594,48 @@ export function ListBusinessModal({ open, onClose }: Props) {
                           Builds the complete site from your business name, category and details — template, theme,
                           hero photos, sample products and page copy. You can fine-tune everything afterwards.
                         </p>
+                      </div>
+                    </div>
+                    {/* The director's read on the business, shown before the build. */}
+                    <div className="mt-2.5 sm:pl-[42px] space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold text-brand">
+                          <Sparkles className="w-3 h-3" />
+                          {direction.label}
+                        </span>
+                        <span className="text-[10px] font-medium text-muted-foreground">
+                          {Math.round(direction.confidence * 100)}% match
+                        </span>
+                        <span className="text-[10px] text-muted-foreground">
+                          · {direction.families.length} designs ready
+                        </span>
+                      </div>
+                      <p className="text-[10px] leading-snug text-muted-foreground">{direction.reason}</p>
+                      <div className="flex flex-wrap gap-1">
+                        {direction.families.map((family, index) => {
+                          const choice = templateById(family)
+                          if (!choice) return null
+                          const active = form.template === family
+                          return (
+                            <button
+                              key={family}
+                              type="button"
+                              onClick={() => {
+                                setTemplatePicked(true)
+                                update('template', family)
+                                toast.success(`${choice.name} selected — preview updates instantly.`)
+                              }}
+                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium transition-colors ${
+                                active
+                                  ? 'border-brand bg-brand text-brand-foreground'
+                                  : 'border-border bg-background text-foreground hover:border-brand/50 hover:bg-brand-soft/30'
+                              }`}
+                            >
+                              {index === 0 && <Sparkles className="w-2.5 h-2.5" />}
+                              {choice.name}
+                            </button>
+                          )
+                        })}
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 mt-2.5 sm:pl-[42px]">
@@ -2061,6 +2156,63 @@ export function ListBusinessModal({ open, onClose }: Props) {
           )}
         </div>
       </DialogContent>
+      {/* AI-style build progress. Portaled so it covers the whole viewport. */}
+      {aiStep >= 0 && typeof document !== 'undefined' && createPortal(
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-slate-900 text-white shadow-2xl">
+            <div className="bg-gradient-to-r from-brand to-emerald-500 px-5 py-4">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-white/80">
+                <Sparkles className="h-4 w-4" />
+                AI Design Director
+              </div>
+              <h3 className="mt-1 font-serif text-xl font-semibold">
+                Building {form.name.trim() || 'your website'}
+              </h3>
+              <p className="mt-0.5 text-xs text-white/80">
+                {direction.label} · {direction.families.length} premium designs
+              </p>
+            </div>
+            <div className="space-y-3 px-5 py-5">
+              {AI_BUILD_STEPS.map((label, index) => {
+                const done = index < aiStep
+                const active = index === aiStep
+                return (
+                  <div key={label} className="flex items-center gap-3 text-sm">
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                        done
+                          ? 'border-emerald-400 bg-emerald-400 text-slate-900'
+                          : active
+                            ? 'border-white/60 text-white'
+                            : 'border-white/20 text-white/40'
+                      }`}
+                    >
+                      {done ? (
+                        <Check className="h-3.5 w-3.5" />
+                      ) : active ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                      )}
+                    </span>
+                    <span className={done ? 'text-white/70' : active ? 'text-white' : 'text-white/40'}>{label}</span>
+                  </div>
+                )
+              })}
+              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-brand to-emerald-400 transition-all duration-300"
+                  style={{ width: `${((aiStep + 1) / AI_BUILD_STEPS.length) * 100}%` }}
+                />
+              </div>
+              <p className="text-[11px] leading-relaxed text-white/50">
+                Choosing layouts, writing copy and placing your catalogue from the details you entered.
+              </p>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </Dialog>
   )
 }

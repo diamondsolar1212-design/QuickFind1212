@@ -39,7 +39,7 @@ export interface AutoContent {
   links: AutoContentLink[]
 }
 
-interface CopyRule {
+export interface CopyRule {
   navAbout: string
   navOfferings: string
   navVisit: string
@@ -49,6 +49,18 @@ interface CopyRule {
   reviewsTitle: string
   visitTitle: string
   tagline: string
+}
+
+/** Optional design-director overrides layered on top of the category rule. */
+export interface AutoContentOptions {
+  /** Copy labels the AI director picked for this business type. */
+  rule?: Partial<CopyRule>
+  /** Buttons the director picked for this business type. */
+  cta?: { primary: string; secondary: string }
+  /** What the catalogue holds, e.g. "Services" for a CA firm. */
+  offeringNoun?: { singular: string; plural: string }
+  /** Service businesses get service-flavoured about copy. */
+  serviceBusiness?: boolean
 }
 
 // One rule per wizard category. These are deliberately plain and factual —
@@ -299,11 +311,17 @@ function mapsUrl(input: AutoContentInput): string {
  * The caller decides whether these values replace existing copy or only fill
  * blanks; this function itself never mutates anything.
  */
-export function autoSiteContent(input: AutoContentInput): AutoContent {
+export function autoSiteContent(
+  input: AutoContentInput,
+  options: AutoContentOptions = {}
+): AutoContent {
   const name = clean(input.name, 120) || 'Your business'
   const category = clean(input.category, 80) || 'Other'
   const profile = profileFor(category)
-  const rule = CATEGORY_COPY[category] || CATEGORY_COPY.Other
+  const rule: CopyRule = {
+    ...(CATEGORY_COPY[category] || CATEGORY_COPY.Other),
+    ...(options.rule || {})
+  }
   const city = clean(input.city, 80)
   const state = clean(input.state, 80)
   const subcategory = clean(input.subcategory, 80)
@@ -313,9 +331,10 @@ export function autoSiteContent(input: AutoContentInput): AutoContent {
   const place = city ? ` in ${city}` : ''
   const serving = city ? ` Serving ${city}${state ? `, ${state}` : ''}.` : ''
   const kind = (subcategory || category).toLowerCase()
-  const offering = profile.offeringsNoun.plural.toLowerCase()
+  const offering = (options.offeringNoun?.plural || profile.offeringsNoun.plural).toLowerCase()
   const tags = tagList(input.tags)
   const description = clean(input.description, 1200)
+  const serviceBusiness = options.serviceBusiness ?? profile.serviceBusiness
 
   // Hero ------------------------------------------------------------------
   const tagline = `${rule.tagline}${serving}`.slice(0, 240)
@@ -327,7 +346,7 @@ export function autoSiteContent(input: AutoContentInput): AutoContent {
   const proof = tags.length
     ? `Customers come to ${name} for ${tags.slice(0, 3).join(', ')}.`
     : `Customers come to ${name} for ${offering} they can rely on.`
-  const promise = profile.serviceBusiness
+  const promise = serviceBusiness
     ? 'Every job starts with a clear conversation, careful work and a tidy finish.'
     : 'Every visit is built around quality, fair value and friendly service.'
   const invite = phone
@@ -362,9 +381,10 @@ export function autoSiteContent(input: AutoContentInput): AutoContent {
 
   // Buttons ---------------------------------------------------------------
   const tel = digits(input.whatsapp || phone)
-  const ctaLabel = profile.cta.primary
+  const cta = options.cta || profile.cta
+  const ctaLabel = cta.primary
   const ctaUrl = tel ? `tel:+${tel.replace(/^\+/, '')}` : ''
-  const cta2Label = profile.cta.secondary
+  const cta2Label = cta.secondary
   // The page script maps this anchor to whichever offerings section the
   // template actually rendered (products / menu / offerings).
   const cta2Url = '#offerings'

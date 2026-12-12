@@ -15,6 +15,7 @@ import { sanitizeSiteContent } from '@/lib/templates/shared'
 import { parseProducts } from '@/lib/products'
 import { toBusinessData } from '@/lib/business-site'
 import { autoSiteContent } from '@/lib/website-autocontent'
+import { directBusinessWebsite } from '@/lib/site-engine/ai-director'
 import { Button } from '@/components/ui/button'
 
 type Draft = {
@@ -243,7 +244,18 @@ export function SiteEditor({
    * this draft win, so pressing it twice never overwrites the provider's work.
    */
   const applyAutoContent = () => {
-    const generated = autoSiteContent(business)
+    // The design director recognises the business from its saved details, so
+    // the regenerated copy uses the right trade vocabulary and CTA wording.
+    const direction = directBusinessWebsite({
+      name: business.name,
+      category: business.category,
+      subcategory: business.subcategory,
+      tags: business.tags,
+      description: business.description,
+      city: business.city,
+      state: business.state
+    })
+    const generated = autoSiteContent(business, direction.content)
     const copy: Record<string, string> = {}
     for (const [key, value] of Object.entries(generated.copy)) {
       if (typeof value === 'string' && value.trim()) copy[key] = value
