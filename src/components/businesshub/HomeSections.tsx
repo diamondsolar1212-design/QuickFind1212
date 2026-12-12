@@ -8,6 +8,7 @@
 import { useMemo, useState } from 'react'
 import type { Business } from '@/store/app'
 import { Button } from '@/components/ui/button'
+import { useAuthGate } from '@/lib/use-auth-gate'
 import { categoryVisual } from '@/lib/category-visuals'
 import { parseProducts, productEmoji, productImage } from '@/lib/products'
 import {
@@ -221,6 +222,7 @@ export function HomeSections({
 }: Props) {
   const [heroQuery, setHeroQuery] = useState('')
   const [heroCity, setHeroCity] = useState('')
+  const requireAuth = useAuthGate()
 
   // Category list: prefer the live API categories, fall back to the loaded
   // listings so the home never renders an empty grid while data is loading.
@@ -539,7 +541,7 @@ export function HomeSections({
                 {
                   icon: Globe,
                   label: 'Website',
-                  action: () => spotlight && window.open(`/business/${spotlight.id}/website`, '_blank', 'noopener')
+                  action: () => spotlight && requireAuth(() => window.open(`/business/${spotlight.id}/website`, '_blank', 'noopener'))
                 }
               ].map((item) => {
                 const Icon = item.icon

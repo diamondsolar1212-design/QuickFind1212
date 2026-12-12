@@ -6,6 +6,7 @@ import {
   MapPin, Phone, Navigation, Database, MessageCircle, Star, Globe
 } from 'lucide-react'
 import type { NearbyPlace } from '@/store/app'
+import { useAuthGate } from '@/lib/use-auth-gate'
 
 interface Props {
   place: NearbyPlace
@@ -19,6 +20,7 @@ function externalUrl(url: string): string {
 
 export function NearbyPlaceCard({ place, index = 0 }: Props) {
   const [imageFailed, setImageFailed] = useState(false)
+  const requireAuth = useAuthGate()
   const isGoogle = place.source === 'google'
   const mapsHref =
     place.googleMapsUri ||
@@ -114,7 +116,7 @@ export function NearbyPlaceCard({ place, index = 0 }: Props) {
             size="sm"
             variant="outline"
             className="h-7 text-[11px] border-blue-500/30 text-blue-700 hover:bg-blue-50 font-semibold"
-            onClick={() => window.open(mapsHref, '_blank', 'noopener,noreferrer')}
+            onClick={() => requireAuth(() => window.open(mapsHref, '_blank', 'noopener,noreferrer'))}
           >
             <Navigation className="w-3 h-3 mr-1" />
             Navigate
@@ -124,7 +126,7 @@ export function NearbyPlaceCard({ place, index = 0 }: Props) {
               size="sm"
               variant="outline"
               className="h-7 text-[11px] border-emerald-500/30 text-emerald-700 hover:bg-emerald-50 font-semibold"
-              onClick={() => { window.location.href = `tel:${place.phone}` }}
+              onClick={() => requireAuth(() => { window.location.href = `tel:${place.phone}` })}
               title="Call"
             >
               <Phone className="w-3.5 h-3.5 mr-1" />
@@ -136,7 +138,7 @@ export function NearbyPlaceCard({ place, index = 0 }: Props) {
               size="sm"
               variant="outline"
               className="h-7 text-[11px] border-sky-500/30 text-sky-700 hover:bg-sky-50 font-semibold"
-              onClick={() => window.open(websiteHref, '_blank', 'noopener,noreferrer')}
+              onClick={() => requireAuth(() => window.open(websiteHref, '_blank', 'noopener,noreferrer'))}
               title="Website"
             >
               <Globe className="w-3.5 h-3.5 mr-1" />
@@ -148,7 +150,7 @@ export function NearbyPlaceCard({ place, index = 0 }: Props) {
               size="sm"
               variant="outline"
               className="h-7 text-[11px] border-emerald-500/40 text-emerald-700 hover:bg-emerald-50 font-semibold"
-              onClick={() => window.open(whatsappHref, '_blank', 'noopener,noreferrer')}
+              onClick={() => requireAuth(() => window.open(whatsappHref, '_blank', 'noopener,noreferrer'))}
               title="WhatsApp"
             >
               <MessageCircle className="w-3.5 h-3.5 mr-1" />

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { useApp, type Business } from '@/store/app'
 import { useI18n } from '@/store/i18n'
+import { useAuthGate } from '@/lib/use-auth-gate'
 import { parseProducts, productEmoji } from '@/lib/products'
 
 interface Props {
@@ -53,6 +54,7 @@ interface CardAction {
 export function PremiumBusinessCard({ business, onChat }: Props) {
   const { setSelectedBusinessId, user } = useApp()
   const { t } = useI18n()
+  const requireAuth = useAuthGate()
 
   const gallery = (business.imageUrls || '').split(',').map((url) => url.trim()).filter(Boolean)
   const cover = business.profileImage || gallery[0] || ''
@@ -72,28 +74,30 @@ export function PremiumBusinessCard({ business, onChat }: Props) {
       hint: business.phone || 'Phone unavailable',
       icon: Phone,
       className: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-      onClick: () => { if (business.phone) window.location.href = `tel:${business.phone}` }
+      onClick: () => requireAuth(() => {
+        if (business.phone) window.location.href = `tel:${business.phone}`
+      })
     },
     {
       label: 'Navigate',
       hint: distance ? `${distance} km away` : business.city || 'Directions',
       icon: Navigation,
       className: 'bg-blue-600 hover:bg-blue-700 text-white',
-      onClick: () => window.open(mapsHref, '_blank', 'noopener,noreferrer')
+      onClick: () => requireAuth(() => window.open(mapsHref, '_blank', 'noopener,noreferrer'))
     },
     {
       label: 'Website',
       hint: 'Opens in new tab',
       icon: Globe,
       className: 'bg-violet-600 hover:bg-violet-700 text-white',
-      href: websiteHref
+      onClick: () => requireAuth(() => window.open(websiteHref, '_blank', 'noopener,noreferrer'))
     },
     {
       label: 'Live Chat',
       hint: 'Chat + photos',
       icon: MessageCircle,
       className: 'bg-amber-500 hover:bg-amber-600 text-white',
-      onClick: () => onChat(business)
+      onClick: () => requireAuth(() => onChat(business))
     }
   ]
 

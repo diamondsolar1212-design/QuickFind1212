@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { useApp, type Business } from '@/store/app'
 import { useI18n } from '@/store/i18n'
+import { useAuthGate } from '@/lib/use-auth-gate'
 import { parseProducts, productEmoji } from '@/lib/products'
 
 function isOpen(hoursJson: string): boolean {
@@ -32,6 +33,7 @@ interface Props {
 export function BusinessCard({ business, index = 0 }: Props) {
   const { setSelectedBusinessId } = useApp()
   const { t } = useI18n()
+  const requireAuth = useAuthGate()
 
   const open = isOpen(business.hours)
   const distance = business.distance !== undefined ? business.distance.toFixed(1) : null
@@ -188,7 +190,10 @@ export function BusinessCard({ business, index = 0 }: Props) {
               variant="outline"
               className="h-9 w-9 p-0 border-border text-foreground hover:bg-muted hover:text-emerald-600 hover:border-emerald-500/40"
               title={t('card_call')}
-              onClick={(e) => { e.stopPropagation(); window.location.href = `tel:${business.phone}` }}
+              onClick={(e) => {
+                e.stopPropagation()
+                requireAuth(() => { window.location.href = `tel:${business.phone}` })
+              }}
             >
               <Phone className="w-4 h-4" />
             </Button>
@@ -201,7 +206,7 @@ export function BusinessCard({ business, index = 0 }: Props) {
                 onClick={(e) => {
                   e.stopPropagation()
                   const num = (business.whatsapp || '').replace(/[^0-9]/g, '')
-                  window.open(`https://wa.me/${num}`, '_blank')
+                  requireAuth(() => window.open(`https://wa.me/${num}`, '_blank'))
                 }}
               >
                 <MessageCircle className="w-4 h-4" />

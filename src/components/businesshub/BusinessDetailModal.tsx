@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { useApp, type Business } from '@/store/app'
 import { useI18n } from '@/store/i18n'
+import { useAuthGate } from '@/lib/use-auth-gate'
 import { toast } from 'sonner'
 import { generateBusinessWebsite } from '@/lib/template-engine'
 import { isCollectionSkin } from '@/lib/templates/collection'
@@ -56,6 +57,7 @@ const TEMPLATE_META: Record<string, { icon: any; accent: string; label: string }
 export function BusinessDetailModal({ business, open, onClose }: Props) {
   const { t } = useI18n()
   const { user } = useApp()
+  const requireAuth = useAuthGate()
   const [reviewName, setReviewName] = useState(user?.name || '')
   const [reviewRating, setReviewRating] = useState(5)
   const [reviewComment, setReviewComment] = useState('')
@@ -492,7 +494,7 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
                           size="sm"
                           variant="outline"
                           className="h-7 text-xs border-brand/40 text-brand hover:bg-brand-soft"
-                          onClick={() => window.open(`https://www.openstreetmap.org/directions?from=&to=${business.lat}%2C${business.lng}`, '_blank')}
+                          onClick={() => requireAuth(() => window.open(`https://www.openstreetmap.org/directions?from=&to=${business.lat}%2C${business.lng}`, '_blank'))}
                         >
                           <Navigation className="w-3 h-3 mr-1" />
                           {t('detail_getDirections')}
@@ -516,7 +518,7 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
                   <div className="grid sm:grid-cols-2 gap-3">
                     <Button
                       className="h-12 bg-brand hover:bg-brand/90 text-brand-foreground font-medium"
-                      onClick={() => window.location.href = `tel:${business.phone}`}
+                      onClick={() => requireAuth(() => { window.location.href = `tel:${business.phone}` })}
                     >
                       <Phone className="w-4 h-4 mr-2" />
                       <div className="text-left">
@@ -531,7 +533,7 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
                         className="h-12 border-emerald-500/40 text-emerald-700 hover:bg-emerald-50 font-medium"
                         onClick={() => {
                           const num = business.whatsapp!.replace(/[^0-9]/g, '')
-                          window.open(`https://wa.me/${num}`, '_blank')
+                          requireAuth(() => window.open(`https://wa.me/${num}`, '_blank'))
                         }}
                       >
                         <MessageCircle className="w-4 h-4 mr-2" />
@@ -560,7 +562,7 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
                       <Button
                         variant="outline"
                         className="h-12 font-medium"
-                        onClick={() => window.open(business.website!, '_blank')}
+                        onClick={() => requireAuth(() => window.open(business.website!, '_blank'))}
                       >
                         <Globe className="w-4 h-4 mr-2" />
                         <div className="text-left">
