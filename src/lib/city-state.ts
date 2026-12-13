@@ -1,0 +1,123 @@
+// City → state lookup used by the listing form.
+//
+// Sellers type the city far more often than they pick a state, so the state
+// field fills itself from a known city. Unknown cities leave the field alone
+// and the seller can still type the state by hand.
+
+const CITY_STATE: Record<string, string> = {
+  mumbai: 'Maharashtra',
+  thane: 'Maharashtra',
+  'navi mumbai': 'Maharashtra',
+  pune: 'Maharashtra',
+  nagpur: 'Maharashtra',
+  nashik: 'Maharashtra',
+  aurangabad: 'Maharashtra',
+  solapur: 'Maharashtra',
+  kolhapur: 'Maharashtra',
+  delhi: 'Delhi',
+  'new delhi': 'Delhi',
+  noida: 'Uttar Pradesh',
+  'greater noida': 'Uttar Pradesh',
+  ghaziabad: 'Uttar Pradesh',
+  lucknow: 'Uttar Pradesh',
+  kanpur: 'Uttar Pradesh',
+  agra: 'Uttar Pradesh',
+  varanasi: 'Uttar Pradesh',
+  prayagraj: 'Uttar Pradesh',
+  meerut: 'Uttar Pradesh',
+  bengaluru: 'Karnataka',
+  bangalore: 'Karnataka',
+  mysuru: 'Karnataka',
+  mysore: 'Karnataka',
+  mangaluru: 'Karnataka',
+  hubballi: 'Karnataka',
+  belagavi: 'Karnataka',
+  hyderabad: 'Telangana',
+  secunderabad: 'Telangana',
+  warangal: 'Telangana',
+  chennai: 'Tamil Nadu',
+  coimbatore: 'Tamil Nadu',
+  madurai: 'Tamil Nadu',
+  tiruchirappalli: 'Tamil Nadu',
+  salem: 'Tamil Nadu',
+  kolkata: 'West Bengal',
+  howrah: 'West Bengal',
+  siliguri: 'West Bengal',
+  durgapur: 'West Bengal',
+  ahmedabad: 'Gujarat',
+  surat: 'Gujarat',
+  vadodara: 'Gujarat',
+  rajkot: 'Gujarat',
+  gandhinagar: 'Gujarat',
+  jaipur: 'Rajasthan',
+  jodhpur: 'Rajasthan',
+  udaipur: 'Rajasthan',
+  kota: 'Rajasthan',
+  ajmer: 'Rajasthan',
+  indore: 'Madhya Pradesh',
+  bhopal: 'Madhya Pradesh',
+  gwalior: 'Madhya Pradesh',
+  jabalpur: 'Madhya Pradesh',
+  chandigarh: 'Chandigarh',
+  mohali: 'Punjab',
+  ludhiana: 'Punjab',
+  amritsar: 'Punjab',
+  jalandhar: 'Punjab',
+  gurugram: 'Haryana',
+  gurgaon: 'Haryana',
+  faridabad: 'Haryana',
+  panipat: 'Haryana',
+  kochi: 'Kerala',
+  cochin: 'Kerala',
+  thiruvananthapuram: 'Kerala',
+  kozhikode: 'Kerala',
+  thrissur: 'Kerala',
+  bhubaneswar: 'Odisha',
+  cuttack: 'Odisha',
+  patna: 'Bihar',
+  gaya: 'Bihar',
+  ranchi: 'Jharkhand',
+  jamshedpur: 'Jharkhand',
+  dhanbad: 'Jharkhand',
+  raipur: 'Chhattisgarh',
+  bilaspur: 'Chhattisgarh',
+  guwahati: 'Assam',
+  dibrugarh: 'Assam',
+  shillong: 'Meghalaya',
+  imphal: 'Manipur',
+  aizawl: 'Mizoram',
+  kohima: 'Nagaland',
+  agartala: 'Tripura',
+  itanagar: 'Arunachal Pradesh',
+  gangtok: 'Sikkim',
+  panaji: 'Goa',
+  margao: 'Goa',
+  puducherry: 'Puducherry',
+  pondicherry: 'Puducherry',
+  visakhapatnam: 'Andhra Pradesh',
+  vijayawada: 'Andhra Pradesh',
+  guntur: 'Andhra Pradesh',
+  tirupati: 'Andhra Pradesh',
+  nellore: 'Andhra Pradesh',
+  dehradun: 'Uttarakhand',
+  haridwar: 'Uttarakhand',
+  shimla: 'Himachal Pradesh',
+  dharamshala: 'Himachal Pradesh',
+  jammu: 'Jammu & Kashmir',
+  srinagar: 'Jammu & Kashmir',
+  leh: 'Ladakh'
+}
+
+/** State for a known Indian city, or null when the city is not recognised. */
+export function stateForCity(city: string): string | null {
+  const key = String(city || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\./g, '')
+    .replace(/\s+/g, ' ')
+  if (!key) return null
+  return CITY_STATE[key] || null
+}
+
+/** Every state the form can suggest, in a stable display order. */
+export const INDIAN_STATES: string[] = Array.from(new Set(Object.values(CITY_STATE))).sort()

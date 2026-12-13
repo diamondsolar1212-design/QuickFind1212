@@ -25,6 +25,7 @@ import { profileFor } from '@/lib/site-engine/categories'
 import { directBusinessWebsite } from '@/lib/site-engine/ai-director'
 import { DEFAULT_HERO_IMAGES, defaultHeroImages } from '@/lib/templates/samples'
 import { detectCategoryFromName, suggestBusinessDetails } from '@/lib/business-details-suggestions'
+import { stateForCity } from '@/lib/city-state'
 import { autoSiteContent } from '@/lib/website-autocontent'
 import { AutoDetailsPanel } from './AutoDetailsPanel'
 import { SITE_TEMPLATES, templateById } from './templateCatalog'
@@ -252,6 +253,20 @@ export function ListBusinessModal({ open, onClose }: Props) {
   })
 
   const update = (k: string, v: any) => setForm((f) => ({ ...f, [k]: v }))
+
+  // Until the seller edits the state (or the map lookup sets one), the state
+  // follows the city they type: "Bengaluru" fills in Karnataka.
+  const stateTouched = useRef(false)
+
+  const setCity = (city: string) =>
+    setForm((f) => {
+      const next = { ...f, city }
+      if (!stateTouched.current) {
+        const matched = stateForCity(city)
+        if (matched) next.state = matched
+      }
+      return next
+    })
 
   // The AI-style design director reads the name, category, subcategory, tags
   // and description, recognises the trade, then ranks the five premium design
@@ -525,6 +540,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
       const state = addr.state || ''
       const pincode = addr.postcode || ''
       if (!street && !city && !state && !pincode) return
+      if (state) stateTouched.current = true
       setForm((f) => ({
         ...f,
         address: force || !f.address.trim() ? (street || f.address) : f.address,
@@ -999,6 +1015,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     setHeroAutoScroll(true)
     setSiteCopy({ ...EMPTY_SITE_COPY })
     setSiteTexts({})
+    stateTouched.current = false
     setForm({
       template: 'blush-atelier', name: '', description: '', category: 'Grocery & Essentials',
       subcategory: '', tags: '', phone: '', whatsapp: '', email: '', website: '',
@@ -1777,7 +1794,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       <Label>{t('list_field_city')} *</Label>
                       <Input
                         value={form.city}
-                        onChange={(e) => update('city', e.target.value)}
+                        onChange={(e) => setCity(e.target.value)}
                         placeholder="Mumbai"
                         className="mt-1"
                       />
@@ -1786,7 +1803,10 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       <Label>{t('list_field_state')} *</Label>
                       <Input
                         value={form.state}
-                        onChange={(e) => update('state', e.target.value)}
+                        onChange={(e) => {
+                          stateTouched.current = true
+                          update('state', e.target.value)
+                        }}
                         placeholder="Maharashtra"
                         className="mt-1"
                       />
