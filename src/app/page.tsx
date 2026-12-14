@@ -113,10 +113,9 @@ export default function Home() {
 
   // Unread live-chat badge for the signed-in customer.
   useEffect(() => {
-    if (!user) {
-      setUnreadChats(0)
-      return
-    }
+    // The badge only renders for a signed-in visitor, so signing out needs no
+    // state reset — polling simply stops.
+    if (!user) return
     let cancelled = false
     let timer: ReturnType<typeof setTimeout> | null = null
     const load = async () => {
@@ -245,12 +244,7 @@ export default function Home() {
   }, [fetchBusinesses])
 
   useEffect(() => {
-    if (!selectedBusinessId) {
-      setSelectedBusiness(null)
-      return
-    }
-    // Clear the previous listing immediately so the modal never flashes stale data.
-    setSelectedBusiness(null)
+    if (!selectedBusinessId) return
     let cancelled = false
     fetch(`/api/business?id=${selectedBusinessId}`)
       .then((r) => r.json())

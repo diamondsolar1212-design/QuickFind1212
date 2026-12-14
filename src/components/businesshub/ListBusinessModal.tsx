@@ -254,6 +254,14 @@ export function ListBusinessModal({ open, onClose }: Props) {
 
   const update = (k: string, v: any) => setForm((f) => ({ ...f, [k]: v }))
 
+  // Until the seller picks a category by hand, it follows the business name so
+  // the AI direction card, the listing filters and the generated site all agree
+  // ("Coastal Catch Seafood Kitchen" is a restaurant, not a grocery store).
+  const detectedCategory = !categoryPicked && form.name.trim() ? detectCategoryFromName(form.name) : null
+  if (detectedCategory && detectedCategory !== form.category) {
+    setForm((f) => ({ ...f, category: detectedCategory }))
+  }
+
   // Until the seller edits the state (or the map lookup sets one), the state
   // follows the city they type: "Bengaluru" fills in Karnataka.
   const stateTouched = useRef(false)
@@ -286,12 +294,12 @@ export function ListBusinessModal({ open, onClose }: Props) {
   )
 
   // The director's strongest match drives the recommended family as soon as
-  // the details are known. A manual choice still wins.
+  // the details are known. A manual choice still wins. Adopting it during render
+  // means the template grid never paints the previous recommendation first.
   const recommendedTemplate = direction.family
-  useEffect(() => {
-    if (templatePicked) return
+  if (!templatePicked && form.template !== recommendedTemplate) {
     setForm((f) => (f.template === recommendedTemplate ? f : { ...f, template: recommendedTemplate }))
-  }, [recommendedTemplate, templatePicked])
+  }
 
   // The director's ranking first (best match, then alternates), the rest keep
   // the curated order so all five designs stay reachable.
@@ -2279,7 +2287,9 @@ function WebsitePreview({
   const appliedInlineRef = useRef(0)
   // Escape / Done needs the newest HTML without re-binding listeners every keystroke.
   const htmlRef = useRef(html)
-  htmlRef.current = html
+  useEffect(() => {
+    htmlRef.current = html
+  }, [html])
 
   // Keep typing responsive: reload the preview a beat after the last keystroke.
   useEffect(() => {
@@ -2299,7 +2309,9 @@ function WebsitePreview({
   // The iframe announces itself once its page script is running; answer with the
   // current page + edit mode so a reload never falls back to the home page.
   const sendEditModeRef = useRef(sendEditMode)
-  sendEditModeRef.current = sendEditMode
+  useEffect(() => {
+    sendEditModeRef.current = sendEditMode
+  }, [sendEditMode])
 
   // srcDoc reloads reset the iframe, so re-send the mode after each update.
   useEffect(() => {

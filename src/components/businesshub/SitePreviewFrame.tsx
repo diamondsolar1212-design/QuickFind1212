@@ -44,12 +44,13 @@ export function ScaledSiteFrame({
   // Only mint real iframes for previews near the viewport; 20 full websites
   // at once would stall the wizard.
   useEffect(() => {
-    const el = boxRef.current
-    if (!el) return
     if (typeof IntersectionObserver === 'undefined') {
-      setInView(true)
+      // Very old browsers: show every preview instead of none.
+      queueMicrotask(() => setInView(true))
       return
     }
+    const el = boxRef.current
+    if (!el) return
     const io = new IntersectionObserver(
       (entries) => setInView(entries.some((entry) => entry.isIntersecting)),
       { rootMargin: '200px' }

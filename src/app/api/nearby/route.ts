@@ -1,6 +1,70 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { searchGoogleNearby } from '@/lib/google-places'
 
+// Public Overpass mirrors rate-limit anonymous callers (they expect a real
+// User-Agent) and their databases occasionally go offline, so every request
+// races the mirrors and uses the first valid JSON answer.
+const OVERPASS_MIRRORS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+]
+
+const OVERPASS_HEADERS = {
+  'Content-Type': 'application/x-www-form-urlencoded',
+  Accept: 'application/json',
+  'User-Agent': 'BusinessHubIndia/1.0 (local business directory; https://businesshub.local)'
+}
+
+const OVERPASS_BUDGET_MS = 20000
+const NEARBY_CACHE_MS = 10 * 60 * 1000
+const NEARBY_FAILURE_CACHE_MS = 30 * 1000
+const nearbyCache = new Map<string, { at: number; ttl: number; payload: unknown }>()
+
+function fetchMirror(url: string, query: string): Promise<any> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), OVERPASS_BUDGET_MS)
+  return fetch(url, {
+    method: 'POST',
+    headers: OVERPASS_HEADERS,
+    body: 'data=' + encodeURIComponent(query),
+    signal: controller.signal,
+    cache: 'no-store'
+  })
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`${url} responded ${res.status}`)
+      const text = await res.text()
+      let data: any
+      try {
+        data = JSON.parse(text)
+      } catch {
+        // Mirrors answer with an HTML error page when their database is down.
+        throw new Error(`${url} returned a non-JSON response`)
+      }
+      if (!data || !Array.isArray(data.elements)) {
+        throw new Error(`${url} returned no elements list`)
+      }
+      return data
+    })
+    .finally(() => clearTimeout(timer))
+}
+
+/** First mirror that answers with usable JSON wins; otherwise throw. */
+function fetchOverpass(query: string): Promise<any> {
+  return new Promise((resolve, reject) => {
+    let pending = OVERPASS_MIRRORS.length
+    const errors: string[] = []
+    OVERPASS_MIRRORS.forEach((url) => {
+      fetchMirror(url, query).then(resolve, (err: any) => {
+        errors.push(String(err?.message || err))
+        pending -= 1
+        if (pending === 0) reject(new Error(errors.join('; ')))
+      })
+    })
+  })
+}
+
 // Haversine distance in km
 function haversine(lat1: number, lng1: number, lat2: number, lng2: number) {
   const R = 6371
@@ -115,53 +179,34 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Build Overpass QL query — fetch amenities + shops in radius
-    const query = `[out:json][timeout:10];(
-      node["amenity"~"restaurant|cafe|fast_food|pharmacy|hospital|clinic|doctors|bank|fuel|cinema|theatre"](around:${safeRadius},${userLat},${userLng});
-      node["shop"~"supermarket|convenience|clothes|fashion|mobile_phone|electronics|bakery|hairdresser|beauty"](around:${safeRadius},${userLat},${userLng});
-      node["tourism"](around:${safeRadius},${userLat},${userLng});
-    );out body 50;`
+    // Cached responses keep repeat lookups instant and stay gentle on the
+    // public Overpass servers.
+    const cacheKey = `${userLat.toFixed(3)},${userLng.toFixed(3)},${safeRadius},${safeLimit}`
+    const cached = nearbyCache.get(cacheKey)
+    if (cached && Date.now() - cached.at < cached.ttl) {
+      return NextResponse.json(cached.payload)
+    }
 
-    const overpassUrls = [
-      'https://overpass.kumi.systems/api/interpreter', // Mirror 1
-      'https://overpass-api.de/api/interpreter', // Mirror 2 (main)
-      'https://overpass.private.coffee/api/interpreter' // Mirror 3
-    ]
+    // Build Overpass QL query — fetch amenities + shops in radius
+    const query = `[out:json][timeout:20];(
+      nwr["amenity"~"restaurant|cafe|fast_food|pharmacy|hospital|clinic|doctors|bank|fuel|cinema|theatre|marketplace"](around:${safeRadius},${userLat},${userLng});
+      nwr["shop"~"supermarket|convenience|department_store|clothes|fashion|mobile_phone|electronics|bakery|hairdresser|beauty|grocery|general"](around:${safeRadius},${userLat},${userLng});
+      nwr["tourism"](around:${safeRadius},${userLat},${userLng});
+    );out center 60;`
 
     let overpassData: any = null
     let lastError: any = null
 
-    for (const overpassUrl of overpassUrls) {
-      try {
-        const controller = new AbortController()
-        const timeoutId = setTimeout(() => controller.abort(), 15000) // 15s per mirror
-
-        try {
-          const overpassRes = await fetch(overpassUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'data=' + encodeURIComponent(query),
-            signal: controller.signal
-          })
-
-          if (overpassRes.ok) {
-            overpassData = await overpassRes.json()
-            break
-          } else {
-            lastError = new Error(`Overpass responded ${overpassRes.status}`)
-          }
-        } finally {
-          clearTimeout(timeoutId)
-        }
-      } catch (err: any) {
-        lastError = err
-        // Try next mirror
-      }
+    try {
+      overpassData = await fetchOverpass(query)
+    } catch (err: any) {
+      lastError = err
     }
 
-    // If Overpass failed entirely, return graceful empty state with helpful message
+    // If Overpass failed entirely, return a graceful empty state and remember
+    // the miss briefly so a reload loop cannot hammer the mirrors.
     if (!overpassData) {
-      return NextResponse.json({
+      const payload = {
         nearby: [],
         total: 0,
         source: 'openstreetmap',
@@ -169,18 +214,30 @@ export async function GET(request: NextRequest) {
         radius: safeRadius,
         error: 'Nearby places service is busy right now. Please try again in a moment.',
         details: lastError?.message || 'Network error'
-      })
+      }
+      nearbyCache.set(cacheKey, { at: Date.now(), ttl: NEARBY_FAILURE_CACHE_MS, payload })
+      return NextResponse.json(payload)
     }
 
     const elements = overpassData.elements || []
 
+    // Ways and relations arrive with a `center` instead of lat/lon.
+    const coordsOf = (el: any) => ({
+      lat: Number(el?.lat ?? el?.center?.lat),
+      lng: Number(el?.lon ?? el?.center?.lon)
+    })
+
     // Convert to our nearby POI format
     const nearby = elements
-      .filter((el: any) => el.lat && el.lon && el.tags && (el.tags.name || el.tags.amenity || el.tags.shop))
+      .filter((el: any) => {
+        const { lat, lng } = coordsOf(el)
+        return Number.isFinite(lat) && Number.isFinite(lng) && el.tags && (el.tags.name || el.tags.amenity || el.tags.shop)
+      })
       .map((el: any) => {
+        const { lat, lng } = coordsOf(el)
         const tags = el.tags || {}
         const meta = mapOsmToCategory(tags)
-        const distance = haversine(userLat, userLng, el.lat, el.lon)
+        const distance = haversine(userLat, userLng, lat, lng)
         return {
           id: `osm-${el.id}`,
           name: tags.name || `${meta.category} Place`,
@@ -198,8 +255,8 @@ export async function GET(request: NextRequest) {
             return digits.length >= 10 && digits.length <= 15 ? digits : ''
           })(),
           website: tags['website'] || tags['contact:website'] || '',
-          lat: el.lat,
-          lng: el.lon,
+          lat,
+          lng,
           distance: Math.round(distance * 10) / 10,
           source: 'openstreetmap'
         }
@@ -208,13 +265,17 @@ export async function GET(request: NextRequest) {
       .sort((a: any, b: any) => a.distance - b.distance)
       .slice(0, safeLimit)
 
-    return NextResponse.json({
+    const payload = {
       nearby,
       total: nearby.length,
       source: 'openstreetmap',
       provider: 'OpenStreetMap via Overpass API',
       radius: safeRadius
-    })
+    }
+
+    if (nearby.length > 0) nearbyCache.set(cacheKey, { at: Date.now(), ttl: NEARBY_CACHE_MS, payload })
+
+    return NextResponse.json(payload)
   } catch (err: any) {
     console.error('[GET /api/nearby]', err.message || err)
 

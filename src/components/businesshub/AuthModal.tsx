@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -29,10 +29,13 @@ export function AuthModal({ open, onClose, defaultRole }: Props) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
 
-  // Default role passed in by parent (e.g. owner signup CTA)
-  useEffect(() => {
+  // Default role passed in by parent (e.g. owner signup CTA). Adjusting state
+  // during render keeps it in step without an extra effect pass.
+  const [roleProp, setRoleProp] = useState(defaultRole)
+  if (defaultRole !== roleProp) {
+    setRoleProp(defaultRole)
     if (defaultRole) setRole(defaultRole)
-  }, [defaultRole])
+  }
 
   const handleSubmit = async () => {
     if (!email || !password) {

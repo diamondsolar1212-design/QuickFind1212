@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -64,9 +64,11 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
   const [submitting, setSubmitting] = useState(false)
 
   // Keep the review name in sync when the visitor signs in or out.
-  useEffect(() => {
+  const [nameOwner, setNameOwner] = useState(`${user?.id || ''}|${user?.name || ''}`)
+  if (`${user?.id || ''}|${user?.name || ''}` !== nameOwner) {
+    setNameOwner(`${user?.id || ''}|${user?.name || ''}`)
     if (user?.name) setReviewName(user.name)
-  }, [user?.id, user?.name])
+  }
 
   // Template previews run the real generator on this listing's own photos,
   // hero picks and catalogue, so each card is the site the owner would get.

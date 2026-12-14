@@ -20,27 +20,95 @@ export interface SuggestionInput {
   state?: string
 }
 
-// Name keywords → category. The first matching rule with the most hits wins.
-const CATEGORY_HINTS: Array<{ category: string; keywords: RegExp }> = [
-  { category: 'Grocery & Essentials', keywords: /kirana|grocery|groceries|supermarket|super mart|mart|provision|general store|daily needs?|vegetables?|fruits?|dairy|staples?/i },
-  { category: 'Restaurants', keywords: /restaurant|restro|dhaba|biryani|pizza|burger|dining|dine|eatery|food court|kitchen|cuisine|thali/i },
-  { category: 'Home Services', keywords: /home service|plumber|plumbing|electrician|electrical|cleaning|pest control|appliance repair|carpenter|carpentry|painter|painting service|handyman/i },
-  { category: 'Textiles & Apparel', keywords: /saree|sari|garment|boutique|fashion|textile|tailor|clothing|apparel|lehenga|kurta|dress|fabric/i },
-  { category: 'Food & Sweets', keywords: /sweet|mithai|halwai|bakery|bake|cake|dessert|namkeen|confection/i },
-  { category: 'Food & Beverages', keywords: /cafe|coffee|tea|juice|beverage|snack|fast food|cloud kitchen/i },
-  { category: 'Automobile', keywords: /car|bike|motor|automobile|vehicle|garage|tyre|tire|showroom|scooter/i },
-  { category: 'Electronics', keywords: /electronic|mobile|smartphone|laptop|computer|tv|television|appliance|gadget|inverter/i },
-  { category: 'Beauty & Personal Care', keywords: /salon|beauty|parlour|parlor|makeup|hair|nail|skin|facial|bridal/i },
-  { category: 'Health & Wellness', keywords: /wellness|yoga|gym|fitness|ayurveda|massage|spa|nutrition|physio|meditation/i },
-  { category: 'Handicrafts & Art', keywords: /handicraft|craft|art|painting|pottery|handmade|decor|sculpture|artisan/i },
-  { category: 'Real Estate', keywords: /real estate|property|builder|flat|apartment|plot|rent|estate|realtor/i },
-  { category: 'Doctors', keywords: /clinic|doctor|hospital|dental|dentist|medical|diagnostic|physician|pediatric|ortho/i },
-  { category: 'Wedding Planning', keywords: /wedding|shaadi|marriage|event|decorator|caterer|planner|invitation/i },
-  { category: 'Education', keywords: /school|academy|coaching|tuition|institute|college|learning|classes|tutorial/i },
-  { category: 'Travel Booking', keywords: /travel|tour|holiday|trip|visa|ticket|flight|hotel booking|honeymoon/i },
-  { category: 'B2B Suppliers', keywords: /wholesale|supplier|distributor|manufacturer|factory|packaging|industrial|bulk|trading/i },
-  { category: 'Repair Services', keywords: /repair|service center|mobile repair|laptop repair|water purifier|technician|service centre/i }
+// Name keywords → category. Matching is whole-word (with a plural tolerance) so
+// "Coastal Catch Seafood Kitchen" reads as a restaurant while letters hidden
+// inside words ("party", "smart") never trigger a category.
+const CATEGORY_HINTS: Array<{ category: string; keywords: string[] }> = [
+  {
+    category: 'Grocery & Essentials',
+    keywords: ['kirana', 'grocery', 'groceries', 'supermarket', 'super mart', 'mart', 'provision', 'general store', 'daily needs', 'daily need', 'vegetable', 'vegetables', 'fruit', 'fruits', 'dairy', 'staple', 'staples']
+  },
+  {
+    category: 'Restaurants',
+    keywords: ['restaurant', 'restro', 'dhaba', 'biryani', 'pizza', 'burger', 'dining', 'dine', 'eatery', 'food court', 'kitchen', 'cuisine', 'thali']
+  },
+  {
+    category: 'Home Services',
+    keywords: ['home service', 'home services', 'plumber', 'plumbing', 'electrician', 'electrical', 'cleaning', 'pest control', 'appliance repair', 'carpenter', 'carpentry', 'painter', 'painting service', 'handyman']
+  },
+  {
+    category: 'Textiles & Apparel',
+    keywords: ['saree', 'sari', 'garment', 'boutique', 'fashion', 'textile', 'tailor', 'clothing', 'apparel', 'lehenga', 'kurta', 'dress', 'fabric']
+  },
+  {
+    category: 'Food & Sweets',
+    keywords: ['sweet', 'sweets', 'mithai', 'halwai', 'bakery', 'bake', 'cake', 'dessert', 'namkeen', 'confection']
+  },
+  {
+    category: 'Food & Beverages',
+    keywords: ['cafe', 'coffee', 'tea', 'juice', 'beverage', 'snack', 'fast food', 'cloud kitchen']
+  },
+  {
+    category: 'Automobile',
+    keywords: ['car', 'bike', 'motor', 'automobile', 'vehicle', 'garage', 'tyre', 'tire', 'showroom', 'scooter']
+  },
+  {
+    category: 'Electronics',
+    keywords: ['electronic', 'electronics', 'mobile', 'smartphone', 'laptop', 'computer', 'tv', 'television', 'appliance', 'gadget', 'inverter']
+  },
+  {
+    category: 'Beauty & Personal Care',
+    keywords: ['salon', 'beauty', 'parlour', 'parlor', 'makeup', 'hair', 'nail', 'skin', 'facial', 'bridal']
+  },
+  {
+    category: 'Health & Wellness',
+    keywords: ['wellness', 'yoga', 'gym', 'fitness', 'ayurveda', 'massage', 'spa', 'nutrition', 'physio', 'meditation']
+  },
+  {
+    category: 'Handicrafts & Art',
+    keywords: ['handicraft', 'craft', 'art', 'painting', 'pottery', 'handmade', 'decor', 'sculpture', 'artisan']
+  },
+  {
+    category: 'Real Estate',
+    keywords: ['real estate', 'property', 'builder', 'flat', 'apartment', 'plot', 'rent', 'estate', 'realtor']
+  },
+  {
+    category: 'Doctors',
+    keywords: ['clinic', 'doctor', 'hospital', 'dental', 'dentist', 'medical', 'diagnostic', 'physician', 'pediatric', 'ortho']
+  },
+  {
+    category: 'Wedding Planning',
+    keywords: ['wedding', 'shaadi', 'marriage', 'event', 'decorator', 'caterer', 'planner', 'invitation']
+  },
+  {
+    category: 'Education',
+    keywords: ['school', 'academy', 'coaching', 'tuition', 'institute', 'college', 'learning', 'classes', 'tutorial']
+  },
+  {
+    category: 'Travel Booking',
+    keywords: ['travel', 'tour', 'holiday', 'trip', 'visa', 'ticket', 'flight', 'hotel booking', 'honeymoon']
+  },
+  {
+    category: 'B2B Suppliers',
+    keywords: ['wholesale', 'supplier', 'distributor', 'manufacturer', 'factory', 'packaging', 'industrial', 'bulk', 'trading']
+  },
+  {
+    category: 'Repair Services',
+    keywords: ['repair', 'service center', 'service centre', 'mobile repair', 'laptop repair', 'water purifier', 'technician']
+  }
 ]
+
+/** Pads the name into a " word word " string so keyword hits stay whole-word. */
+function wordsOf(value: string): string {
+  return ` ${String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `
+}
+
+function hasKeyword(text: string, keyword: string): boolean {
+  if (!keyword) return false
+  if (text.includes(` ${keyword} `)) return true
+  if (keyword.endsWith('y') && text.includes(` ${keyword.slice(0, -1)}ies `)) return true
+  return text.includes(` ${keyword}s `) || text.includes(` ${keyword}es `)
+}
 
 const RELATED_CATEGORIES: Record<string, string[]> = {
   'Grocery & Essentials': ['Food & Sweets', 'B2B Suppliers', 'Food & Beverages'],
@@ -136,11 +204,11 @@ const DEFAULT_OFFERINGS = OFFERINGS.Other
 
 /** Best category match for a business name, or null when nothing matches. */
 export function detectCategoryFromName(name: string): string | null {
-  const text = String(name || '')
+  const text = wordsOf(name)
+  if (!text.trim()) return null
   let best: { category: string; score: number } | null = null
   for (const hint of CATEGORY_HINTS) {
-    const matches = text.match(hint.keywords)
-    const score = matches ? matches.length : 0
+    const score = hint.keywords.reduce((total, keyword) => total + (hasKeyword(text, keyword) ? 1 : 0), 0)
     if (score > 0 && (!best || score > best.score)) best = { category: hint.category, score }
   }
   return best ? best.category : null

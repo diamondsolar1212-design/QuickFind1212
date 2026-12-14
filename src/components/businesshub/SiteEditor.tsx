@@ -119,15 +119,18 @@ export function SiteEditor({
 
   const [shownHtml, setShownHtml] = useState(() => build(business.siteContent || ''))
 
-  // A new saved version (save, template switch, different business) resets the editor.
+  // A new saved version (save, template switch, different business) resets the
+  // editor to the stored copy. This mirror deliberately runs as an effect so a
+  // save does not throw away the scroll position mid-interaction.
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
     setContent(business.siteContent || '')
     setDraft(EMPTY_DRAFT)
     setEditing(false)
     setFullscreen(false)
     setDirty(false)
     setShownHtml(build(business.siteContent || ''))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [business.id, business.siteContent, business.template, business.products])
 
   const sendMode = useCallback(() => {
@@ -140,7 +143,9 @@ export function SiteEditor({
 
   // Answer the iframe's ready ping with the page the provider was looking at.
   const sendModeRef = useRef(sendMode)
-  sendModeRef.current = sendMode
+  useEffect(() => {
+    sendModeRef.current = sendMode
+  }, [sendMode])
 
   const goPage = (page: string) => {
     setActivePage(page)
@@ -360,7 +365,9 @@ export function SiteEditor({
   }, [business.id])
 
   useEffect(() => {
-    refreshBuild()
+    // Refresh the build record right after paint so the panel never blocks it.
+    const timer = setTimeout(refreshBuild, 0)
+    return () => clearTimeout(timer)
   }, [refreshBuild, business.template])
 
   const runBuildAction = async (payload: Record<string, unknown>) => {

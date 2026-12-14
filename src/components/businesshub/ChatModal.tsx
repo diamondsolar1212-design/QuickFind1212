@@ -55,40 +55,53 @@ export function ChatModal({ open, onClose, businessId, businessName, conversatio
     if (node) node.scrollTop = node.scrollHeight
   }, [])
 
+  // A thread handed in by the parent wins while the modal opens; adopting it
+  // during render keeps the first paint on the right conversation.
+  const [conversationProp, setConversationProp] = useState(conversationId)
+  if (conversationId && conversationId !== conversationProp) {
+    setConversationProp(conversationId)
+    setActiveId(conversationId)
+  }
+  // Signed out (or no listing to talk to) clears any thread left behind.
+  if (open && !conversationId && (!user || !businessId) && activeId !== null) {
+    setActiveId(null)
+  }
+
   // Open the thread (reusing an existing conversation when there is one).
   useEffect(() => {
     if (!open) return
-    if (conversationId) {
-      setActiveId(conversationId)
-      return
-    }
-    if (!user || !businessId) {
-      setActiveId(null)
-      return
-    }
+    if (conversationId) return
+    if (!user || !businessId) return
     let cancelled = false
-    setStarting(true)
-    fetch('/api/chat/start', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ businessId, customerId: user.id })
-    })
-      .then(async (res) => {
-        const data = await res.json().catch(() => ({}))
-        if (!res.ok) throw new Error(data.error || 'Could not start chat')
-        return data
+    // Starting the request one tick later keeps the spinner update out of the
+    // effect body (and off the first paint).
+    const timer = setTimeout(() => {
+      setStarting(true)
+      fetch('/api/chat/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ businessId, customerId: user.id })
       })
-      .then((data) => {
-        if (cancelled) return
-        setActiveId(data.conversation?.id || null)
-      })
-      .catch((err) => {
-        if (!cancelled) toast.error(err.message || 'Could not start chat')
-      })
-      .finally(() => {
-        if (!cancelled) setStarting(false)
-      })
-    return () => { cancelled = true }
+        .then(async (res) => {
+          const data = await res.json().catch(() => ({}))
+          if (!res.ok) throw new Error(data.error || 'Could not start chat')
+          return data
+        })
+        .then((data) => {
+          if (cancelled) return
+          setActiveId(data.conversation?.id || null)
+        })
+        .catch((err) => {
+          if (!cancelled) toast.error(err.message || 'Could not start chat')
+        })
+        .finally(() => {
+          if (!cancelled) setStarting(false)
+        })
+    }, 0)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
   }, [open, conversationId, businessId, user])
 
   // Poll the thread while the modal is open.
@@ -98,6 +111,7 @@ export function ChatModal({ open, onClose, businessId, businessName, conversatio
     let timer: ReturnType<typeof setTimeout> | null = null
 
     const load = async (initial: boolean) => {
+      if (initial && messages.length === 0) setLoading(true)
       try {
         const res = await fetch(`/api/chat/messages?conversationId=${encodeURIComponent(activeId)}&userId=${encodeURIComponent(user.id)}`)
         const data = await res.json().catch(() => ({}))
@@ -118,15 +132,12 @@ export function ChatModal({ open, onClose, businessId, businessName, conversatio
       }
     }
 
-    setLoading(messages.length === 0)
-    load(true)
+    void load(true)
     return () => {
       cancelled = true
       if (timer) clearTimeout(timer)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, activeId, user?.id])
-
   useEffect(() => {
     if (messages.length) requestAnimationFrame(scrollToBottom)
   }, [messages.length, scrollToBottom])
