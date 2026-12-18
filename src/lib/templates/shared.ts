@@ -530,6 +530,14 @@ function parseContentRecord(raw: unknown): Record<string, unknown> {
   return parsed as Record<string, unknown>
 }
 
+const STOCK_CREDIT_LIMIT = 420
+
+/** Attribution line for stock photos fetched during the AI website build. */
+export function stockPhotoCredits(business: BusinessData): string {
+  const record = parseContentRecord(business.siteContent)
+  return String(record.stockCredits ?? '').replace(/\s+/g, ' ').trim().slice(0, STOCK_CREDIT_LIMIT)
+}
+
 // Click-to-edit text is stored as { texts: { "<dom path>": "new copy" } }.
 // A path is built from tag names plus sibling indexes, e.g. "main.0>h2.1",
 // so it survives a reload as long as the template markup itself is unchanged.
@@ -576,6 +584,8 @@ export function sanitizeSiteContent(raw: unknown): string {
     }
   }
   if (Object.keys(texts).length > 0) out.texts = texts
+  const stockCredits = String(record.stockCredits ?? '').replace(/\s+/g, ' ').trim().slice(0, STOCK_CREDIT_LIMIT)
+  if (stockCredits) out.stockCredits = stockCredits
   return Object.keys(out).length > 0 ? JSON.stringify(out) : ''
 }
 

@@ -29,6 +29,7 @@ import {
   secondaryCta,
   siteLinkHtml,
   starsHtml,
+  stockPhotoCredits,
   telHref,
   truncate,
   UI_SCRIPT,
@@ -678,6 +679,7 @@ function navHtml(pages: PageDescriptor[], base: string, b: BusinessData, t: Fami
 function footerHtml(ctx: ContentContext, pages: PageDescriptor[], base: string, b: BusinessData, f: FactSheet): string {
   const place = listText([ctx.city, ctx.state], ', ')
   const reviews = reviewCountOf(b)
+  const credits = stockPhotoCredits(b)
   return `
   <footer class="foot">
     <div class="foot-inner">
@@ -702,6 +704,7 @@ function footerHtml(ctx: ContentContext, pages: PageDescriptor[], base: string, 
     <div class="copyright">
       <p>&copy; <span data-year>${new Date().getFullYear()}</span> ${escapeHtml(b.name || 'Business')}. All rights reserved.</p>
       <span>${escapeHtml(listText([place, reviews > 0 ? `${reviews} customer reviews` : '']))}</span>
+      ${credits ? `<span class="photo-credit">Photos: ${escapeHtml(credits)}</span>` : ''}
     </div>
   </footer>`
 }

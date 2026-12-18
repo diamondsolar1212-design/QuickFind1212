@@ -80,19 +80,71 @@ const EMPTY_SITE_COPY: SiteCopyFields = {
 
 const SITE_COPY_KEYS = Object.keys(EMPTY_SITE_COPY) as Array<keyof SiteCopyFields>
 
+interface StockPhoto {
+  url: string
+  title: string
+  creator: string
+  license: string
+  licenseLabel: string
+  source?: string
+}
+
+interface SiteAssetDesign {
+  family: string
+  label: string
+  palette: {
+    background: string
+    surface: string
+    ink: string
+    accent: string
+    muted: string
+  }
+  fonts: {
+    heading: string
+    body: string
+    google: string
+  }
+}
+
+interface SiteAssetsResponse {
+  ok?: boolean
+  fallback?: boolean
+  source?: string
+  images?: StockPhoto[]
+  design?: SiteAssetDesign | null
+}
+
+/** Short attribution line stored in siteContent and shown in the site footer. */
+function stockCreditsLine(photos: StockPhoto[]): string {
+  if (photos.length === 0) return ''
+  const parts = photos.slice(0, 4).map((photo) => {
+    const title = String(photo.title || 'Stock photo').replace(/\s+/g, ' ').trim().slice(0, 42)
+    const creator = String(photo.creator || 'Openverse contributor').replace(/\s+/g, ' ').trim().slice(0, 28)
+    const license = String(photo.licenseLabel || photo.license || '').trim()
+    return `${title} by ${creator}${license ? ` (${license})` : ''}`
+  })
+  const more = photos.length > 4 ? `; +${photos.length - 4} more` : ''
+  const sourceNames = new Set(
+    photos.map((photo) => (String(photo.source || '').toLowerCase() === 'wikimedia' ? 'Wikimedia Commons' : 'Openverse'))
+  )
+  const via = Array.from(sourceNames).join(' / ')
+  return `${parts.join('; ')}${more} — via ${via || 'Openverse'}`.replace(/\s+/g, ' ').trim().slice(0, 400)
+}
+
 // What the AI Design Director "does" while auto-create runs. Shown as a short
 // progress sequence so the generated site feels authored, not just filled in.
 const AI_BUILD_STEPS = [
   'Reading your business details',
   'Recognising your trade',
   'Choosing the best of five premium designs',
+  'Fetching stock photos & design assets',
   'Writing your page copy',
   'Placing products, photos and buttons',
   'Building your pages'
 ]
 
 /** Only non-empty overrides are stored, so templates keep their own copy by default. */
-function siteContentJson(copy: SiteCopyFields, texts: Record<string, string> = {}): string {
+function siteContentJson(copy: SiteCopyFields, texts: Record<string, string> = {}, stockCredits = ''): string {
   const out: Record<string, unknown> = {}
   for (const [key, value] of Object.entries(copy)) {
     const trimmed = value.trim()
@@ -104,6 +156,8 @@ function siteContentJson(copy: SiteCopyFields, texts: Record<string, string> = {
     if (trimmed) cleanedTexts[key] = trimmed
   }
   if (Object.keys(cleanedTexts).length > 0) out.texts = cleanedTexts
+  const credits = String(stockCredits ?? '').replace(/\s+/g, ' ').trim().slice(0, 420)
+  if (credits) out.stockCredits = credits
   return Object.keys(out).length > 0 ? JSON.stringify(out) : ''
 }
 
@@ -160,6 +214,8 @@ interface DesignSnapshot {
   cta2Url: string
   heroImages: string
   heroAutoScroll: boolean
+  imageUrls: string
+  profileImage: string
   /** Editable page copy, buttons and custom links carried by this snapshot. */
   copy: SiteCopyFields
   siteContent: string
@@ -202,6 +258,9 @@ export function ListBusinessModal({ open, onClose }: Props) {
   const [categoryPicked, setCategoryPicked] = useState(false)
   const [profileImage, setProfileImage] = useState('')
   const [galleryImages, setGalleryImages] = useState<string[]>([])
+  const [stockPhotos, setStockPhotos] = useState<StockPhoto[]>([])
+  const [assetDesign, setAssetDesign] = useState<SiteAssetDesign | null>(null)
+  const [assetNote, setAssetNote] = useState('')
   const [liveTracking, setLiveTracking] = useState(false)
   // True once the provider picks a template by hand; until then the template
   // follows the category chosen in the Business Details step.
@@ -311,16 +370,27 @@ export function ListBusinessModal({ open, onClose }: Props) {
     return [...SITE_TEMPLATES].sort((a, b) => rank(a.id) - rank(b.id))
   }, [direction.families])
 
-  const totalImages = (profileImage ? 1 : 0) + galleryImages.length
+  const uploadedImageCount = (profileImage ? 1 : 0) + galleryImages.length
+  const stockUrls = useMemo(() => stockPhotos.map((photo) => photo.url).filter(Boolean), [stockPhotos])
+  const stockCredits = useMemo(() => stockCreditsLine(stockPhotos), [stockPhotos])
+  // Uploaded photos always win; fetched stock photos fill the site otherwise.
+  const usingStock = uploadedImageCount === 0 && stockUrls.length > 0
+  const totalImages = uploadedImageCount > 0 ? uploadedImageCount : stockUrls.length
   const allImages = useMemo(
     () => (profileImage ? [profileImage, ...galleryImages] : galleryImages),
     [profileImage, galleryImages]
   )
+  const effectiveProfileImage = profileImage || (usingStock ? stockUrls[0] : '')
+  const effectiveGalleryUrls = galleryImages.length > 0
+    ? galleryImages
+    : (usingStock ? stockUrls.slice(effectiveProfileImage === stockUrls[0] ? 1 : 0) : [])
   // A brand-new website opens with ready-made hero photos, so the scrolling
   // strip is never empty; uploaded photos take over as soon as there are any.
-  const heroFallback = allImages.length > 0 ? allImages : DEFAULT_HERO_PICK
+  const heroFallback = allImages.length > 0
+    ? allImages
+    : (stockUrls.length > 0 ? stockUrls : DEFAULT_HERO_PICK)
   const heroSelected = heroImages.length > 0 ? heroImages : heroFallback
-  const heroChoices = Array.from(new Set([...allImages, ...DEFAULT_HERO_IMAGES]))
+  const heroChoices = Array.from(new Set([...allImages, ...stockUrls, ...DEFAULT_HERO_IMAGES]))
 
   // Snapshot of everything the generated website needs, so every wizard step
   // can show the same live preview without duplicating the mapping.
@@ -338,8 +408,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
     website: form.website,
     rating: 4.5,
     reviewCount: 100,
-    profileImage,
-    imageUrls: galleryImages.join(','),
+    profileImage: effectiveProfileImage,
+    imageUrls: effectiveGalleryUrls.join(','),
     products: catalogProducts.length > 0 ? JSON.stringify(catalogProducts) : '',
     hours: '',
     themeColor,
@@ -352,7 +422,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     heroImages: heroSelected.join(','),
     heroAutoScroll,
     siteMode,
-    siteContent: siteContentJson(siteCopy, siteTexts),
+    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : ''),
     fontChoice,
     layoutStyle,
     showGallery,
@@ -367,7 +437,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
     profileImage, galleryImages, catalogProducts, themeColor,
     ctaLabel, ctaUrl, cta2Label, cta2Url, siteLinks,
     heroImages, heroAutoScroll, siteMode, siteCopy, siteTexts,
-    fontChoice, layoutStyle, showGallery, showHours, showReviews, showMap, showProducts
+    fontChoice, layoutStyle, showGallery, showHours, showReviews, showMap, showProducts,
+    effectiveProfileImage, effectiveGalleryUrls, usingStock, stockCredits
   ])
 
   // Full website copy for the current details. The auto-create flow uses this
@@ -399,14 +470,22 @@ export function ListBusinessModal({ open, onClose }: Props) {
 
   // Everything auto-create needs, derived from the business details. Manual
   // choices already made by the provider win, so auto-create never wipes work.
-  const autoDesign = useMemo<DesignSnapshot>(() => {
+  // Fetched stock photos fill the gallery/hero when the provider uploaded none.
+  const buildAutoDesign = useCallback((stockPhotoUrls: string[], stockCreditsText: string): DesignSnapshot => {
     const profile = profileFor(form.category)
     const family = direction.family
     // A template picked by hand keeps its own palette and type pairing.
     const selectedFamily = templatePicked ? form.template : family
     const tpl = templateById(selectedFamily)
-    const photos = allImages.length > 0 ? allImages : defaultHeroImages(direction.heroCategory)
-    const heroPool = Array.from(new Set([...photos, ...defaultHeroImages(direction.heroCategory)]))
+    const hasUploads = allImages.length > 0
+    const defaults = defaultHeroImages(direction.heroCategory)
+    const stock = hasUploads ? [] : stockPhotoUrls.filter(Boolean)
+    const photos = hasUploads
+      ? allImages
+      : (stock.length >= 4 ? stock : Array.from(new Set([...stock, ...defaults])))
+    const heroPool = hasUploads ? Array.from(new Set([...allImages, ...defaults])) : photos
+    const autoProfile = hasUploads ? profileImage : (stock[0] || '')
+    const autoGallery = hasUploads ? galleryImages.join(',') : stock.slice(stock.length > 0 ? 1 : 0).join(',')
     // The director already mapped the trade to four believable catalogue items,
     // so the generated site opens with its own products instead of generic
     // placeholders. Photos are reused across the items.
@@ -453,18 +532,25 @@ export function ListBusinessModal({ open, onClose }: Props) {
       cta2Url: cta2Url || '#offerings',
       heroImages: heroPool.slice(0, 8).join(','),
       heroAutoScroll: true,
+      imageUrls: autoGallery,
+      profileImage: autoProfile,
       copy: autoCopy,
-      siteContent: siteContentJson(autoCopy, siteTexts),
+      siteContent: siteContentJson(autoCopy, siteTexts, !hasUploads && stock.length > 0 ? stockCreditsText : ''),
       links: JSON.stringify(autoLinks),
       autoSampleJson: useSample ? sampleJson : undefined
     }
   }, [
     form.category, form.template, form.phone, form.whatsapp, templatePicked,
     themeColor, fontChoice, layoutStyle, showGallery, showHours, showReviews,
-    showMap, showProducts, allImages, catalogProducts, autoSampleJson, ctaLabel,
-    ctaUrl, cta2Label, cta2Url, direction, autoContent, siteCopy, siteTexts,
-    siteLinks, copyAuto, linksAuto
+    showMap, showProducts, allImages, profileImage, galleryImages, catalogProducts,
+    autoSampleJson, ctaLabel, ctaUrl, cta2Label, cta2Url, direction, autoContent,
+    siteCopy, siteTexts, siteLinks, copyAuto, linksAuto
   ])
+
+  const autoDesign = useMemo<DesignSnapshot>(
+    () => buildAutoDesign(stockUrls, stockCredits),
+    [buildAutoDesign, stockUrls, stockCredits]
+  )
 
   // Snapshot used by the normal (manual) submit path.
   const currentDesign = useMemo<DesignSnapshot>(() => ({
@@ -484,13 +570,16 @@ export function ListBusinessModal({ open, onClose }: Props) {
     cta2Url,
     heroImages: heroSelected.join(','),
     heroAutoScroll,
+    imageUrls: effectiveGalleryUrls.join(','),
+    profileImage: effectiveProfileImage,
     copy: siteCopy,
-    siteContent: siteContentJson(siteCopy, siteTexts),
+    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : ''),
     links: JSON.stringify(siteLinks.filter((link) => link.label.trim() && link.url.trim()))
   }), [
     form.template, themeColor, fontChoice, layoutStyle, showGallery, showHours,
     showReviews, showMap, showProducts, catalogProducts, ctaLabel, ctaUrl,
-    cta2Label, cta2Url, heroSelected, heroAutoScroll, siteCopy, siteTexts, siteLinks
+    cta2Label, cta2Url, heroSelected, heroAutoScroll, siteCopy, siteTexts, siteLinks,
+    effectiveGalleryUrls, effectiveProfileImage, usingStock, stockCredits
   ])
 
   // Chooser options: description variants, categories, subcategories and tags
@@ -682,7 +771,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
       if (!form.address.trim()) { toast.error('Street address is required'); return false }
       if (!form.city.trim()) { toast.error('City is required'); return false }
       if (!form.state.trim()) { toast.error('State is required'); return false }
-      if (totalImages < MIN_IMAGES) {
+      if (!autoCreated && totalImages < MIN_IMAGES) {
         toast.error(`Add at least ${MIN_IMAGES} images to create your website (${totalImages}/${MIN_IMAGES} added)`)
         return false
       }
@@ -709,8 +798,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
           ...form,
           emoji: EMOJI_MAP[form.category] || '🏪',
           imageColor: templateById(design.template)?.color || '#0d9488',
-          profileImage,
-          imageUrls: galleryImages.join(','),
+          profileImage: design.profileImage,
+          imageUrls: design.imageUrls,
           liveTracking,
           template: design.template,
           themeColor: design.themeColor,
@@ -835,6 +924,55 @@ export function ListBusinessModal({ open, onClose }: Props) {
    * (no image uploads needed); otherwise it fills the website and jumps to the
    * review step so the provider can fine-tune before publishing.
    */
+  const loadSiteAssets = async (): Promise<{
+    photos: StockPhoto[]
+    design: SiteAssetDesign | null
+    note: string
+  }> => {
+    if (allImages.length > 0) {
+      return { photos: [], design: null, note: 'Using the photos you uploaded' }
+    }
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 14000)
+    try {
+      const params = new URLSearchParams({
+        archetype: direction.archetypeId,
+        category: form.category,
+        subcategory: form.subcategory,
+        template: form.template || direction.family,
+        limit: '6'
+      })
+      const res = await fetch(`/api/site-assets?${params.toString()}`, { signal: controller.signal })
+      const data = (await res.json().catch(() => null)) as SiteAssetsResponse | null
+      const photos = Array.isArray(data?.images)
+        ? data.images
+            .filter((photo) => photo && typeof photo.url === 'string' && photo.url.startsWith('/api/stock/'))
+            .slice(0, 8)
+        : []
+      const design = data?.design || null
+      if (photos.length > 0) {
+        return {
+          photos,
+          design,
+          note: `${photos.length} licensed stock photo${photos.length === 1 ? '' : 's'} fetched from Openverse / Wikimedia Commons${design?.label ? ` · ${design.label} design kit applied` : ''}`
+        }
+      }
+      return {
+        photos: [],
+        design,
+        note: 'Stock service unavailable — built-in premium visuals & design kit applied'
+      }
+    } catch {
+      return {
+        photos: [],
+        design: null,
+        note: 'Stock service unavailable — built-in premium visuals & design kit applied'
+      }
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
   const handleAutoCreate = async (publish: boolean) => {
     if (!user) {
       toast.error('Please login first')
@@ -845,13 +983,31 @@ export function ListBusinessModal({ open, onClose }: Props) {
       setStep(1)
       return
     }
-    const design = autoDesign
-    // Short, deliberate sequence so the build reads like a designer at work.
-    // The actual generation is instant and deterministic.
-    for (let i = 0; i < AI_BUILD_STEPS.length; i++) {
-      setAiStep(i)
-      await new Promise((resolve) => setTimeout(resolve, 240))
-    }
+    const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+    // Deliberate sequence so the build reads like a designer at work: read the
+    // brief, rank the five families, fetch licensed stock photos + design kit,
+    // write copy, place content, then publish the composed pages.
+    setAiStep(0)
+    await wait(180)
+    setAiStep(1)
+    await wait(180)
+    setAiStep(2)
+    await wait(180)
+    setAiStep(3)
+    const assets = await loadSiteAssets()
+    setStockPhotos(assets.photos)
+    setAssetDesign(assets.design)
+    setAssetNote(assets.note)
+    await wait(240)
+    const design = uploadedImageCount > 0
+      ? autoDesign
+      : buildAutoDesign(assets.photos.map((photo) => photo.url), stockCreditsLine(assets.photos))
+    setAiStep(4)
+    await wait(180)
+    setAiStep(5)
+    await wait(180)
+    setAiStep(6)
+    await wait(220)
     setAiStep(-1)
     applyAutoDesign(design)
     if (publish) {
@@ -997,6 +1153,9 @@ export function ListBusinessModal({ open, onClose }: Props) {
     setSuccess(null)
     setProfileImage('')
     setGalleryImages([])
+    setStockPhotos([])
+    setAssetDesign(null)
+    setAssetNote('')
     setLiveTracking(false)
     setTemplatePicked(false)
     setAutoCreated(false)
@@ -1662,6 +1821,27 @@ export function ListBusinessModal({ open, onClose }: Props) {
                           )
                         })}
                       </div>
+                      {assetNote && (
+                        <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-2 py-1.5 text-[10px] leading-snug text-emerald-800">
+                          <div className="flex items-start gap-1.5">
+                            <Images className="w-3 h-3 mt-0.5 shrink-0" />
+                            <span>{assetNote}</span>
+                          </div>
+                          {assetDesign && (
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5 pl-[18px]">
+                              <span className="font-semibold">{assetDesign.label}</span>
+                              {[assetDesign.palette.accent, assetDesign.palette.ink, assetDesign.palette.surface, assetDesign.palette.background].map((color, i) => (
+                                <span
+                                  key={`${color}-${i}`}
+                                  className="inline-block h-2.5 w-2.5 rounded-full border border-black/10"
+                                  style={{ background: color }}
+                                />
+                              ))}
+                              <span className="text-emerald-700/80">palette &amp; typography applied</span>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                     <div className="flex flex-wrap items-center gap-2 mt-2.5 sm:pl-[42px]">
                       <Button
@@ -1904,9 +2084,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
                     <div className="flex items-center gap-3">
                       {/* Preview */}
                       <div className="w-20 h-20 rounded-lg border-2 border-dashed border-border flex items-center justify-center overflow-hidden bg-muted/30 flex-shrink-0">
-                        {profileImage ? (
-                           
-                          <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
+                        {effectiveProfileImage ? (
+                          <img src={effectiveProfileImage} alt="Profile" className="w-full h-full object-cover" />
                         ) : (
                           <Store className="w-8 h-8 text-muted-foreground/50" />
                         )}
@@ -1943,7 +2122,11 @@ export function ListBusinessModal({ open, onClose }: Props) {
                         </span>
                       </label>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">JPG/PNG/WEBP, max 5MB. This image appears in your hero banner and counts as image 1 of {MIN_IMAGES}.</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      {usingStock
+                        ? 'A licensed stock photo is used until you upload your own — uploads always take priority.'
+                        : `JPG/PNG/WEBP, max 5MB. This image appears in your hero banner and counts as image 1 of ${MIN_IMAGES}.`}
+                    </p>
                   </div>
 
                   {/* Gallery images */}
@@ -1959,19 +2142,27 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {galleryImages.map((url, idx) => (
-                        <div key={idx} className="relative w-16 h-16 rounded-lg overflow-hidden border border-border group">
-                          { }
-                          <img src={url} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
-                          <button
-                            type="button"
-                            onClick={() => removeGalleryImage(idx)}
-                            className="absolute top-0 right-0 bg-red-500 text-white p-0.5 rounded-bl-md opacity-0 group-hover:opacity-100 transition-opacity"
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        </div>
-                      ))}
+                      {usingStock
+                        ? stockUrls.map((url, idx) => (
+                            <div key={`stock-${idx}`} className="relative w-16 h-16 rounded-lg overflow-hidden border border-emerald-300">
+                              <img src={url} alt={`Stock photo ${idx + 1}`} className="w-full h-full object-cover" />
+                              <span className="absolute bottom-0 inset-x-0 bg-emerald-700/80 text-white text-[8px] font-bold text-center py-0.5">
+                                Stock
+                              </span>
+                            </div>
+                          ))
+                        : galleryImages.map((url, idx) => (
+                            <div key={idx} className="relative w-16 h-16 rounded-lg overflow-hidden border border-border group">
+                              <img src={url} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
+                              <button
+                                type="button"
+                                onClick={() => removeGalleryImage(idx)}
+                                className="absolute top-0 right-0 bg-red-500 text-white p-0.5 rounded-bl-md opacity-0 group-hover:opacity-100 transition-opacity"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </div>
+                          ))}
                       {galleryImages.length < MAX_GALLERY_IMAGES && (
                         <label className="cursor-pointer">
                           <input
@@ -1996,10 +2187,18 @@ export function ListBusinessModal({ open, onClose }: Props) {
                         </label>
                       )}
                     </div>
-                    <p className={`text-[11px] ${totalImages >= MIN_IMAGES ? 'text-emerald-600' : 'text-amber-600 font-medium'}`}>
-                      {totalImages >= MIN_IMAGES
-                        ? `✓ ${totalImages} images ready — your website gallery is complete.`
-                        : `Add ${MIN_IMAGES - totalImages} more image${MIN_IMAGES - totalImages === 1 ? '' : 's'} to unlock your website. Minimum ${MIN_IMAGES} images (profile + gallery) required.`}
+                    <p className={`text-[11px] ${
+                      usingStock || totalImages >= MIN_IMAGES || autoCreated
+                        ? 'text-emerald-600'
+                        : 'text-amber-600 font-medium'
+                    }`}>
+                      {usingStock
+                        ? `✓ ${stockUrls.length} licensed stock photos ready — upload your own photos to replace them.`
+                        : totalImages >= MIN_IMAGES
+                          ? `✓ ${totalImages} images ready — your website gallery is complete.`
+                          : autoCreated
+                            ? '✓ Built-in premium visuals are ready — upload your own photos anytime.'
+                            : `Add ${MIN_IMAGES - totalImages} more image${MIN_IMAGES - totalImages === 1 ? '' : 's'} to unlock your website. Minimum ${MIN_IMAGES} images (profile + gallery) required.`}
                     </p>
                     <p className="text-[11px] text-muted-foreground">Up to {MAX_GALLERY_IMAGES} gallery images — select several photos at once (Ctrl/click in the picker, or drag them together). Show your products, store interior, team, etc.</p>
                   </div>
@@ -2043,11 +2242,15 @@ export function ListBusinessModal({ open, onClose }: Props) {
                               }`}
                             >
                               <img src={url} alt="Hero option" className="w-full h-14 object-cover" />
-                              {isDefault && (
+                              {isDefault ? (
                                 <span className="absolute bottom-1 left-1 text-[8px] font-bold text-white bg-black/60 rounded px-1 py-0.5">
                                   Default
                                 </span>
-                              )}
+                              ) : stockUrls.includes(url) ? (
+                                <span className="absolute bottom-1 left-1 text-[8px] font-bold text-white bg-emerald-700/80 rounded px-1 py-0.5">
+                                  Stock
+                                </span>
+                              ) : null}
                               <span className={`absolute top-1 right-1 w-4 h-4 rounded-full flex items-center justify-center ${
                                 active ? 'bg-brand text-brand-foreground' : 'bg-white/90 text-muted-foreground border border-border'
                               }`}>
