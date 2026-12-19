@@ -7,7 +7,8 @@
 // experience, awards, prices, guarantees and medical claims.
 
 import type { CategoryProfile } from './categories'
-import type { BusinessData } from '../templates/shared'
+import type { BusinessData, SiteCopy, SiteStudio } from '../templates/shared'
+import { siteCopy, siteStudio } from '../templates/shared'
 
 /** Small stable string hash so the same listing always picks the same variant. */
 export function seedFrom(value: string): number {
@@ -36,6 +37,10 @@ export interface ContentContext {
   noun: { singular: string; plural: string }
   /** Product/service names the provider actually listed. */
   itemNames: string[]
+  /** Provider-edited page copy from Business.siteContent. */
+  copy: SiteCopy
+  /** AI Design Director studio blocks from Business.siteContent. */
+  studio: SiteStudio
   /** Full address from supplied fields, or '' when nothing was given. */
   addressLine(): string
 }
@@ -66,6 +71,8 @@ export function buildContext(b: BusinessData, profile: CategoryProfile, idSeed: 
     trade,
     noun: profile.offeringsNoun,
     itemNames,
+    copy: siteCopy(b),
+    studio: siteStudio(b),
     addressLine() {
       return [String(b.address || '').trim(), city, state].filter(Boolean).join(', ')
     }
@@ -148,11 +155,15 @@ const HEADLINES: Record<string, ((c: ContentContext) => string)[]> = {
 }
 
 export function heroHeadline(ctx: ContentContext): string {
+  const own = String(ctx.copy.heroTitle || '').trim()
+  if (own) return own
   const patterns = HEADLINES[ctx.profile.voice] || HEADLINES.neutral
   return pick(ctx.seed, patterns)(ctx)
 }
 
 export function heroSubtitle(ctx: ContentContext): string {
+  const ownTagline = String(ctx.copy.heroTagline || '').trim()
+  if (ownTagline) return ownTagline
   const own = ownWords(ctx, 170)
   if (own) return own
   const place = where(ctx)
@@ -170,7 +181,13 @@ export function sectionHeading(ctx: ContentContext, section: string): { eyebrow:
   const label = ctx.profile.labels?.[section as keyof CategoryProfile['labels']] as
     | { eyebrow?: string; title?: string }
     | undefined
-  if (label?.title) return { eyebrow: label.eyebrow || defaultEyebrow(section), title: label.title }
+  const override = copyTitleOverride(ctx, section)
+  if (override || label?.title) {
+    return {
+      eyebrow: label?.eyebrow || defaultEyebrow(section),
+      title: override || label?.title || defaultEyebrow(section)
+    }
+  }
   const defaults: Record<string, { eyebrow: string; title: string }> = {
     intro: { eyebrow: 'Welcome', title: `About ${ctx.b.name || 'us'}` },
     offerings: { eyebrow: 'What we offer', title: titleCase(ctx.noun.plural) },
@@ -179,6 +196,8 @@ export function sectionHeading(ctx: ContentContext, section: string): { eyebrow:
     reviews: { eyebrow: 'In their words', title: 'Customer reviews' },
     hours: { eyebrow: 'When we are open', title: 'Opening hours' },
     faq: { eyebrow: 'Good to know', title: 'Frequently asked' },
+    'why-us': { eyebrow: 'Why choose us', title: 'What sets us apart' },
+    process: { eyebrow: 'How it works', title: 'Our process, step by step' },
     contact: { eyebrow: 'Visit / Connect', title: 'Get in touch' }
   }
   return defaults[section] || { eyebrow: defaultEyebrow(section), title: titleCase(section.replace(/-/g, ' ')) }
@@ -188,8 +207,28 @@ function defaultEyebrow(section: string): string {
   return section.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())
 }
 
+/** Page-copy headings the provider or the AI filled in siteContent. */
+function copyTitleOverride(ctx: ContentContext, section: string): string {
+  const copy = ctx.copy
+  if (!copy) return ''
+  if (section === 'intro' || section === 'story' || section === 'qualifications' || section === 'location-info') {
+    return String(copy.aboutTitle || '').trim()
+  }
+  if (section === 'offerings' || section === 'menu' || section === 'packages' || section === 'specs') {
+    return String(copy.offeringsTitle || '').trim()
+  }
+  if (section === 'gallery') return String(copy.galleryTitle || '').trim()
+  if (section === 'reviews') return String(copy.reviewsTitle || '').trim()
+  if (section === 'contact') return String(copy.visitTitle || '').trim()
+  return ''
+}
+
 /** About/story body: the provider's own paragraphs, else a neutral note. */
 export function aboutParagraphs(ctx: ContentContext): string[] {
+  const override = String(ctx.copy?.aboutText || '').trim()
+  if (override) {
+    return override.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean)
+  }
   const text = String(ctx.b.description || '').trim()
   if (!text) {
     return [
@@ -201,6 +240,8 @@ export function aboutParagraphs(ctx: ContentContext): string[] {
 
 /** Three fact-based strengths. Anything we cannot verify is left out. */
 export function strengths(ctx: ContentContext): { title: string; note: string }[] {
+  const studioHighlights = ctx.studio?.highlights || []
+  if (studioHighlights.length >= 2) return studioHighlights.slice(0, 4)
   const out: { title: string; note: string }[] = []
   if (ctx.itemNames.length >= 3) {
     out.push({
@@ -238,16 +279,34 @@ export interface FaqItem {
 
 export function faqItems(ctx: ContentContext): FaqItem[] {
   const out: FaqItem[] = []
+  const seen = new Set<string>()
+  const add = (q: string, a: string) => {
+    const question = String(q || '').trim()
+    const answer = String(a || '').trim()
+    if (!question || !answer) return
+    const key = question.toLowerCase()
+    if (seen.has(key)) return
+    seen.add(key)
+    out.push({ q: question, a: answer })
+  }
+  for (const item of ctx.studio?.faq || []) add(item.q, item.a)
   const place = ctx.addressLine()
-  if (place) out.push({ q: `Where are you located?`, a: `${place}.` })
-  if (ctx.b.phone) out.push({ q: `How do I reach you?`, a: `Call ${ctx.b.phone}${ctx.b.whatsapp ? ` or message us on WhatsApp at ${ctx.b.whatsapp}` : ''}.` })
-  if (ctx.b.hours && String(ctx.b.hours).trim()) out.push({ q: 'What are your opening hours?', a: 'See the opening hours section for the current schedule.' })
-  if (ctx.itemNames.length) out.push({
-    q: `What ${ctx.noun.plural.toLowerCase()} do you have?`,
-    a: `Recent listings include ${ctx.itemNames.slice(0, 4).join(', ')}. Availability changes, so do ask.`
-  })
-  if (ctx.b.email) out.push({ q: 'Can I email an enquiry?', a: `Yes — write to ${ctx.b.email} and we will reply with details.` })
-  return out.slice(0, 5)
+  if (place) add(`Where are you located?`, `${place}.`)
+  if (ctx.b.phone) add(`How do I reach you?`, `Call ${ctx.b.phone}${ctx.b.whatsapp ? ` or message us on WhatsApp at ${ctx.b.whatsapp}` : ''}.`)
+  if (ctx.b.hours && String(ctx.b.hours).trim()) add('What are your opening hours?', 'See the opening hours section for the current schedule.')
+  if (ctx.itemNames.length) add(
+    `What ${ctx.noun.plural.toLowerCase()} do you have?`,
+    `Recent listings include ${ctx.itemNames.slice(0, 4).join(', ')}. Availability changes, so do ask.`
+  )
+  if (ctx.b.email) add('Can I email an enquiry?', `Yes — write to ${ctx.b.email} and we will reply with details.`)
+  return out.slice(0, 6)
+}
+
+/** Process steps: AI playbook steps first, otherwise provider paragraphs. */
+export function processSteps(ctx: ContentContext): { title: string; note: string }[] {
+  const studioProcess = ctx.studio?.process || []
+  if (studioProcess.length >= 2) return studioProcess.slice(0, 4)
+  return []
 }
 
 // --- SEO ---------------------------------------------------------------------

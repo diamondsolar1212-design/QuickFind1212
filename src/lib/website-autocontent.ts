@@ -6,7 +6,7 @@
 // details that were already entered, so the same listing always produces the
 // same website and nothing is invented: no awards, prices, ratings or claims.
 
-import type { SiteCopy } from './templates/shared'
+import type { SiteCopy, SiteStudio, SiteStudioFaq, SiteStudioPoint } from './templates/shared'
 import { profileFor } from './site-engine/categories'
 
 export interface AutoContentInput {
@@ -37,6 +37,8 @@ export interface AutoContent {
   cta2Url: string
   /** Ready-to-use nav/footer links (at most two, so the menu stays readable). */
   links: AutoContentLink[]
+  /** Trade-specific trust points, process steps, FAQs and announcement. */
+  studio: SiteStudio
 }
 
 export interface CopyRule {
@@ -61,6 +63,11 @@ export interface AutoContentOptions {
   offeringNoun?: { singular: string; plural: string }
   /** Service businesses get service-flavoured about copy. */
   serviceBusiness?: boolean
+  /** Trade playbook blocks. Tokens like {name}, {city}, {contact} are filled. */
+  announcement?: string
+  highlights?: SiteStudioPoint[]
+  process?: SiteStudioPoint[]
+  faq?: SiteStudioFaq[]
 }
 
 // One rule per wizard category. These are deliberately plain and factual —
@@ -392,10 +399,76 @@ export function autoSiteContent(
   // Useful custom links (max two keep the nav readable) -------------------
   const links: AutoContentLink[] = []
   const wa = digits(input.whatsapp)
+  const waDigits = digits(input.whatsapp)
+  const waDisplay = clean(input.whatsapp, 30)
   if (wa) links.push({ label: 'WhatsApp', url: `https://wa.me/${wa}` })
   else if (email) links.push({ label: 'Email us', url: `mailto:${email}` })
   const maps = mapsUrl(input)
   if (maps) links.push({ label: 'Directions', url: maps })
+
+  // AI studio layer: fill the trade playbook with the provider's own details,
+  // then add contact/location FAQs the data actually supports. Nothing is
+  // asserted beyond the fields entered and the trade's neutral working habits.
+  const sameContact = !!waDigits && waDigits === digits(phone)
+  const contactLine = [
+    phone ? (sameContact ? `call or WhatsApp ${phone}` : `call ${phone}`) : '',
+    waDisplay && !sameContact ? `message ${waDisplay} on WhatsApp` : '',
+    email ? `email ${email}` : ''
+  ].filter(Boolean).join(', ')
+  const fallbackAddress = city
+    ? `We are based in ${city}${state ? `, ${state}` : ''}; see the contact section for the exact address`
+    : 'See the contact section for our address'
+  const fill = (value: unknown, max: number): string =>
+    clean(
+      String(value ?? '')
+        .replace(/\{name\}/g, name)
+        .replace(/\{city\}/g, city || 'your area')
+        .replace(/\{state\}/g, state || '')
+        .replace(/\{place\}/g, city ? `in ${city}` : 'locally')
+        .replace(/\{contact\}/g, contactLine || 'call or message us')
+        .replace(/\{address\}/g, address || fallbackAddress)
+        .replace(/\{trade\}/g, subcategory || category)
+        .replace(/\.\./g, '.')
+        .replace(/([.!?]\s+)([a-z])/g, (_, punct: string, letter: string) => `${punct}${letter.toUpperCase()}`),
+      max
+    )
+
+  const studioPoints = (list: SiteStudioPoint[] | undefined): SiteStudioPoint[] =>
+    (list || [])
+      .map((item) => ({ title: fill(item.title, 60), note: fill(item.note, 220) }))
+      .filter((item) => item.title && item.note)
+      .slice(0, 4)
+
+  const highlights = studioPoints(options.highlights)
+  const process = studioPoints(options.process)
+  const faqOut: SiteStudioFaq[] = []
+  const seenQ = new Set<string>()
+  const addFaq = (q: string, a: string) => {
+    const qq = clean(q, 120)
+    const aa = clean(a, 280)
+    const key = qq.toLowerCase()
+    if (!qq || !aa || seenQ.has(key) || faqOut.length >= 5) return
+    seenQ.add(key)
+    faqOut.push({ q: qq, a: aa })
+  }
+  for (const item of options.faq || []) addFaq(fill(item.q, 120), fill(item.a, 280))
+  if (contactLine) {
+    addFaq(
+      'How can I contact the team?',
+      `${contactLine.charAt(0).toUpperCase()}${contactLine.slice(1)}${city ? ` — serving ${city}${state ? `, ${state}` : ''}` : ''}.`
+    )
+  }
+  if (address) {
+    addFaq('Where are you located?', `${address}${city ? `, ${city}` : ''}${state ? `, ${state}` : ''}.`)
+  } else if (city) {
+    addFaq('Where are you located?', `Based in ${city}${state ? `, ${state}` : ''}. See the contact section for the full address.`)
+  }
+  let announcement = options.announcement
+    ? fill(options.announcement, 140)
+    : clean(`${rule.tagline}${serving}`, 140)
+  if (announcement && city && !announcement.toLowerCase().includes(city.toLowerCase())) {
+    announcement = `${announcement} · ${city}`.slice(0, 140)
+  }
 
   return {
     copy,
@@ -403,6 +476,12 @@ export function autoSiteContent(
     ctaUrl,
     cta2Label,
     cta2Url,
-    links: links.slice(0, 2)
+    links: links.slice(0, 2),
+    studio: {
+      ...(announcement ? { announcement } : {}),
+      ...(highlights.length >= 2 ? { highlights } : {}),
+      ...(process.length >= 2 ? { process } : {}),
+      ...(faqOut.length >= 2 ? { faq: faqOut } : {})
+    }
   }
 }

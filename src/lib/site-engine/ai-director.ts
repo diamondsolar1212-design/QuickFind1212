@@ -13,6 +13,7 @@
 
 import type { DesignFamily } from './types'
 import type { AutoContentOptions, CopyRule } from '../website-autocontent'
+import { playbookFor, playbookKeywords, type PlaybookFaq, type PlaybookPoint } from './trade-playbooks'
 
 export interface DirectorOffering {
   name: string
@@ -35,6 +36,11 @@ export interface BusinessDirection {
   content: AutoContentOptions
   offerings: DirectorOffering[]
   heroCategory: string
+  /** Trade-specific blocks from the advanced playbook (tokens unfilled). */
+  announcement: string
+  highlights: PlaybookPoint[]
+  process: PlaybookPoint[]
+  faq: PlaybookFaq[]
 }
 
 export interface DirectorInput {
@@ -791,7 +797,7 @@ const ARCHETYPES: Archetype[] = [
   {
     id: 'travel-hotel',
     label: 'Travel, hotel & hospitality',
-    keywords: ['travel', 'tour', 'holiday', 'trip', 'visa', 'ticket', 'flight', 'hotel', 'resort', 'homestay', 'guest house', 'banquet', 'honeymoon'],
+    keywords: ['travel', 'tour', 'holiday', 'trip', 'visa', 'ticket', 'flight', 'honeymoon', 'tour package', 'travel agency', 'itinerary'],
     category: 'Travel Booking',
     families: FAMILIES.bold,
     themeColor: '#0e7490',
@@ -849,7 +855,7 @@ const ARCHETYPES: Archetype[] = [
   {
     id: 'photography',
     label: 'Photography & videography',
-    keywords: ['photography', 'photographer', 'videography', 'videographer', 'studio', 'drone', 'album', 'cinematic', 'pre wedding', 'product shoot'],
+    keywords: ['photography', 'photographer', 'photo studio', 'videography', 'videographer', 'drone', 'album', 'cinematic', 'pre wedding', 'product shoot', 'portrait studio'],
     category: 'Wedding Planning',
     families: FAMILIES.luxury,
     themeColor: '#111827',
@@ -1022,7 +1028,7 @@ const ARCHETYPES: Archetype[] = [
   {
     id: 'books-sports',
     label: 'Books, stationery, sports & gifts',
-    keywords: ['book store', 'books', 'stationery', 'sports', 'sports equipment', 'toy', 'gift shop', 'music instrument', 'hobby'],
+    keywords: ['book store', 'books', 'stationery', 'sports', 'sports equipment', 'toy', 'toy shop', 'music instrument', 'hobby'],
     category: 'Other',
     families: FAMILIES.bold,
     themeColor: '#f59e0b',
@@ -1103,6 +1109,92 @@ const ARCHETYPES: Archetype[] = [
       offering('Donation Support', 'On request', 'Transparent use of every contribution.', '💚'),
       offering('Volunteer Sign-up', 'On request', 'Weekend and project-based roles.', '🙋'),
       offering('Awareness Event', 'On request', 'Camps, drives and community meets.', '📣')
+    ]
+  },
+  {
+    id: 'hotel-stay',
+    label: 'Hotels, resorts & stays',
+    keywords: ['hotel', 'hotels', 'resort', 'guest house', 'guesthouse', 'homestay', 'lodge', 'rooms', 'stay', 'accommodation', 'banquet', 'banquet hall', 'service apartment', 'wedding venue', 'convention'],
+    category: 'Travel Booking',
+    families: FAMILIES.luxury,
+    themeColor: '#0f766e',
+    fontChoice: 'serif',
+    layoutStyle: 'spacious',
+    rule: copyRule({
+      tagline: 'Comfortable rooms, thoughtful service and a stay that feels easy from check-in to checkout.',
+      navAbout: 'About the stay',
+      navOfferings: 'Rooms',
+      offeringsTitle: 'Rooms & stays',
+      galleryTitle: 'The property',
+      aboutTitle: 'About the stay',
+      reviewsTitle: 'Guest feedback',
+      visitTitle: 'Check availability'
+    }),
+    cta: { primary: 'Check availability', secondary: 'See rooms' },
+    offeringNoun: { singular: 'Stay', plural: 'Rooms & stays' },
+    serviceBusiness: true,
+    offerings: [
+      offering('Deluxe Room', '₹2,800/night onwards', 'Comfortable double room with daily housekeeping.', '🛏️'),
+      offering('Executive Room', '₹4,500/night onwards', 'Extra space with work desk and seating.', '🏨'),
+      offering('Family Suite', '₹7,500/night onwards', 'Separate sitting area with extra beds on request.', '🛋️'),
+      offering('Banquet & Event Hall', 'On request', 'Function space for celebrations and meetings.', '🎉')
+    ]
+  },
+  {
+    id: 'solar-energy',
+    label: 'Solar, inverter & energy',
+    keywords: ['solar', 'solar panel', 'solar panels', 'rooftop solar', 'solar installation', 'inverter', 'battery', 'renewable energy', 'ev charger', 'solar water heater', 'clean energy', 'net metering'],
+    category: 'Home Services',
+    families: FAMILIES.clean,
+    themeColor: '#ca8a04',
+    fontChoice: 'sans',
+    layoutStyle: 'standard',
+    rule: copyRule({
+      tagline: 'Clean, reliable power with a system sized for your roof and your bills.',
+      navAbout: 'Why solar',
+      navOfferings: 'Solutions',
+      offeringsTitle: 'Solar solutions',
+      galleryTitle: 'Our installations',
+      aboutTitle: 'About the company',
+      reviewsTitle: 'What owners say',
+      visitTitle: 'Book a site visit'
+    }),
+    cta: { primary: 'Book a site visit', secondary: 'See solutions' },
+    offeringNoun: { singular: 'Solution', plural: 'Solar solutions' },
+    serviceBusiness: true,
+    offerings: [
+      offering('Rooftop Solar System', '₹45,000/kW onwards', 'Design, mounting, wiring and net-meter support.', '☀️'),
+      offering('Solar Water Heater', '₹18,500 onwards', 'Flat-plate or evacuated tube heater with fitting.', '🚿'),
+      offering('Inverter & Battery Setup', '₹12,000 onwards', 'Home backup sized to your essential load.', '🔋'),
+      offering('Solar Maintenance & Cleaning', '₹1,500 onwards', 'Panel wash, connector check and output review.', '🧽')
+    ]
+  },
+  {
+    id: 'florist-gifts',
+    label: 'Florist, gifts & celebrations',
+    keywords: ['florist', 'flower shop', 'flowers', 'bouquet', 'flower decoration', 'wedding flowers', 'gift', 'gift shop', 'gift store', 'gifts', 'gift hamper', 'gift hampers', 'hampers', 'balloons', 'gift items'],
+    category: 'Other',
+    families: FAMILIES.warm,
+    themeColor: '#db2777',
+    fontChoice: 'serif',
+    layoutStyle: 'standard',
+    rule: copyRule({
+      tagline: 'Fresh flowers, thoughtful gifts and hampers packed with care.',
+      navOfferings: 'Gifts & flowers',
+      offeringsTitle: 'Flowers & gift hampers',
+      galleryTitle: 'Our arrangements',
+      aboutTitle: 'About the shop',
+      reviewsTitle: 'What customers say',
+      visitTitle: 'Order or visit'
+    }),
+    cta: { primary: 'Order now', secondary: 'See collections' },
+    offeringNoun: { singular: 'Gift', plural: 'Flowers & gifts' },
+    serviceBusiness: false,
+    offerings: [
+      offering('Fresh Rose Bouquet', '₹499 onwards', 'Seasonal roses hand-tied with wrapping.', '🌹'),
+      offering('Birthday Gift Hamper', '₹1,299 onwards', 'Chocolates, flowers and keepsake packing.', '🎁'),
+      offering('Wedding Flower Decoration', '₹8,000 onwards', 'Stage, entrance and car decor options.', '🌸'),
+      offering('Same-Day Flower Box', '₹999 onwards', 'Choose colours; call to confirm availability.', '💐')
     ]
   },
   {
@@ -1200,14 +1292,15 @@ function keywordHit(haystack: string, keyword: string): boolean {
 }
 
 function scoreArchetype(archetype: Archetype, input: DirectorInput): number {
-  if (archetype.keywords.length === 0) return 0
+  const keywords = [...archetype.keywords, ...playbookKeywords(archetype.id)]
+  if (keywords.length === 0) return 0
   const name = String(input.name || '').toLowerCase()
   const subcategory = String(input.subcategory || '').toLowerCase()
   const tags = String(input.tags || '').toLowerCase()
   const description = String(input.description || '').toLowerCase()
 
   let score = 0
-  for (const keyword of archetype.keywords) {
+  for (const keyword of keywords) {
     if (keywordHit(name, keyword)) score += 5
     if (keywordHit(subcategory, keyword)) score += 4
     if (keywordHit(tags, keyword)) score += 2
@@ -1220,6 +1313,39 @@ function scoreArchetype(archetype: Archetype, input: DirectorInput): number {
     score += 1
   }
   return score
+}
+
+function offeringKeywords(o: DirectorOffering): string[] {
+  return String(o.name || '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length >= 4)
+}
+
+/**
+ * Surfaces the sample catalogue that fits the provider's own words: first the
+ * core four items, plus playbook extras whose keywords appear in the name,
+ * subcategory, tags or description. The full pool stays deterministic; the
+ * top six are returned (matches found first, then the trade's core items).
+ */
+function pickOfferings(archetype: Archetype, input: DirectorInput): DirectorOffering[] {
+  const playbook = playbookFor(archetype.id)
+  const core = archetype.offerings.map((item) => ({ item, keywords: offeringKeywords(item) }))
+  const extras = (playbook?.extras || []).map((item) => ({
+    item: { name: item.name, price: item.price, details: item.details, emoji: item.emoji },
+    keywords: item.keywords
+  }))
+  const pool = [...core, ...extras]
+  const haystack = [input.name, input.subcategory, input.tags, input.description, input.category]
+    .map((value) => String(value || '').toLowerCase())
+    .join(' ')
+  const ranked = pool
+    .map((entry, index) => {
+      const hits = entry.keywords.reduce((sum, word) => sum + (keywordHit(haystack, word) ? (word.includes(' ') ? 2 : 1) : 0), 0)
+      return { entry, index, hits }
+    })
+    .sort((a, b) => b.hits - a.hits || a.index - b.index)
+  return ranked.slice(0, 6).map((row) => row.entry.item)
 }
 
 function fillFamilies(families: DesignFamily[]): DesignFamily[] {
@@ -1261,8 +1387,19 @@ export function directBusinessWebsite(input: DirectorInput): BusinessDirection {
     ? `${name || 'This business'} matches the ${label.toLowerCase()} pattern.`
     : `No exact trade keyword was found, so the ${label.toLowerCase()} profile is the safest starting point.`
   const familyReason = FAMILY_REASON[topFamily]
+  const playbook = playbookFor(archetype.id)
+  const highlights = playbook?.highlights || []
+  const process = playbook?.process || []
+  const faq = playbook?.faq || []
+  const announcement = playbook?.announcement || ''
+  const offerings = pickOfferings(archetype, input)
   const reasonSentence = `${familyReason.charAt(0).toUpperCase()}${familyReason.slice(1)}`
-  const reason = `${matchLine} ${reasonSentence}${city ? ` for customers in ${city}` : ''}. All five designs stay available, best match first.`
+  const blocks = [
+    highlights.length ? `${highlights.length} trust points` : '',
+    process.length ? `${process.length} process steps` : '',
+    faq.length ? `${faq.length} trade FAQs` : ''
+  ].filter(Boolean)
+  const reason = `${matchLine} ${reasonSentence}${city ? ` for customers in ${city}` : ''}.${blocks.length ? ` Includes ${offerings.length} tailored offerings with ${blocks.join(', ')}.` : ''} All five designs stay available, best match first.`
 
   return {
     archetypeId: archetype.id,
@@ -1278,10 +1415,18 @@ export function directBusinessWebsite(input: DirectorInput): BusinessDirection {
       rule: archetype.rule,
       cta: archetype.cta,
       offeringNoun: archetype.offeringNoun,
-      serviceBusiness: archetype.serviceBusiness
+      serviceBusiness: archetype.serviceBusiness,
+      announcement,
+      highlights,
+      process,
+      faq
     },
-    offerings: archetype.offerings,
-    heroCategory: archetype.category
+    offerings,
+    heroCategory: archetype.category,
+    announcement,
+    highlights,
+    process,
+    faq
   }
 }
 

@@ -8,6 +8,7 @@
 import type { CategoryProfile } from './categories'
 import type { DataRequirement, PageDescriptor, PageId, SectionId } from './types'
 import type { BusinessData, HourEntry, TemplateProduct } from '../templates/shared'
+import { siteStudio } from '../templates/shared'
 import { productImage } from '../products'
 
 /** Facts read out of the listing, never inferred from the category. */
@@ -235,9 +236,20 @@ export function composeSections(profile: CategoryProfile, f: FactSheet, b: Busin
   const included: SectionId[] = []
   const dropped: SectionId[] = []
 
+  // The AI Design Director's trade playbook can back these sections even when
+  // the profile's default layout leaves them out (or the listing has no long
+  // description for a process section). Existing profiles keep their order;
+  // missing ones are inserted just before contact.
+  const studio = siteStudio(b)
+  const studioBacked: Partial<Record<SectionId, boolean>> = {
+    'why-us': (studio.highlights?.length || 0) >= 2,
+    process: (studio.process?.length || 0) >= 2,
+    faq: (studio.faq?.length || 0) >= 2
+  }
+
   for (const id of profile.sections) {
     const needs = REQUIRES[id] || []
-    const ok = needs.every((need) => satisfied(need, f, b))
+    const ok = studioBacked[id] || needs.every((need) => satisfied(need, f, b))
     if (ok) included.push(id)
     else dropped.push(id)
   }
@@ -246,6 +258,19 @@ export function composeSections(profile: CategoryProfile, f: FactSheet, b: Busin
   // provider's own description, and only then to contact.
   if (!included.includes('offerings')) {
     if (f.hasDescription && !included.includes('intro')) included.push('intro')
+  }
+  const tailOrder: SectionId[] = ['why-us', 'process', 'faq', 'contact']
+  for (const id of ['why-us', 'process', 'faq'] as SectionId[]) {
+    if (!studioBacked[id] || included.includes(id)) continue
+    // Keep the natural order: why-us, process, faq, then contact.
+    const later = tailOrder.slice(tailOrder.indexOf(id) + 1)
+    let at = -1
+    for (const candidate of later) {
+      const index = included.indexOf(candidate)
+      if (index >= 0 && (at < 0 || index < at)) at = index
+    }
+    if (at >= 0) included.splice(at, 0, id)
+    else included.push(id)
   }
   for (const anchor of ['hero', 'contact'] as SectionId[]) {
     if (!included.includes(anchor)) included.push(anchor)

@@ -530,6 +530,93 @@ function parseContentRecord(raw: unknown): Record<string, unknown> {
   return parsed as Record<string, unknown>
 }
 
+// ---------------------------------------------------------------------------
+// AI Design Director "studio" content: trade-specific trust points, process
+// steps, FAQs and a top announcement. Stored next to the page copy, sanitised
+// on save, and optionally rendered by the engine when present. Sites without
+// this block keep their exact previous output.
+// ---------------------------------------------------------------------------
+
+export interface SiteStudioPoint {
+  title: string
+  note: string
+}
+
+export interface SiteStudioFaq {
+  q: string
+  a: string
+}
+
+export interface SiteStudio {
+  announcement?: string
+  highlights?: SiteStudioPoint[]
+  process?: SiteStudioPoint[]
+  faq?: SiteStudioFaq[]
+}
+
+const STUDIO_ANNOUNCEMENT_LIMIT = 140
+const STUDIO_MAX_POINTS = 4
+const STUDIO_TITLE_LIMIT = 60
+const STUDIO_NOTE_LIMIT = 220
+const STUDIO_MAX_FAQ = 5
+const STUDIO_Q_LIMIT = 120
+const STUDIO_A_LIMIT = 280
+
+function studioPoints(raw: unknown): SiteStudioPoint[] | undefined {
+  if (!Array.isArray(raw)) return undefined
+  const out: SiteStudioPoint[] = []
+  for (const row of raw) {
+    if (out.length >= STUDIO_MAX_POINTS) break
+    if (!row || typeof row !== 'object') continue
+    const rec = row as Record<string, unknown>
+    const title = String(rec.title ?? '').replace(/\s+/g, ' ').trim().slice(0, STUDIO_TITLE_LIMIT)
+    const note = String(rec.note ?? '').replace(/\s+/g, ' ').trim().slice(0, STUDIO_NOTE_LIMIT)
+    if (!title || !note) continue
+    out.push({ title, note })
+  }
+  return out.length >= 2 ? out : undefined
+}
+
+function studioFaqs(raw: unknown): SiteStudioFaq[] | undefined {
+  if (!Array.isArray(raw)) return undefined
+  const out: SiteStudioFaq[] = []
+  const seen = new Set<string>()
+  for (const row of raw) {
+    if (out.length >= STUDIO_MAX_FAQ) break
+    if (!row || typeof row !== 'object') continue
+    const rec = row as Record<string, unknown>
+    const q = String(rec.q ?? '').replace(/\s+/g, ' ').trim().slice(0, STUDIO_Q_LIMIT)
+    const a = String(rec.a ?? '').replace(/\s+/g, ' ').trim().slice(0, STUDIO_A_LIMIT)
+    if (!q || !a) continue
+    const key = q.toLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push({ q, a })
+  }
+  return out.length >= 2 ? out : undefined
+}
+
+/** Validates the optional studio block; returns an empty object when absent. */
+export function sanitizeStudio(raw: unknown): SiteStudio {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  const rec = raw as Record<string, unknown>
+  const out: SiteStudio = {}
+  const announcement = String(rec.announcement ?? '').replace(/\s+/g, ' ').trim().slice(0, STUDIO_ANNOUNCEMENT_LIMIT)
+  if (announcement) out.announcement = announcement
+  const highlights = studioPoints(rec.highlights)
+  if (highlights) out.highlights = highlights
+  const process = studioPoints(rec.process)
+  if (process) out.process = process
+  const faq = studioFaqs(rec.faq)
+  if (faq) out.faq = faq
+  return out
+}
+
+/** Reads the optional AI studio content from Business.siteContent. */
+export function siteStudio(business: BusinessData): SiteStudio {
+  return sanitizeStudio(parseContentRecord(business.siteContent).studio)
+}
+
 const STOCK_CREDIT_LIMIT = 420
 
 /** Attribution line for stock photos fetched during the AI website build. */
@@ -584,6 +671,8 @@ export function sanitizeSiteContent(raw: unknown): string {
     }
   }
   if (Object.keys(texts).length > 0) out.texts = texts
+  const studio = sanitizeStudio(record.studio)
+  if (Object.keys(studio).length > 0) out.studio = studio
   const stockCredits = String(record.stockCredits ?? '').replace(/\s+/g, ' ').trim().slice(0, STOCK_CREDIT_LIMIT)
   if (stockCredits) out.stockCredits = stockCredits
   return Object.keys(out).length > 0 ? JSON.stringify(out) : ''

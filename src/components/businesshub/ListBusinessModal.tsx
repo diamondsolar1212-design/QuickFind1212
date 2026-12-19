@@ -27,6 +27,7 @@ import { DEFAULT_HERO_IMAGES, defaultHeroImages } from '@/lib/templates/samples'
 import { detectCategoryFromName, suggestBusinessDetails } from '@/lib/business-details-suggestions'
 import { stateForCity } from '@/lib/city-state'
 import { autoSiteContent } from '@/lib/website-autocontent'
+import { sanitizeStudio, type SiteStudio } from '@/lib/templates/shared'
 import { AutoDetailsPanel } from './AutoDetailsPanel'
 import { SITE_TEMPLATES, templateById } from './templateCatalog'
 import { ScaledSiteFrame, TemplateThumb } from './SitePreviewFrame'
@@ -144,7 +145,12 @@ const AI_BUILD_STEPS = [
 ]
 
 /** Only non-empty overrides are stored, so templates keep their own copy by default. */
-function siteContentJson(copy: SiteCopyFields, texts: Record<string, string> = {}, stockCredits = ''): string {
+function siteContentJson(
+  copy: SiteCopyFields,
+  texts: Record<string, string> = {},
+  stockCredits = '',
+  studio: SiteStudio = {}
+): string {
   const out: Record<string, unknown> = {}
   for (const [key, value] of Object.entries(copy)) {
     const trimmed = value.trim()
@@ -156,6 +162,8 @@ function siteContentJson(copy: SiteCopyFields, texts: Record<string, string> = {
     if (trimmed) cleanedTexts[key] = trimmed
   }
   if (Object.keys(cleanedTexts).length > 0) out.texts = cleanedTexts
+  const cleanedStudio = sanitizeStudio(studio)
+  if (Object.keys(cleanedStudio).length > 0) out.studio = cleanedStudio
   const credits = String(stockCredits ?? '').replace(/\s+/g, ' ').trim().slice(0, 420)
   if (credits) out.stockCredits = credits
   return Object.keys(out).length > 0 ? JSON.stringify(out) : ''
@@ -220,6 +228,8 @@ interface DesignSnapshot {
   copy: SiteCopyFields
   siteContent: string
   links: string
+  /** AI Design Director trade blocks (highlights / process / FAQs / announcement). */
+  studio: SiteStudio
   /** Present when `products` is the generated sample list for this category. */
   autoSampleJson?: string
 }
@@ -291,6 +301,9 @@ export function ListBusinessModal({ open, onClose }: Props) {
   const [linksAuto, setLinksAuto] = useState(false)
   // Free-form click-to-edit copy keyed by its DOM path in the generated site.
   const [siteTexts, setSiteTexts] = useState<Record<string, string>>({})
+  // AI Design Director trade blocks (trust points, process, FAQs, announcement)
+  // stored in siteContent.studio and rendered by the site engine.
+  const [siteStudio, setSiteStudio] = useState<SiteStudio>({})
   // Products catalog (image + name + price + details)
   const [catalogProducts, setCatalogProducts] = useState<Array<{
     id: string
@@ -422,7 +435,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     heroImages: heroSelected.join(','),
     heroAutoScroll,
     siteMode,
-    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : ''),
+    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : '', siteStudio),
     fontChoice,
     layoutStyle,
     showGallery,
@@ -436,7 +449,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     form.email, form.website, form.template,
     profileImage, galleryImages, catalogProducts, themeColor,
     ctaLabel, ctaUrl, cta2Label, cta2Url, siteLinks,
-    heroImages, heroAutoScroll, siteMode, siteCopy, siteTexts,
+    heroImages, heroAutoScroll, siteMode, siteCopy, siteTexts, siteStudio,
     fontChoice, layoutStyle, showGallery, showHours, showReviews, showMap, showProducts,
     effectiveProfileImage, effectiveGalleryUrls, usingStock, stockCredits
   ])
@@ -535,8 +548,14 @@ export function ListBusinessModal({ open, onClose }: Props) {
       imageUrls: autoGallery,
       profileImage: autoProfile,
       copy: autoCopy,
-      siteContent: siteContentJson(autoCopy, siteTexts, !hasUploads && stock.length > 0 ? stockCreditsText : ''),
+      siteContent: siteContentJson(
+        autoCopy,
+        siteTexts,
+        !hasUploads && stock.length > 0 ? stockCreditsText : '',
+        autoContent.studio
+      ),
       links: JSON.stringify(autoLinks),
+      studio: autoContent.studio,
       autoSampleJson: useSample ? sampleJson : undefined
     }
   }, [
@@ -573,12 +592,13 @@ export function ListBusinessModal({ open, onClose }: Props) {
     imageUrls: effectiveGalleryUrls.join(','),
     profileImage: effectiveProfileImage,
     copy: siteCopy,
-    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : ''),
-    links: JSON.stringify(siteLinks.filter((link) => link.label.trim() && link.url.trim()))
+    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : '', siteStudio),
+    links: JSON.stringify(siteLinks.filter((link) => link.label.trim() && link.url.trim())),
+    studio: siteStudio
   }), [
     form.template, themeColor, fontChoice, layoutStyle, showGallery, showHours,
     showReviews, showMap, showProducts, catalogProducts, ctaLabel, ctaUrl,
-    cta2Label, cta2Url, heroSelected, heroAutoScroll, siteCopy, siteTexts, siteLinks,
+    cta2Label, cta2Url, heroSelected, heroAutoScroll, siteCopy, siteTexts, siteStudio, siteLinks,
     effectiveGalleryUrls, effectiveProfileImage, usingStock, stockCredits
   ])
 
@@ -893,6 +913,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
       setSiteCopy(design.copy)
       setCopyAuto(true)
     }
+    setSiteStudio(design.studio || {})
     if (linksAuto || siteLinks.filter((link) => link.label.trim() && link.url.trim()).length === 0) {
       try {
         const parsed = JSON.parse(design.links || '[]')
@@ -1040,6 +1061,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     }
     setSiteCopy(mergeSiteCopy(autoContent.copy))
     setCopyAuto(true)
+    setSiteStudio(autoContent.studio)
     setCtaLabel(autoContent.ctaLabel)
     setCtaUrl(autoContent.ctaUrl || ctaUrl)
     setCta2Label(autoContent.cta2Label)
@@ -1181,6 +1203,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     setHeroImages([])
     setHeroAutoScroll(true)
     setSiteCopy({ ...EMPTY_SITE_COPY })
+    setSiteStudio({})
     setSiteTexts({})
     stateTouched.current = false
     setForm({
@@ -1795,6 +1818,28 @@ export function ListBusinessModal({ open, onClose }: Props) {
                         </span>
                       </div>
                       <p className="text-[10px] leading-snug text-muted-foreground">{direction.reason}</p>
+                      <div className="flex flex-wrap gap-1 text-[10px] text-muted-foreground">
+                        {direction.offerings.length > 0 && (
+                          <span className="rounded-full border border-border bg-background px-1.5 py-0.5">
+                            {direction.offerings.length} tailored offerings
+                          </span>
+                        )}
+                        {direction.highlights.length > 0 && (
+                          <span className="rounded-full border border-border bg-background px-1.5 py-0.5">
+                            {direction.highlights.length} trust points
+                          </span>
+                        )}
+                        {direction.process.length > 0 && (
+                          <span className="rounded-full border border-border bg-background px-1.5 py-0.5">
+                            {direction.process.length} process steps
+                          </span>
+                        )}
+                        {direction.faq.length > 0 && (
+                          <span className="rounded-full border border-border bg-background px-1.5 py-0.5">
+                            {direction.faq.length} trade FAQs
+                          </span>
+                        )}
+                      </div>
                       <div className="flex flex-wrap gap-1">
                         {direction.families.map((family, index) => {
                           const choice = templateById(family)

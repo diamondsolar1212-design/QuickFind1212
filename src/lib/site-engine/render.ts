@@ -45,6 +45,7 @@ import {
   faqItems,
   heroHeadline,
   heroSubtitle,
+  processSteps,
   sectionHeading,
   seoDescription,
   seoTitle,
@@ -243,6 +244,21 @@ function listHtml(
 }
 
 function stepsHtml(ctx: ContentContext, id: string, section: SectionId, pageGroup: PageId | null): string {
+  const studioSteps = processSteps(ctx)
+  if (studioSteps.length >= 2) {
+    const steps = studioSteps.map((step, i) => `
+    <li>
+      <span class="step-num">${String(i + 1).padStart(2, '0')}</span>
+      <div>
+        <h3>${escapeHtml(step.title)}</h3>
+        <p>${escapeHtml(step.note)}</p>
+      </div>
+    </li>`).join('')
+    return sectionShell(id, pageGroup, `
+    ${kicker(ctx, section)}
+    ${heading(ctx, section, id)}
+    <ol class="steps">${steps}</ol>`)
+  }
   const paras = aboutParagraphs(ctx).slice(0, 4)
   if (paras.length < 2) return ''
   const steps = paras.map((p, i) => `
@@ -487,6 +503,7 @@ function stylesheet(t: FamilyTokens): string {
   h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.015em}
   .eyebrow{display:inline-block;font-size:11px;letter-spacing:var(--tracking);text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500}
   .topline{background:var(--ink);color:var(--bg);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:9px 16px}
+  .topline.ai-announce{text-transform:none;letter-spacing:.01em;font-size:12px;line-height:1.4;font-weight:500}
   .nav{position:sticky;top:0;z-index:90;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav-inner{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
   .brand{display:flex;align-items:center;gap:11px;min-width:0}
@@ -564,6 +581,8 @@ function stylesheet(t: FamilyTokens): string {
   .feature p{font-size:.86rem;color:var(--muted)}
   .steps{list-style:none;display:grid;gap:18px;counter-reset:s}
   .steps li{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;border-top:1px solid var(--line);padding-top:18px}
+  .steps h3{font-size:1.08rem;margin-bottom:5px}
+  .steps p{color:var(--muted);font-size:.92rem;max-width:60ch}
   .step-num{font-family:var(--display);font-size:1.5rem;color:var(--accent);line-height:1}
   .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .shot{position:relative;overflow:hidden;border-radius:var(--card);background:var(--raised);aspect-ratio:1/1}
@@ -651,6 +670,15 @@ function stylesheet(t: FamilyTokens): string {
 
 // --- assembly ----------------------------------------------------------------
 
+function navLabel(ctx: ContentContext, page: PageDescriptor): string {
+  const copy = ctx.copy || {}
+  if (page.id === 'home') return copy.navHome || page.label
+  if (page.id === 'products') return copy.navOfferings || ctx.profile.offeringsNoun.plural
+  if (page.id === 'about') return copy.navAbout || page.label
+  if (page.id === 'contact') return copy.navVisit || page.label
+  return page.label
+}
+
 function navHtml(pages: PageDescriptor[], base: string, b: BusinessData, t: FamilyTokens, ctx: ContentContext): string {
   const primary = primaryCta(b, ctx.profile.cta.primary)
   const links = pages
@@ -667,7 +695,7 @@ function navHtml(pages: PageDescriptor[], base: string, b: BusinessData, t: Fami
         </span>
       </a>
       <nav class="navlinks">
-        ${links.map((p) => `<a href="${escapeHtml(pageUrl(base, p))}" data-page="${p.id}">${escapeHtml(p.id === 'products' ? ctx.profile.offeringsNoun.plural : p.label)}</a>`).join('')}
+        ${links.map((p) => `<a href="${escapeHtml(pageUrl(base, p))}" data-page="${p.id}">${escapeHtml(navLabel(ctx, p))}</a>`).join('')}
         ${customLinks(b).slice(0, 1).map((l) => siteLinkHtml(l)).join('')}
         <a class="nav-cta" href="${escapeHtml(primary.url)}"${anchorAttrs(primary.url)}>${escapeHtml(primary.label)}</a>
       </nav>
@@ -680,16 +708,17 @@ function footerHtml(ctx: ContentContext, pages: PageDescriptor[], base: string, 
   const place = listText([ctx.city, ctx.state], ', ')
   const reviews = reviewCountOf(b)
   const credits = stockPhotoCredits(b)
+  const footerNote = String(ctx.copy?.footerNote || '').trim()
   return `
   <footer class="foot">
     <div class="foot-inner">
       <div>
         <h3>${escapeHtml(b.name || 'Your Business')}</h3>
-        <p class="foot-note">${escapeHtml(truncate(String(b.description || `${ctx.profile.id}${place ? ` in ${place}` : ''}.`), 150))}</p>
+        <p class="foot-note">${escapeHtml(truncate(String(footerNote || b.description || `${ctx.profile.id}${place ? ` in ${place}` : ''}.`), footerNote ? 240 : 150))}</p>
       </div>
       <div class="foot-col">
         <h4>Explore</h4>
-        <ul>${pages.map((p) => `<li><a href="${escapeHtml(pageUrl(base, p))}" data-page="${p.id}">${escapeHtml(p.id === 'products' ? ctx.profile.offeringsNoun.plural : p.label)}</a></li>`).join('')}</ul>
+        <ul>${pages.map((p) => `<li><a href="${escapeHtml(pageUrl(base, p))}" data-page="${p.id}">${escapeHtml(navLabel(ctx, p))}</a></li>`).join('')}</ul>
       </div>
       <div class="foot-col">
         <h4>Visit / Connect</h4>
@@ -788,7 +817,7 @@ export function buildSite(businessId: string, b: BusinessData, opts: BuildOption
     const startAttr = page && page !== 'home' ? ` data-start-page="${escapeHtml(page)}"` : ''
     return `${renderHead(meta, tokens.fonts, css, jsonLd)}
   <body${startAttr}>
-  <div class="topline announce">${escapeHtml(listText([profile.id, ctx.city, 'Quality first', 'Get in touch']))}</div>
+  <div class="topline announce${ctx.studio?.announcement ? ' ai-announce' : ''}">${escapeHtml(ctx.studio?.announcement || listText([profile.id, ctx.city, 'Quality first', 'Get in touch']))}</div>
   ${navHtml(pages, navBase, b, tokens, ctx)}
   <main>
 ${body}
