@@ -2,6 +2,8 @@
 // No AI call: every option is derived from the business name, the chosen
 // category and the location, so it works offline and is fully deterministic.
 
+import { categoryInfo } from './marketplace-taxonomy'
+
 export interface BusinessDetailSuggestions {
   /** Categories worth offering, best match first. */
   categories: string[]
@@ -199,7 +201,6 @@ const OFFERINGS: Record<string, string> = {
 }
 
 const DEFAULT_TAGS = TAGS.Other
-const DEFAULT_SUBCATEGORIES = SUBCATEGORIES.Other
 const DEFAULT_OFFERINGS = OFFERINGS.Other
 
 /** Best category match for a business name, or null when nothing matches. */
@@ -223,14 +224,40 @@ export function suggestBusinessDetails(input: SuggestionInput): BusinessDetailSu
   const detected = detectCategoryFromName(input.name)
   const related = RELATED_CATEGORIES[detected || category] || []
   const categories = unique([detected, category, ...related]).slice(0, 4)
-  const subcategories = (SUBCATEGORIES[category] || DEFAULT_SUBCATEGORIES).slice(0, 6)
-  const tags = (TAGS[category] || DEFAULT_TAGS).slice(0, 8)
-  const offerings = OFFERINGS[category] || DEFAULT_OFFERINGS
+  const directorySubcategories = categoryInfo(category)?.subcategories || []
+  const hasLegacySuggestions = Boolean(SUBCATEGORIES[category])
+  // Keep the original QuickFind suggestions first for existing categories;
+  // directory-driven categories use their full scraped subcategory list.
+  const subcategories = unique([
+    ...(SUBCATEGORIES[category] || []),
+    ...directorySubcategories
+  ]).slice(0, 6)
+  const displayCategory = category === 'Others' || category === 'Other' ? 'local' : category.toLowerCase()
+  const directoryWords = displayCategory
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length >= 3 && !['and', 'the', 'for', 'with'].includes(word))
+  const directoryTags = directorySubcategories.length > 0
+    ? unique([
+        displayCategory === 'local' ? 'local business' : displayCategory,
+        ...directoryWords,
+        'local business',
+        'trusted service',
+        'quality products'
+      ]).slice(0, 8)
+    : []
+  const tags = (TAGS[category] || (directoryTags.length > 0 ? directoryTags : DEFAULT_TAGS)).slice(0, 8)
+  const directoryOfferings = !hasLegacySuggestions && directorySubcategories.length > 0
+    ? (category === 'Others'
+        ? DEFAULT_OFFERINGS
+        : `${category.toLowerCase()} products and services`)
+    : ''
+  const offerings = OFFERINGS[category] || directoryOfferings || DEFAULT_OFFERINGS
   const city = String(input.city || '').trim()
   const place = city ? ` in ${city}` : ''
   const name = String(input.name || '').trim() || 'Your business'
+  const article = /^[aeiou]/i.test(displayCategory) ? 'an' : 'a'
   const descriptions = [
-    `${name} is a ${category.toLowerCase()} business${place}. We offer ${offerings} with quality you can trust, friendly service and fair prices. Visit us or call to know more.`,
+    `${name} is ${article} ${displayCategory} business${place}. We offer ${offerings} with quality you can trust, friendly service and fair prices. Visit us or call to know more.`,
     `Looking for ${offerings}${place}? ${name} brings you a carefully chosen range, honest pricing and quick service. Get in touch for orders, availability and enquiries.`,
     `${name} serves customers${place} with ${offerings}. From everyday needs to special requests, we focus on quality, value and a service you can rely on.`
   ]

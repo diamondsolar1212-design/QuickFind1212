@@ -326,7 +326,7 @@ export function autoSiteContent(
   const category = clean(input.category, 80) || 'Other'
   const profile = profileFor(category)
   const rule: CopyRule = {
-    ...(CATEGORY_COPY[category] || CATEGORY_COPY.Other),
+    ...(CATEGORY_COPY[category] || CATEGORY_COPY[profile.id] || CATEGORY_COPY.Other),
     ...(options.rule || {})
   }
   const city = clean(input.city, 80)

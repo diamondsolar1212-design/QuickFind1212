@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -25,6 +25,13 @@ import { profileFor } from '@/lib/site-engine/categories'
 import { directBusinessWebsite } from '@/lib/site-engine/ai-director'
 import { DEFAULT_HERO_IMAGES, defaultHeroImages } from '@/lib/templates/samples'
 import { detectCategoryFromName, suggestBusinessDetails } from '@/lib/business-details-suggestions'
+import {
+  CATEGORY_SOURCE_LABELS,
+  MARKETPLACE_CATEGORIES,
+  categoryEmoji,
+  subcategoriesFor,
+  type CategorySource
+} from '@/lib/marketplace-taxonomy'
 import { stateForCity } from '@/lib/city-state'
 import { autoSiteContent } from '@/lib/website-autocontent'
 import { sanitizeStudio, type SiteStudio } from '@/lib/templates/shared'
@@ -181,13 +188,17 @@ function mergeSiteCopy(...sources: Array<Partial<SiteCopyFields>>): SiteCopyFiel
   return out
 }
 
-const CATEGORIES = [
-  'Grocery & Essentials', 'Restaurants', 'Home Services', 'Textiles & Apparel',
-  'Food & Sweets', 'Food & Beverages', 'Automobile', 'Electronics',
-  'Health & Wellness', 'Handicrafts & Art', 'Beauty & Personal Care',
-  'Real Estate', 'Doctors', 'Wedding Planning', 'Education', 'Travel Booking',
-  'B2B Suppliers', 'Repair Services', 'Other'
-]
+// Every category from the unified directory taxonomy (QuickFind originals +
+// Justdial + IndiaMART), grouped so the dropdown stays navigable.
+const CATEGORY_GROUPS: Array<{ source: CategorySource; label: string; items: string[] }> = (
+  ['quickfind', 'justdial', 'indiamart'] as CategorySource[]
+)
+  .map((source) => ({
+    source,
+    label: CATEGORY_SOURCE_LABELS[source],
+    items: MARKETPLACE_CATEGORIES.filter((category) => category.group === source).map((category) => category.name)
+  }))
+  .filter((group) => group.items.length > 0)
 
 // Ready-made hero photos so a new website has a scrolling hero strip before
 // the provider uploads anything. Local files keep it working offline.
@@ -196,13 +207,7 @@ const DEFAULT_HERO_PICK = DEFAULT_HERO_IMAGES.slice(0, 4)
 // Gallery slots the wizard offers; the hero strip and gallery render all of them.
 const MAX_GALLERY_IMAGES = 12
 
-const EMOJI_MAP: Record<string, string> = {
-  'Grocery & Essentials': '🛒', 'Restaurants': '🍽️', 'Home Services': '🔧', 'Textiles & Apparel': '🧵',
-  'Food & Sweets': '🍯', 'Food & Beverages': '☕', 'Automobile': '🚗', 'Electronics': '📱',
-  'Health & Wellness': '🌿', 'Handicrafts & Art': '🎨', 'Beauty & Personal Care': '💇',
-  'Real Estate': '🏠', 'Doctors': '⚕️', 'Wedding Planning': '💍', 'Education': '🎓',
-  'Travel Booking': '✈️', 'B2B Suppliers': '🏭', 'Repair Services': '🛠️', 'Other': '🏪'
-}
+
 
 /** Every website field auto-create can fill in one go. */
 interface DesignSnapshot {
@@ -325,6 +330,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
   })
 
   const update = (k: string, v: any) => setForm((f) => ({ ...f, [k]: v }))
+  const subcategoryListId = useId()
+  const subcategoryOptions = useMemo(() => subcategoriesFor(form.category), [form.category])
 
   // Until the seller picks a category by hand, it follows the business name so
   // the AI direction card, the listing filters and the generated site all agree
@@ -816,7 +823,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
-          emoji: EMOJI_MAP[form.category] || '🏪',
+          emoji: categoryEmoji(form.category),
           imageColor: templateById(design.template)?.color || '#0d9488',
           profileImage: design.profileImage,
           imageUrls: design.imageUrls,
@@ -1943,7 +1950,14 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       <Select value={form.category} onValueChange={(v) => { setCategoryPicked(true); update('category', v) }}>
                         <SelectTrigger className="mt-1 bg-background"><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          {CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                          {CATEGORY_GROUPS.map((group) => (
+                            <SelectGroup key={group.source}>
+                              <SelectLabel>{group.label}</SelectLabel>
+                              {group.items.map((c) => (
+                                <SelectItem key={c} value={c}>{c}</SelectItem>
+                              ))}
+                            </SelectGroup>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>
@@ -1952,9 +1966,24 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       <Input
                         value={form.subcategory}
                         onChange={(e) => update('subcategory', e.target.value)}
-                        placeholder="e.g. Kirana Stores"
+                        placeholder={
+                          subcategoryOptions.length > 0
+                            ? `Choose or type (${subcategoryOptions.length} options)`
+                            : 'e.g. Kirana Stores'
+                        }
+                        list={subcategoryListId}
                         className="mt-1"
                       />
+                      <datalist id={subcategoryListId}>
+                        {subcategoryOptions.map((subcategory) => (
+                          <option key={subcategory} value={subcategory} />
+                        ))}
+                      </datalist>
+                      {subcategoryOptions.length > 0 && (
+                        <p className="mt-1 text-[10px] text-muted-foreground">
+                          {subcategoryOptions.length} subcategories from the selected category — pick one or type your own.
+                        </p>
+                      )}
                     </div>
                     <div className="sm:col-span-2">
                       <Label>{t('list_field_tags')}</Label>
@@ -2327,7 +2356,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       style={{ background: `linear-gradient(135deg, ${templateById(form.template)?.color}, ${templateById(form.template)?.color}aa)` }}
                     >
                       <div className="w-14 h-14 rounded-xl bg-white shadow flex items-center justify-center text-2xl mr-3">
-                        {EMOJI_MAP[form.category] || '🏪'}
+                        {categoryEmoji(form.category)}
                       </div>
                       <div>
                         <div className="font-serif font-bold text-xl">{form.name || 'Business Name'}</div>

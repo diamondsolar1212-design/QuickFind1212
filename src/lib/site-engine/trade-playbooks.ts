@@ -822,7 +822,9 @@ export const TRADE_PLAYBOOKS: Record<string, TradePlaybook> = {
       extra('TV Unit', '₹18,000 onwards', 'Wall-mounted or floor unit with storage.', '📺', ['tv unit', 'entertainment', 'living room']),
       extra('Study Table', '₹9,500 onwards', 'Compact desk with drawers and cable space.', '📚', ['study', 'office', 'desk', 'work from home']),
       extra('Curtains & Blinds', '₹350/sq ft onwards', 'Fabric and fitting options with measurement visit.', '🪟', ['curtain', 'curtains', 'blinds', 'drapes']),
-      extra('Upholstery & Reupholstery', '₹6,000 onwards', 'Sofa and chair fabric change with fresh foam.', '🛋️', ['sofa', 'upholstery', 're upholstery', 'cushion'])
+      extra('Upholstery & Reupholstery', '₹6,000 onwards', 'Sofa and chair fabric change with fresh foam.', '🛋️', ['sofa', 'upholstery', 're upholstery', 'cushion']),
+      extra('Cookware & Dinner Set', '₹2,500 onwards', 'Everyday cookware, dinnerware and serveware sets.', '🍽️', ['kitchen', 'utensil', 'utensils', 'cookware', 'dinnerware', 'serveware', 'tableware', 'crockery', 'houseware', 'housewares']),
+      extra('Kitchen Appliances', '₹3,500 onwards', 'Mixers, kettles and everyday kitchen appliances.', '🍳', ['appliance', 'appliances', 'kitchenware', 'kitchen utensils'])
     ],
     keywords: ['furniture', 'furniture shop', 'furniture store', 'sofa shop', 'sofa dealer', 'mattress', 'bed', 'home decor', 'decor store', 'curtain', 'curtains', 'carpet', 'lighting', 'lamps', 'handicraft', 'handicrafts', 'handmade', 'pottery', 'painting', 'artisan', 'art gallery', 'gift decor']
   },

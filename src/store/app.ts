@@ -94,6 +94,7 @@ interface AppState {
   userLng: number | null
   isLocating: boolean
   selectedCategory: string
+  selectedSubcategory: string
   minRating: number
   businessType: 'B2B' | 'B2C' | null
   verifiedOnly: boolean
@@ -106,6 +107,7 @@ interface AppState {
   setLocation: (lat: number, lng: number) => void
   setIsLocating: (v: boolean) => void
   setSelectedCategory: (c: string) => void
+  setSelectedSubcategory: (s: string) => void
   setMinRating: (r: number) => void
   setBusinessType: (t: 'B2B' | 'B2C' | null) => void
   setVerifiedOnly: (v: boolean) => void
@@ -139,6 +141,7 @@ export const useApp = create<AppState>()(
       userLng: null,
       isLocating: false,
       selectedCategory: 'All',
+      selectedSubcategory: 'All',
       minRating: 0,
       businessType: null,
       verifiedOnly: false,
@@ -154,7 +157,8 @@ export const useApp = create<AppState>()(
         set({ userLat: lat, userLng: lng })
       },
       setIsLocating: (v) => set({ isLocating: v }),
-      setSelectedCategory: (c) => set({ selectedCategory: c }),
+      setSelectedCategory: (c) => set({ selectedCategory: c, selectedSubcategory: 'All' }),
+      setSelectedSubcategory: (s) => set({ selectedSubcategory: s }),
       setMinRating: (r) => set({ minRating: r }),
       setBusinessType: (t) => set({ businessType: t }),
       setVerifiedOnly: (v) => set({ verifiedOnly: v }),
@@ -165,6 +169,7 @@ export const useApp = create<AppState>()(
       clearFilters: () =>
         set({
           selectedCategory: 'All',
+          selectedSubcategory: 'All',
           minRating: 0,
           businessType: null,
           verifiedOnly: false,

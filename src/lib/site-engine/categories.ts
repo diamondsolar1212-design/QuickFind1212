@@ -8,6 +8,7 @@
 // candidates and the composition engine drops them when the data is absent.
 
 import type { DesignFamily, PageId, SectionId } from './types'
+import { categoryInfo } from '../marketplace-taxonomy'
 
 export interface CategoryProfile {
   /** Exact wizard category string. */
@@ -494,6 +495,52 @@ export const CATEGORY_PROFILES: Record<string, CategoryProfile> = {
   }
 }
 
+// Unified directory categories map onto the closest hand-authored profile so
+// listings created from Justdial / IndiaMART options still get a rich website.
+// Sectors without a specific override default to the B2B supplier profile.
+const DIRECTORY_PROFILE_ALIASES: Record<string, string> = {
+  // Justdial top-level groups
+  Accommodation: 'Travel Booking',
+  Astrology: 'Other',
+  'Automobiles & Two Wheelers': 'Automobile',
+  'Beauty, Fitness & Sports': 'Beauty & Personal Care',
+  'Business & Legal': 'B2B Suppliers',
+  'Events & Weddings': 'Wedding Planning',
+  'Food & Restaurants': 'Restaurants',
+  'Health & Medical': 'Doctors',
+  'Transportation & Shipping': 'B2B Suppliers',
+  Travel: 'Travel Booking',
+  'Building and Construction': 'B2B Suppliers',
+  Others: 'Other',
+  // IndiaMART sectors that fit a consumer-facing profile better than B2B
+  'Hospital & Diagnostics': 'Doctors',
+  'Hospital,Clinic & Consultation': 'Doctors',
+  'Apparel & Garments': 'Textiles & Apparel',
+  'Electronics & Electrical': 'Electronics',
+  'Furniture & Supplies': 'Handicrafts & Art',
+  'Automobile, Parts & Spares': 'Automobile',
+  'Bicycle, Rickshaw & Spares': 'Automobile',
+  'Cosmetics & Personal Care': 'Beauty & Personal Care',
+  'Gems, Jewelry & Astrology': 'Handicrafts & Art',
+  'Herbal & Ayurvedic Product': 'Health & Wellness',
+  'Sports Goods, Toys & Games': 'Handicrafts & Art',
+  'Event Planner & Organizer': 'Wedding Planning',
+  'Education & Training': 'Education',
+  'Books & Stationery': 'Education',
+  'Travel, Tourism & Hotels': 'Travel Booking',
+  'Architecture & Interiors': 'Home Services',
+  'House Keeping Services': 'Home Services',
+  'Contractors & Freelancers': 'Home Services',
+  'Computer & IT Solutions': 'B2B Suppliers',
+  'Telecom Equipment & Goods': 'Electronics',
+  'Electronics Components': 'Electronics',
+  'Electrical Equipment': 'Electronics'
+}
+
+const DIRECTORY_PROFILE_ALIASES_LOWER = new Map(
+  Object.entries(DIRECTORY_PROFILE_ALIASES).map(([name, profile]) => [name.toLowerCase(), profile] as const)
+)
+
 /** Nearest profile for a category string that drifted (case, spacing, new label). */
 export function profileFor(category: string | null | undefined): CategoryProfile {
   const key = String(category || '').trim()
@@ -501,6 +548,15 @@ export function profileFor(category: string | null | undefined): CategoryProfile
   const lower = key.toLowerCase()
   const hit = Object.keys(CATEGORY_PROFILES).find((id) => id.toLowerCase() === lower)
   if (hit) return CATEGORY_PROFILES[hit]
+
+  // Directory taxonomy categories: explicit alias first, then a source default.
+  const alias = DIRECTORY_PROFILE_ALIASES_LOWER.get(lower)
+  if (alias && CATEGORY_PROFILES[alias]) return CATEGORY_PROFILES[alias]
+  const info = categoryInfo(key)
+  if (info?.sources.includes('indiamart') && CATEGORY_PROFILES['B2B Suppliers']) {
+    return CATEGORY_PROFILES['B2B Suppliers']
+  }
+
   const partial = Object.keys(CATEGORY_PROFILES).find(
     (id) => id !== 'Other' && (lower.includes(id.toLowerCase()) || id.toLowerCase().includes(lower))
   )

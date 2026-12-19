@@ -6,16 +6,25 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Filter, X, Star, ShieldCheck, Crown, RotateCcw } from 'lucide-react'
+import { CATEGORY_SOURCE_LABELS, type CategorySource } from '@/lib/marketplace-taxonomy'
 
 interface Props {
-  categories: { name: string; emoji: string; count: number }[]
+  categories: {
+    name: string
+    emoji: string
+    count: number
+    subcategories?: string[]
+    group?: CategorySource
+    sources?: CategorySource[]
+  }[]
 }
 
 export function FilterPanel({ categories }: Props) {
   const {
     selectedCategory, setSelectedCategory,
+    selectedSubcategory, setSelectedSubcategory,
     minRating, setMinRating,
     businessType, setBusinessType,
     verifiedOnly, setVerifiedOnly,
@@ -26,6 +35,16 @@ export function FilterPanel({ categories }: Props) {
     userLat
   } = useApp()
   const { t } = useI18n()
+
+  const sourceOrder: CategorySource[] = ['quickfind', 'justdial', 'indiamart']
+  const groupedCategories = sourceOrder
+    .map((source) => ({
+      source,
+      items: categories.filter((category) => (category.group || 'quickfind') === source)
+    }))
+    .filter((entry) => entry.items.length > 0)
+  const activeCategory = categories.find((category) => category.name === selectedCategory)
+  const subcategoryOptions = activeCategory?.subcategories || []
 
   return (
     <Card className="border-border/60 shadow-sm sticky top-4 bg-card">
@@ -66,14 +85,44 @@ export function FilterPanel({ categories }: Props) {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="All">{t('filter_all')}</SelectItem>
-              {categories.map((c) => (
-                <SelectItem key={c.name} value={c.name}>
-                  {c.emoji} {c.name} ({c.count})
-                </SelectItem>
+              {groupedCategories.map((entry) => (
+                <SelectGroup key={entry.source}>
+                  <SelectLabel>{CATEGORY_SOURCE_LABELS[entry.source]}</SelectLabel>
+                  {entry.items.map((c) => (
+                    <SelectItem key={c.name} value={c.name}>
+                      {c.emoji} {c.name} ({c.count})
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
               ))}
             </SelectContent>
           </Select>
         </div>
+
+        {/* Subcategory — options come from the selected category's directory list */}
+        {selectedCategory !== 'All' && subcategoryOptions.length > 0 && (
+          <div>
+            <label className="text-xs font-medium text-muted-foreground mb-2 block uppercase tracking-wide">
+              Subcategory
+            </label>
+            <Select value={selectedSubcategory} onValueChange={setSelectedSubcategory}>
+              <SelectTrigger className="h-10 bg-background">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="All">All subcategories</SelectItem>
+                {subcategoryOptions.map((sub) => (
+                  <SelectItem key={sub} value={sub}>
+                    {sub}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="mt-1 text-[10px] text-muted-foreground">
+              {subcategoryOptions.length} subcategories available
+            </p>
+          </div>
+        )}
 
         {/* Min rating */}
         <div>

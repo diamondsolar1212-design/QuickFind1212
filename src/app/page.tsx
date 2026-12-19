@@ -51,8 +51,22 @@ const TOP_CATEGORIES = [
   'Electronics',
   'Health & Wellness',
   'Beauty & Personal Care',
-  'Handicrafts & Art'
+  'Handicrafts & Art',
+  'Accommodation',
+  'Food & Restaurants',
+  'Health & Medical',
+  'Events & Weddings',
+  'Travel'
 ]
+
+interface CategoryOption {
+  name: string
+  emoji: string
+  count: number
+  subcategories: string[]
+  group?: 'quickfind' | 'justdial' | 'indiamart'
+  sources?: Array<'quickfind' | 'justdial' | 'indiamart'>
+}
 
 export default function Home() {
   const {
@@ -61,6 +75,7 @@ export default function Home() {
     cityQuery, setCityQuery,
     userLat, userLng, setLocation, isLocating, setIsLocating,
     selectedCategory, setSelectedCategory,
+    selectedSubcategory, setSelectedSubcategory,
     minRating, businessType, verifiedOnly, premiumOnly, radius, sortBy,
     clearFilters,
     activeTab, setActiveTab,
@@ -71,7 +86,7 @@ export default function Home() {
   const { t, lang, toggle } = useI18n()
 
   const [businesses, setBusinesses] = useState<Business[]>([])
-  const [categories, setCategories] = useState<{ name: string; emoji: string; count: number; subcategories: string[] }[]>([])
+  const [categories, setCategories] = useState<CategoryOption[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(null)
   const [showFiltersMobile, setShowFiltersMobile] = useState(false)
@@ -200,6 +215,7 @@ export default function Home() {
       const params = new URLSearchParams()
       if (searchQuery) params.set('q', searchQuery)
       if (selectedCategory && selectedCategory !== 'All') params.set('category', selectedCategory)
+      if (selectedSubcategory && selectedSubcategory !== 'All') params.set('subcategory', selectedSubcategory)
       if (cityQuery) params.set('city', cityQuery)
       if (userLat && userLng) {
         params.set('lat', String(userLat))
@@ -236,7 +252,7 @@ export default function Home() {
       setBusinesses([])
     }
     setLoading(false)
-  }, [searchQuery, selectedCategory, cityQuery, userLat, userLng, radius, minRating, businessType, verifiedOnly, premiumOnly, sortBy])
+  }, [searchQuery, selectedCategory, selectedSubcategory, cityQuery, userLat, userLng, radius, minRating, businessType, verifiedOnly, premiumOnly, sortBy])
 
   useEffect(() => {
     const timeout = setTimeout(fetchBusinesses, 250)
@@ -592,7 +608,15 @@ export default function Home() {
                 ))}
               </div>
             ) : (
-              <CategoriesGrid categories={categories} onPick={() => setActiveTab('discover')} />
+              <CategoriesGrid
+                categories={categories}
+                onPick={() => setActiveTab('discover')}
+                onSubcategoryPick={(category, subcategory) => {
+                  setSelectedCategory(category)
+                  setSelectedSubcategory(subcategory)
+                  setActiveTab('discover')
+                }}
+              />
             )}
           </div>
         ) : activeTab === 'map' ? (
@@ -682,6 +706,19 @@ export default function Home() {
                     <button
                       onClick={() => setSelectedCategory('All')}
                       className="ml-1 hover:bg-brand/20 rounded-full p-0.5"
+                      aria-label="Clear category filter"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </Badge>
+                )}
+                {selectedSubcategory !== 'All' && (
+                  <Badge variant="outline" className="border-brand/60 text-brand bg-brand-soft/40 font-medium">
+                    {selectedSubcategory}
+                    <button
+                      onClick={() => setSelectedSubcategory('All')}
+                      className="ml-1 hover:bg-brand/20 rounded-full p-0.5"
+                      aria-label="Clear subcategory filter"
                     >
                       <X className="w-3 h-3" />
                     </button>

@@ -20,6 +20,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url)
     const q = searchParams.get('q')?.toLowerCase().trim() || ''
     const category = searchParams.get('category') || ''
+    const subcategory = searchParams.get('subcategory')?.trim() || ''
     const city = searchParams.get('city')?.toLowerCase().trim() || ''
     const lat = searchParams.get('lat')
     const lng = searchParams.get('lng')
@@ -52,6 +53,10 @@ export async function GET(request: NextRequest) {
     }
     if (category && category !== 'All') {
       businesses = businesses.filter((b) => b.category === category)
+    }
+    if (subcategory && subcategory !== 'All') {
+      const wanted = subcategory.toLowerCase()
+      businesses = businesses.filter((b) => String(b.subcategory || '').trim().toLowerCase() === wanted)
     }
     if (city) {
       businesses = businesses.filter((b) => b.city.toLowerCase().includes(city))

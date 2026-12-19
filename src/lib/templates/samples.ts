@@ -3,6 +3,7 @@
 // Products & services section — even before the owner uploads anything.
 
 import type { BusinessData, TemplateProduct } from './shared'
+import { profileFor } from '../site-engine/categories'
 
 export const DEFAULT_HERO_IMAGES = [
   '/defaults/hero-grocery.svg',
@@ -172,7 +173,11 @@ const SAMPLES_BY_CATEGORY: Record<string, SampleItem[]> = {
  * Photos come from the business's own images so the cards match the store.
  */
 export function sampleProducts(b: BusinessData, images: string[]): TemplateProduct[] {
-  const items = SAMPLES_BY_CATEGORY[String(b.category || '')] || SAMPLES_BY_CATEGORY.Other
+  const category = String(b.category || '')
+  const items =
+    SAMPLES_BY_CATEGORY[category] ||
+    SAMPLES_BY_CATEGORY[profileFor(category).id] ||
+    SAMPLES_BY_CATEGORY.Other
   const media = images.filter(Boolean)
   return items.map((item, i) => ({
     name: item.name,

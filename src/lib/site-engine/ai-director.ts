@@ -14,6 +14,7 @@
 import type { DesignFamily } from './types'
 import type { AutoContentOptions, CopyRule } from '../website-autocontent'
 import { playbookFor, playbookKeywords, type PlaybookFaq, type PlaybookPoint } from './trade-playbooks'
+import { categoryInfo } from '../marketplace-taxonomy'
 
 export interface DirectorOffering {
   name: string
@@ -1251,6 +1252,139 @@ const CATEGORY_FALLBACK: Record<string, string> = {
   Other: 'other'
 }
 
+// Unified directory categories -> closest website archetype. IndiaMART sectors
+// not listed here are B2B product catalogues, so they open as b2b-industrial.
+const DIRECTORY_ARCHETYPE_FALLBACK: Record<string, string> = {
+  // Justdial top-level groups
+  Accommodation: 'hotel-stay',
+  Astrology: 'other',
+  'Automobiles & Two Wheelers': 'automobile',
+  'Beauty, Fitness & Sports': 'beauty-salon',
+  'Business & Legal': 'professional-services',
+  'Events & Weddings': 'wedding-events',
+  'Food & Restaurants': 'restaurant',
+  'Health & Medical': 'doctors',
+  'Transportation & Shipping': 'logistics',
+  Travel: 'travel-hotel',
+  'Building and Construction': 'construction-materials',
+  Others: 'other',
+  // IndiaMART sectors
+  'Hospital & Diagnostics': 'doctors',
+  'Hospital,Clinic & Consultation': 'doctors',
+  'Industrial Plants & Machinery': 'b2b-industrial',
+  'Industrial Supplies': 'b2b-industrial',
+  'Building & Construction': 'construction-materials',
+  'Apparel & Garments': 'fashion',
+  'Electronics & Electrical': 'electronics',
+  'Packaging Machines & Goods': 'packaging-printing',
+  'Furniture & Supplies': 'furniture-decor',
+  'Automobile, Parts & Spares': 'automobile',
+  'Bicycle, Rickshaw & Spares': 'automobile',
+  'Agriculture & Farming': 'agriculture',
+  'Housewares & Supplies': 'furniture-decor',
+  'Handicrafts & Decoratives': 'furniture-decor',
+  'Textiles, Yarn & Fabrics': 'fashion',
+  'Books & Stationery': 'books-sports',
+  'Cosmetics & Personal Care': 'beauty-salon',
+  'Home Textile & Furnishing': 'furniture-decor',
+  'Computer & IT Solutions': 'software-digital',
+  'Gems, Jewelry & Astrology': 'jewellery',
+  'Herbal & Ayurvedic Product': 'spa-wellness',
+  'Security Systems & Services': 'security-manpower',
+  'Sports Goods, Toys & Games': 'books-sports',
+  'Telecom Equipment & Goods': 'electronics',
+  'Electronics Components': 'electronics',
+  'Electrical Equipment': 'electronics',
+  'Bags, Belts & Wallets': 'fashion',
+  'Event Planner & Organizer': 'wedding-events',
+  'IT & Telecom Services': 'software-digital',
+  'Transportation & Logistics': 'logistics',
+  'Business & Audit Services': 'finance-insurance',
+  'Financial & Legal Services': 'finance-insurance',
+  'Education & Training': 'education',
+  'Travel, Tourism & Hotels': 'travel-hotel',
+  'Call Center & BPO Services': 'professional-services',
+  'Architecture & Interiors': 'interior-design',
+  'HR Planning & Recruitment': 'professional-services',
+  'Rail, Shipping & Aviation': 'logistics',
+  'House Keeping Services': 'laundry-cleaning',
+  'Leather Products': 'fashion',
+  'Contractors & Freelancers': 'home-services',
+  'Media, PR & Publishing': 'professional-services',
+  'Product Rental & Leasing': 'professional-services',
+  'Fashion Accessories & Gear': 'fashion',
+  'Kitchen Utensils & Appliances': 'furniture-decor',
+  'Drugs & Pharmaceuticals': 'pharmacy',
+  'Marble, Granite & Stones': 'construction-materials',
+  'Paper & Paper Products': 'packaging-printing',
+  'R&D and Testing Labs': 'b2b-industrial'
+}
+
+const DIRECTORY_ARCHETYPE_FALLBACK_LOWER = new Map(
+  Object.entries(DIRECTORY_ARCHETYPE_FALLBACK).map(([name, archetype]) => [name.toLowerCase(), archetype] as const)
+)
+
+function directoryFallbackArchetype(category: string): string {
+  const lower = category.toLowerCase()
+  const mapped = DIRECTORY_ARCHETYPE_FALLBACK_LOWER.get(lower)
+  if (mapped) return mapped
+  const info = categoryInfo(category)
+  if (info?.sources.includes('indiamart')) return 'b2b-industrial'
+  return 'other'
+}
+
+// Extra trade words that only apply to the Directory categories. Keeping them
+// separate from the original QuickFind keyword sets guarantees existing
+// listings classify exactly as before.
+const DIRECTORY_ARCHETYPE_KEYWORDS: Record<string, string[]> = {
+  'construction-materials': [
+    'concrete', 'ready mixed', 'building', 'building construction', 'civil work',
+    'infrastructure', 'plywood', 'paints', 'sanitary', 'sanitary ware'
+  ],
+  'interior-design': ['interior decorator', 'interior decoration', 'office interior', 'home interior', 'interior designers'],
+  education: ['education', 'training', 'educational', 'tutor', 'vocational', 'computer training', 'it training', 'online education', 'skill development'],
+  automobile: ['bicycle', 'cycle', 'rickshaw', 'two wheeler', 'spares', 'automobile parts', 'vehicle parts'],
+  'books-sports': ['book', 'book shop', 'book shops', 'sports goods', 'toys', 'games', 'board games', 'fitness equipment', 'gym equipment'],
+  'furniture-decor': [
+    'houseware', 'housewares', 'kitchen utensils', 'utensil', 'utensils', 'cookware',
+    'tableware', 'dinnerware', 'crockery', 'kitchenware', 'home textile', 'furnishing',
+    'furnishings', 'handicrafts', 'decoratives', 'decorative', 'gift', 'gifts'
+  ],
+  pharmacy: ['pharmaceutical', 'pharmaceuticals', 'drugs', 'medicine', 'medicines', 'pharma', 'medical supplies'],
+  'beauty-salon': ['beauty', 'cosmetic', 'personal care', 'salon', 'makeup', 'spa'],
+  'gym-fitness': ['fitness', 'gym', 'gyms', 'yoga', 'sports fitness'],
+  'laundry-cleaning': ['house keeping', 'housekeeping', 'house keeping services', 'housekeeping services', 'cleaning', 'sanitation'],
+  'home-services': ['contractor', 'contractors', 'freelancer', 'freelancers', 'home services', 'repair', 'maintenance'],
+  'professional-services': [
+    'business', 'legal', 'consultant', 'consultants', 'consulting', 'audit', 'tax', 'corporate',
+    'hr', 'human resource', 'recruitment', 'staffing', 'placement', 'rental', 'renting', 'leasing', 'product rental'
+  ],
+  'finance-insurance': ['finance', 'financial', 'insurance', 'audit', 'tax', 'accounting', 'banking', 'business services'],
+  'software-digital': ['computer', 'computer & it', 'it solutions', 'it services', 'it & telecom', 'software', 'digital', 'telecom services'],
+  logistics: ['transportation', 'transport', 'shipping', 'logistics', 'courier', 'freight', 'rail', 'railroad', 'railway', 'train', 'locomotive', 'aviation', 'packers', 'movers'],
+  'travel-hotel': ['travel', 'tourism', 'tour', 'hotel', 'hotels', 'resort', 'accommodation', 'hospitality', 'bike on rent', 'bike rental', 'car rental', 'cab rental', 'rental'],
+  'hotel-stay': ['accommodation', 'hotel', 'hotels', 'resort', 'guest house', 'stay'],
+  restaurant: ['food', 'restaurant', 'restaurants', 'food & restaurants', 'cafe', 'catering'],
+  'wedding-events': ['wedding', 'weddings', 'event', 'events', 'event planner', 'event organizer', 'wedding planner', 'party'],
+  doctors: ['health', 'medical', 'hospital', 'doctor', 'doctors', 'clinic', 'diagnostics', 'consultation'],
+  jewellery: ['jewelry', 'jewellery', 'jewel', 'jewels', 'fashion jewellery', 'imitation jewellery', 'gems', 'gemstones', 'gold', 'diamond'],
+  fashion: ['apparel', 'garments', 'textiles', 'textile', 'yarn', 'fabrics', 'fabric', 'fashion', 'accessories', 'bags', 'belts', 'wallets', 'leather', 'thread', 'sewing', 'tailoring', 'embroidery'],
+  electronics: ['electronics', 'electronic', 'electrical', 'telecom', 'equipment', 'components', 'switch', 'switchgear', 'circuit', 'cable', 'wire', 'lights', 'lighting', 'fan', 'motor', 'pump'],
+  'b2b-industrial': [
+    'industrial', 'industries', 'machinery', 'machines', 'mechanical', 'parts', 'spares',
+    'chemicals', 'dyes', 'solvents', 'metals', 'alloys', 'minerals', 'tools', 'engineering',
+    'lab instruments', 'supplies', 'packaging', 'r&d', 'testing'
+  ],
+  agriculture: ['agriculture', 'farming', 'agri', 'seeds', 'fertilizer', 'tractor', 'irrigation', 'nursery'],
+  'packaging-printing': ['packaging', 'packaging machines', 'packaging goods', 'paper', 'paper products', 'printing', 'labels', 'packing'],
+  'security-manpower': ['security', 'security systems', 'manpower', 'surveillance', 'safety']
+}
+
+function isDirectoryOnlyCategory(category: string): boolean {
+  const info = categoryInfo(category)
+  return !!info && info.group !== 'quickfind'
+}
+
 const FAMILY_REASON: Record<DesignFamily, string> = {
   'luxury-editorial': 'an editorial serif layout builds trust and a premium feel',
   'modern-dark': 'a high-contrast dark layout feels technical and confident',
@@ -1292,23 +1426,37 @@ function keywordHit(haystack: string, keyword: string): boolean {
 }
 
 function scoreArchetype(archetype: Archetype, input: DirectorInput): number {
-  const keywords = [...archetype.keywords, ...playbookKeywords(archetype.id)]
+  const directoryMode = isDirectoryOnlyCategory(String(input.category || '').trim())
+  const rawKeywords = [
+    ...archetype.keywords,
+    ...playbookKeywords(archetype.id),
+    ...(directoryMode ? DIRECTORY_ARCHETYPE_KEYWORDS[archetype.id] || [] : [])
+  ]
+  const keywords = directoryMode ? Array.from(new Set(rawKeywords)) : rawKeywords
   if (keywords.length === 0) return 0
   const name = String(input.name || '').toLowerCase()
   const subcategory = String(input.subcategory || '').toLowerCase()
   const tags = String(input.tags || '').toLowerCase()
   const description = String(input.description || '').toLowerCase()
+  const category = String(input.category || '').trim().toLowerCase()
 
   let score = 0
   for (const keyword of keywords) {
     if (keywordHit(name, keyword)) score += 5
-    if (keywordHit(subcategory, keyword)) score += 4
+    if (keywordHit(subcategory, keyword)) score += directoryMode ? 5 : 4
     if (keywordHit(tags, keyword)) score += 2
     if (keywordHit(description, keyword)) score += 1
   }
+  // For the newly added directories the selected category is a strong signal
+  // of the right website, so score it alongside the subcategory (once per
+  // archetype, so overlapping phrases never double-count). A specific
+  // subcategory keyword can still override the category's default website.
+  if (directoryMode && category) {
+    if (keywords.some((keyword) => keywordHit(category, keyword))) score += 2
+    if (directoryFallbackArchetype(category) === archetype.id) score += 2
+  }
   // Category affinity breaks ties (e.g. "Gold Gym" in Health & Wellness), but
   // never lets a generic "Other" bucket pick a trade on its own.
-  const category = String(input.category || '').trim().toLowerCase()
   if (category && category !== 'other' && archetype.category.toLowerCase() === category) {
     score += 1
   }
@@ -1371,7 +1519,10 @@ export function directBusinessWebsite(input: DirectorInput): BusinessDirection {
 
   const category = String(input.category || '').trim()
   if (!best) {
-    const fallbackId = CATEGORY_FALLBACK[category] || 'other'
+    const fallbackId =
+      CATEGORY_FALLBACK[category] ||
+      Object.entries(CATEGORY_FALLBACK).find(([key]) => key.toLowerCase() === category.toLowerCase())?.[1] ||
+      directoryFallbackArchetype(category)
     best = BY_ID.get(fallbackId) || BY_ID.get('other') || ARCHETYPES[0]
   }
 
