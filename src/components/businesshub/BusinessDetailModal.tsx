@@ -80,10 +80,11 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
 
   const canEdit = !!user && (user.isAdmin || (!!business.ownerId && business.ownerId === user.id))
 
-  const premiumMeta = isPremiumTemplate(business.template) ? premiumTemplateMeta(business.template) : null
+  const activeTemplate = business.template || '59-housewares'
+  const premiumMeta = isPremiumTemplate(activeTemplate) ? premiumTemplateMeta(activeTemplate) : null
   const template = premiumMeta
     ? { icon: Sparkles, accent: premiumMeta.color, label: premiumMeta.name }
-    : TEMPLATE_META[business.template] || TEMPLATE_META.retail
+    : TEMPLATE_META[activeTemplate] || TEMPLATE_META.retail
   const TemplateIcon = template.icon
 
   const products = (() => {
@@ -404,11 +405,16 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
                         Your Website Template
                       </h3>
                       <p className="text-xs text-muted-foreground mb-3">
-                        Choose from 61 premium websites and 5 design families. Visitors see it when they open your shared link — only you can change it. Each preview runs the same build on your own photos, products and details.
+                        Choose from 61 premium websites. Visitors see it when they open your shared link — only you can change it. Each preview runs the same build on your own photos, products and details.
                       </p>
+                      {!isPremiumTemplate(business.template) && (
+                        <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5 mb-3">
+                          Your current published site uses an older template. Pick one of the 61 premium templates below to switch it.
+                        </p>
+                      )}
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
                         {SITE_TEMPLATES.map((tpl) => {
-                          const isActive = (business.template || 'retail') === tpl.id
+                          const isActive = activeTemplate === tpl.id
                           return (
                             <button
                               key={tpl.id}
@@ -881,7 +887,7 @@ function HtmlTemplateRenderer({ business }: { business: any }) {
 
 // Helper: render business website with template-specific full styling (OLD — kept for fallback)
 function WebsiteTemplateRenderer({ business }: { business: any }) {
-  const tpl = business.template || 'retail'
+  const tpl = business.template || '59-housewares'
   const accent = business.themeColor || '#0d9488'
   const gallery = business.imageUrls ? business.imageUrls.split(',').filter(Boolean) : []
   const allImages = business.profileImage && !gallery.includes(business.profileImage)

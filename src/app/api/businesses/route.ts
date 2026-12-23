@@ -146,7 +146,7 @@ export async function POST(request: NextRequest) {
         lng,
         isB2B: !!body.isB2B,
         isB2C: body.isB2C !== false,
-        template: body.template || 'retail',
+        template: body.template || '59-housewares',
         websiteTemplate: body.websiteTemplate || 'elegant',
         themeColor: body.themeColor || '#0d9488',
         fontChoice: body.fontChoice || 'sans',

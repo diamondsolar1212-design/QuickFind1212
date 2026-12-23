@@ -390,10 +390,13 @@ function bindProducts(){
     if(parent){
       var ph = document.createComment('ps-products');
       parent.insertBefore(ph, first);
-      var proto = first.cloneNode(true);
-      each(cards, function(c){ if(c.parentNode) c.parentNode.removeChild(c); });
+      var originals = [];
+      each(cards, function(c){
+        originals.push(c.cloneNode(true));
+        if(c.parentNode) c.parentNode.removeChild(c);
+      });
       for(var i = 0; i < list.length && i < 12; i++){
-        var clone = proto.cloneNode(true);
+        var clone = originals[i % originals.length].cloneNode(true);
         fillCard(clone, list[i], i, true);
         parent.insertBefore(clone, ph);
       }

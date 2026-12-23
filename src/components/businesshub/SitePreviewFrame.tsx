@@ -94,7 +94,7 @@ export function ScaledSiteFrame({
   )
 }
 
-// Template-grid sample: memoized so typing never rebuilds 66 sites, and only
+// Template-grid sample: memoized so typing never rebuilds 61 sites, and only
 // fetched/generated once the card is near the viewport.
 export const TemplateThumb = memo(function TemplateThumb({ seed, id, color }: { seed: BusinessData; id: string; color: string }) {
   const boxRef = useRef<HTMLDivElement>(null)
@@ -124,11 +124,30 @@ export const TemplateThumb = memo(function TemplateThumb({ seed, id, color }: { 
     if (!near) return ''
     if (premium) {
       if (!premiumSource) return ''
-      // Keep the template's curated palette for thumbnails.
-      return generateBusinessWebsite(
-        { ...seed, template: id, themeColor: '#0d9488' },
-        { premiumHtml: premiumSource }
-      )
+      // Template cards showcase the template's own demo imagery and palette;
+      // keep business text/catalogue while stripping the listing's photos.
+      const demo: BusinessData = {
+        ...seed,
+        template: id,
+        themeColor: '#0d9488',
+        profileImage: '',
+        imageUrls: '',
+        heroImages: '',
+        siteContent: ''
+      }
+      try {
+        const parsed = seed.products ? JSON.parse(seed.products) : []
+        if (Array.isArray(parsed)) {
+          demo.products = JSON.stringify(
+            parsed
+              .filter((item) => item && typeof item === 'object')
+              .map((item) => ({ ...item, image: '', img: '' }))
+          )
+        }
+      } catch {
+        demo.products = ''
+      }
+      return generateBusinessWebsite(demo, { premiumHtml: premiumSource })
     }
     return generateBusinessWebsite({ ...seed, template: id, themeColor: color })
   }, [seed, id, color, near, premium, premiumSource])

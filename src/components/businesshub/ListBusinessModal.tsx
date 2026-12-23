@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
@@ -146,7 +146,7 @@ function stockCreditsLine(photos: StockPhoto[]): string {
 const AI_BUILD_STEPS = [
   'Reading your business details',
   'Recognising your trade',
-  'Choosing the best of five premium designs',
+  'Choosing the best of 61 premium templates',
   'Fetching stock photos & design assets',
   'Writing your page copy',
   'Placing products, photos and buttons',
@@ -417,21 +417,20 @@ export function ListBusinessModal({ open, onClose }: Props) {
     setForm((f) => (f.template === recommendedTemplate ? f : { ...f, template: recommendedTemplate }))
   }
 
-  // The recommended premium template first, then the director's engine
-  // families, then the remaining premium templates in curated order.
+  // The recommended premium template first, then the remaining premium
+  // templates in curated order.
   const templateChoices = useMemo(() => {
-    const familyRank = (id: string) => {
-      const index = direction.families.indexOf(id as (typeof direction.families)[number])
-      return index === -1 ? direction.families.length : index
-    }
     return [...SITE_TEMPLATES].sort((a, b) => {
       if (a.id === recommendedTemplate) return -1
       if (b.id === recommendedTemplate) return 1
-      if (a.engine !== b.engine) return a.engine ? -1 : 1
-      if (a.engine && b.engine) return familyRank(a.id) - familyRank(b.id)
       return 0
     })
-  }, [direction.families, recommendedTemplate])
+  }, [recommendedTemplate])
+
+  const selectedTemplatePages = useMemo(() => {
+    const pages = premiumTemplatePages(form.template)
+    return pages.length > 0 ? pages : premiumTemplatePages('59-housewares')
+  }, [form.template])
 
   const uploadedImageCount = (profileImage ? 1 : 0) + galleryImages.length
   const stockUrls = useMemo(() => stockPhotos.map((photo) => photo.url).filter(Boolean), [stockPhotos])
@@ -449,9 +448,10 @@ export function ListBusinessModal({ open, onClose }: Props) {
     : (usingStock ? stockUrls.slice(effectiveProfileImage === stockUrls[0] ? 1 : 0) : [])
   // A brand-new website opens with ready-made hero photos, so the scrolling
   // strip is never empty; uploaded photos take over as soon as there are any.
+  // Premium templates keep their own demo hero imagery until real photos exist.
   const heroFallback = allImages.length > 0
     ? allImages
-    : (stockUrls.length > 0 ? stockUrls : DEFAULT_HERO_PICK)
+    : (stockUrls.length > 0 ? stockUrls : (isPremiumTemplate(form.template) ? [] : DEFAULT_HERO_PICK))
   const heroSelected = heroImages.length > 0 ? heroImages : heroFallback
   const heroChoices = Array.from(new Set([...allImages, ...stockUrls, ...DEFAULT_HERO_IMAGES]))
 
@@ -540,7 +540,9 @@ export function ListBusinessModal({ open, onClose }: Props) {
     const family = direction.family
     // A template picked by hand keeps its own palette and type pairing; otherwise
     // the AI-recommended premium template (synced into form.template) is used.
-    const selectedFamily = form.template || family
+    const selectedFamily = isPremiumTemplate(form.template)
+      ? form.template
+      : (isPremiumTemplate(recommendedTemplate) ? recommendedTemplate : '59-housewares')
     const selectedIsPremium = isPremiumTemplate(selectedFamily)
     const tpl = templateById(selectedFamily)
     const hasUploads = allImages.length > 0
@@ -548,8 +550,16 @@ export function ListBusinessModal({ open, onClose }: Props) {
     const stock = hasUploads ? [] : stockPhotoUrls.filter(Boolean)
     const photos = hasUploads
       ? allImages
-      : (stock.length >= 4 ? stock : Array.from(new Set([...stock, ...defaults])))
-    const heroPool = hasUploads ? Array.from(new Set([...allImages, ...defaults])) : photos
+      : selectedIsPremium
+        ? stock
+        : (stock.length >= 4 ? stock : Array.from(new Set([...stock, ...defaults])))
+    // Premium templates keep their bundled demo hero imagery when the listing
+    // has no uploaded or fetched photos of its own.
+    const heroPool = hasUploads
+      ? (selectedIsPremium ? Array.from(new Set(allImages)) : Array.from(new Set([...allImages, ...defaults])))
+      : selectedIsPremium
+        ? stock
+        : photos
     const autoProfile = hasUploads ? profileImage : (stock[0] || '')
     const autoGallery = hasUploads ? galleryImages.join(',') : stock.slice(stock.length > 0 ? 1 : 0).join(',')
     // The director already mapped the trade to four believable catalogue items,
@@ -615,7 +625,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
       autoSampleJson: useSample ? sampleJson : undefined
     }
   }, [
-    form.category, form.template, form.phone, form.whatsapp, templatePicked,
+    form.category, form.template, recommendedTemplate, form.phone, form.whatsapp, templatePicked,
     themeColor, fontChoice, layoutStyle, showGallery, showHours, showReviews,
     showMap, showProducts, allImages, profileImage, galleryImages, catalogProducts,
     autoSampleJson, ctaLabel, ctaUrl, cta2Label, cta2Url, direction, autoContent,
@@ -672,31 +682,64 @@ export function ListBusinessModal({ open, onClose }: Props) {
     [form.name, form.category, form.city, form.state]
   )
 
-  // Style samples for the template grid: fixed copy + the user's photos, so
-  // typing a description never re-renders twenty websites.
-  const thumbSeed = useMemo<BusinessData>(() => ({
+  // Template-grid previews use the same live business details as the main
+  // preview (name, category, city, contact, photos and catalogue), without the
+  // current template's saved overrides. Deferred so typing stays responsive.
+  const thumbProducts = useMemo(() => {
+    if (catalogProducts.length > 0) return catalogProducts
+    const photos = [
+      profileImage,
+      ...galleryImages,
+      ...(heroImages.length > 0 ? heroImages : []),
+      ...DEFAULT_HERO_PICK,
+      ...DEFAULT_HERO_IMAGES
+    ].filter(Boolean)
+    const offerings = direction.offerings.slice(0, 4)
+    if (offerings.length > 0) {
+      return offerings.map((offer, i) => ({
+        id: String(i + 1),
+        name: String(offer.name ?? 'Premium Product'),
+        price: String(offer.price ?? ''),
+        details: String(offer.details ?? ''),
+        image: String(photos[i % Math.max(photos.length, 1)] ?? '')
+      }))
+    }
+    return [
+      { id: '1', name: 'Premium Product', price: '₹499', details: 'Best seller item with great quality.', image: DEFAULT_HERO_IMAGES[1] },
+      { id: '2', name: 'Signature Service', price: '₹999', details: 'Professional service for your needs.', image: DEFAULT_HERO_IMAGES[2] },
+      { id: '3', name: 'Value Pack', price: '₹299', details: 'Affordable and reliable.', image: DEFAULT_HERO_IMAGES[3] },
+      { id: '4', name: 'New Arrival', price: '₹799', details: 'Freshly added to our catalogue.', image: DEFAULT_HERO_IMAGES[4] || DEFAULT_HERO_IMAGES[0] }
+    ]
+  }, [catalogProducts, direction.offerings, profileImage, galleryImages, heroImages])
+
+  const thumbSource = useMemo<BusinessData>(() => ({
     name: form.name || 'Sample Business',
-    description: 'Premium business website with quality products and services.',
+    description: form.description || 'Premium business website with quality products and services.',
     category: form.category || 'Category',
-    city: 'Mumbai',
-    state: 'Maharashtra',
-    address: 'Main Road',
-    phone: '+91 98765 43210',
+    subcategory: form.subcategory || null,
+    tags: form.tags || '',
+    city: form.city || 'Mumbai',
+    state: form.state || 'Maharashtra',
+    address: form.address || 'Main Road',
+    phone: form.phone || '+91 98765 43210',
+    whatsapp: form.whatsapp || null,
+    email: form.email || null,
+    website: form.website || null,
     rating: 4.5,
     reviewCount: 100,
     profileImage: profileImage || DEFAULT_HERO_IMAGES[0],
     imageUrls: (profileImage ? [profileImage, ...galleryImages] : galleryImages).concat(DEFAULT_HERO_PICK).join(','),
     heroImages: (heroImages.length > 0 ? heroImages : DEFAULT_HERO_PICK).join(','),
-    products: JSON.stringify([
-      { id: '1', name: 'Premium Product', price: '₹499', details: 'Best seller item with great quality.', image: DEFAULT_HERO_IMAGES[1] },
-      { id: '2', name: 'Signature Service', price: '₹999', details: 'Professional service for your needs.', image: DEFAULT_HERO_IMAGES[2] },
-      { id: '3', name: 'Value Pack', price: '₹299', details: 'Affordable and reliable.', image: DEFAULT_HERO_IMAGES[3] },
-      { id: '4', name: 'New Arrival', price: '₹799', details: 'Freshly added to our catalogue.', image: DEFAULT_HERO_IMAGES[4] || DEFAULT_HERO_IMAGES[0] }
-    ]),
+    products: JSON.stringify(thumbProducts),
     hours: '',
     themeColor,
-    template: 'retail'
-  }), [form.name, form.category, profileImage, galleryImages, heroImages, themeColor])
+    template: '59-housewares'
+  }), [
+    form.name, form.description, form.category, form.subcategory, form.tags,
+    form.city, form.state, form.address, form.phone, form.whatsapp, form.email, form.website,
+    profileImage, galleryImages, heroImages, thumbProducts, themeColor
+  ])
+  const thumbSeed = useDeferredValue(thumbSource)
 
   const fillAddressFromCoords = async (lat: number, lng: number, force: boolean) => {
     const controller = new AbortController()
@@ -1041,7 +1084,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
         archetype: direction.archetypeId,
         category: form.category,
         subcategory: form.subcategory,
-        template: form.template || direction.family,
+        template: form.template || recommendedTemplate,
         limit: '6'
       })
       const res = await fetch(`/api/site-assets?${params.toString()}`, { signal: controller.signal })
@@ -1087,7 +1130,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     }
     const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
     // Deliberate sequence so the build reads like a designer at work: read the
-    // brief, rank the five families, fetch licensed stock photos + design kit,
+    // brief, match the best premium template, fetch licensed stock photos,
     // write copy, place content, then publish the composed pages.
     setAiStep(0)
     await wait(180)
@@ -1390,7 +1433,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       <div>
                         <Label className="text-xs font-semibold uppercase tracking-wide mb-2 block">Choose Template</Label>
                         <p className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-2 py-1.5 mb-2">
-                          AI pick for <b>{direction.label}</b> ({Math.round(direction.confidence * 100)}% match): <b>{templateById(recommendedTemplate)?.name || recommendedTemplate}</b>. All 61 premium websites + 5 design families are <b>FREE</b> — every one lays out your products, photos and details differently, and the full site stays editable, so try them and keep the one you like.
+                          AI pick for <b>{direction.label}</b> ({Math.round(direction.confidence * 100)}% match): <b>{templateById(recommendedTemplate)?.name || recommendedTemplate}</b>. All 61 premium websites are <b>FREE</b> — every one lays out your products, photos and details differently, and the full site stays editable, so try them and keep the one you like.
                         </p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                           {templateChoices.map((tpl) => {
@@ -1530,13 +1573,13 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       <div>
                         <Label className="text-xs font-semibold uppercase tracking-wide mb-2 block">Website Pages</Label>
                         <p className="text-[11px] text-muted-foreground">
-                          Every template includes <strong>4 pages</strong> — Home, Products &amp; services, About and
-                          Contact — linked from the top menu. Visitors can move between them instantly.
+                          Every template includes <strong>5 pages</strong> — Home, About, Gallery/Collection, Contact
+                          and its own catalogue page — linked from the top menu. Visitors can move between them instantly.
                         </p>
                         <div className="mt-2 flex flex-wrap gap-1.5">
-                          {['Home', 'Products & services', 'About', 'Contact'].map((page) => (
-                            <span key={page} className="text-[10px] font-semibold px-2 py-1 rounded-full bg-brand/10 text-brand">
-                              {page}
+                          {selectedTemplatePages.map((page) => (
+                            <span key={page.id} className="text-[10px] font-semibold px-2 py-1 rounded-full bg-brand/10 text-brand">
+                              {page.label}
                             </span>
                           ))}
                         </div>
@@ -1898,7 +1941,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                           {Math.round(direction.confidence * 100)}% match
                         </span>
                         <span className="text-[10px] text-muted-foreground">
-                          · {direction.families.length} designs ready
+                          · {templateChoices.length} premium templates ready
                         </span>
                       </div>
                       <p className="text-[10px] leading-snug text-muted-foreground">{direction.reason}</p>
@@ -1925,30 +1968,32 @@ export function ListBusinessModal({ open, onClose }: Props) {
                         )}
                       </div>
                       <div className="flex flex-wrap gap-1">
-                        {direction.families.map((family, index) => {
-                          const choice = templateById(family)
-                          if (!choice) return null
-                          const active = form.template === family
-                          return (
-                            <button
-                              key={family}
-                              type="button"
-                              onClick={() => {
-                                setTemplatePicked(true)
-                                update('template', family)
-                                toast.success(`${choice.name} selected — preview updates instantly.`)
-                              }}
-                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium transition-colors ${
-                                active
-                                  ? 'border-brand bg-brand text-brand-foreground'
-                                  : 'border-border bg-background text-foreground hover:border-brand/50 hover:bg-brand-soft/30'
-                              }`}
-                            >
-                              {index === 0 && <Sparkles className="w-2.5 h-2.5" />}
-                              {choice.name}
-                            </button>
-                          )
-                        })}
+                        {[recommendedTemplate, ...templateChoices.map((choice) => choice.id).filter((id) => id !== recommendedTemplate)]
+                          .slice(0, 5)
+                          .map((id, index) => {
+                            const choice = templateById(id)
+                            if (!choice) return null
+                            const active = form.template === id
+                            return (
+                              <button
+                                key={id}
+                                type="button"
+                                onClick={() => {
+                                  setTemplatePicked(true)
+                                  update('template', id)
+                                  toast.success(`${choice.name} selected — preview updates instantly.`)
+                                }}
+                                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium transition-colors ${
+                                  active
+                                    ? 'border-brand bg-brand text-brand-foreground'
+                                    : 'border-border bg-background text-foreground hover:border-brand/50 hover:bg-brand-soft/30'
+                                }`}
+                              >
+                                {index === 0 && <Sparkles className="w-2.5 h-2.5" />}
+                                {choice.name}
+                              </button>
+                            )
+                          })}
                       </div>
                       {assetNote && (
                         <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-2 py-1.5 text-[10px] leading-snug text-emerald-800">
@@ -2553,7 +2598,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                 Building {form.name.trim() || 'your website'}
               </h3>
               <p className="mt-0.5 text-xs text-white/80">
-                {direction.label} · {direction.families.length} premium designs
+                {direction.label} · {templateChoices.length} premium templates
               </p>
             </div>
             <div className="space-y-3 px-5 py-5">

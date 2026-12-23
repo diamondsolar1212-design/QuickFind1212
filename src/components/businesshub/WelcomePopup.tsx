@@ -22,9 +22,9 @@ export function WelcomePopup({ onClose, onStart }: Props) {
       emoji: '🎨',
       icon: Sparkles,
       gradient: 'from-brand to-amber-500',
-      description: 'Create a stunning online presence for your business in minutes. Your products, photos and details build the site — you just pick the design family.',
+      description: 'Create a stunning online presence for your business in minutes. Your products, photos and details build the site — you just pick the premium template.',
       features: [
-        { icon: Palette, text: '5 design families, each laid out for your business type' },
+        { icon: Palette, text: '61 premium templates, auto-matched to your business type' },
         { icon: Crown, text: 'Custom theme colors, fonts, and layout styles' },
         { icon: Camera, text: 'Upload profile image + up to 12 gallery photos' },
         { icon: Eye, text: 'Live preview as you customize' }
@@ -32,17 +32,17 @@ export function WelcomePopup({ onClose, onStart }: Props) {
       cta: 'See How It Works'
     },
     {
-      title: 'One site, five design families',
-      subtitle: 'The same facts, composed differently for a shop, a clinic, a kitchen or a workshop',
+      title: 'One business, 61 premium templates',
+      subtitle: 'Every template adapts to your business details, photos and catalogue',
       emoji: '🖼️',
       icon: Camera,
       gradient: 'from-purple-500 to-pink-500',
-      description: 'Pick the template that fits your business — your uploaded images and catalogue automatically adapt to that template\'s layout and colour palette.',
+      description: 'Pick the template that fits your business — your uploaded images, products and details automatically adapt to that template\'s layout and colour palette.',
       features: [
-        { icon: Sparkles, text: 'Calm Sage: soft editorial sand & sage tones' },
-        { icon: Star, text: 'Jungle Gold: dark luxury monograph' },
-        { icon: Crown, text: 'Athletic Bold: high-energy black & orange' },
-        { icon: Globe, text: 'Tech Lime & Journalism Red: modern editorial styles' }
+        { icon: Sparkles, text: 'Gems & Jewellery, Restaurant, IT Solutions, Construction and more' },
+        { icon: Star, text: 'Auto-picked from your category, with live business previews' },
+        { icon: Crown, text: 'Fully editable text, images, products and theme colors' },
+        { icon: Globe, text: '5 pages per website, including its own catalogue page' }
       ],
       cta: 'See Customization Options'
     },

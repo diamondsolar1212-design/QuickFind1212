@@ -23,7 +23,7 @@ export function toBusinessData(business: any): BusinessData {
     products: business.products || '',
     hours: business.hours || '',
     themeColor: business.themeColor || '#0d9488',
-    template: business.template || 'retail',
+    template: business.template || '59-housewares',
     ctaLabel: business.ctaLabel || '',
     ctaUrl: business.ctaUrl || '',
     cta2Label: business.cta2Label || '',

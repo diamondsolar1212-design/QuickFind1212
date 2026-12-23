@@ -1550,7 +1550,7 @@ export function directBusinessWebsite(input: DirectorInput): BusinessDirection {
     process.length ? `${process.length} process steps` : '',
     faq.length ? `${faq.length} trade FAQs` : ''
   ].filter(Boolean)
-  const reason = `${matchLine} ${reasonSentence}${city ? ` for customers in ${city}` : ''}.${blocks.length ? ` Includes ${offerings.length} tailored offerings with ${blocks.join(', ')}.` : ''} All five designs stay available, best match first.`
+  const reason = `${matchLine} ${reasonSentence}${city ? ` for customers in ${city}` : ''}.${blocks.length ? ` Includes ${offerings.length} tailored offerings with ${blocks.join(', ')}.` : ''} All 61 premium templates stay available, best match first.`
 
   return {
     archetypeId: archetype.id,
