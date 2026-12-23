@@ -5,6 +5,8 @@
 
 import { memo, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { generateBusinessWebsite, type BusinessData } from '@/lib/template-engine'
+import { isPremiumTemplate } from '@/lib/premium-templates/meta'
+import { usePremiumTemplateHtml } from '@/lib/premium-templates/client'
 
 // 1440px keeps the site on its desktop breakpoints; a phone-width card shows the
 // generated site in its desktop layout instead of collapsing to mobile.
@@ -92,19 +94,63 @@ export function ScaledSiteFrame({
   )
 }
 
-// Template-grid sample: memoized so typing never rebuilds 20 sites.
+// Template-grid sample: memoized so typing never rebuilds 66 sites, and only
+// fetched/generated once the card is near the viewport.
 export const TemplateThumb = memo(function TemplateThumb({ seed, id, color }: { seed: BusinessData; id: string; color: string }) {
-  const html = useMemo(
-    () => generateBusinessWebsite({ ...seed, template: id, themeColor: color }),
-    [seed, id, color]
-  )
+  const boxRef = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = boxRef.current
+    if (!el) return
+    if (typeof IntersectionObserver === 'undefined') {
+      const timer = setTimeout(() => setNear(true), 0)
+      return () => clearTimeout(timer)
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '300px' }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const premium = isPremiumTemplate(id)
+  const premiumSource = usePremiumTemplateHtml(premium && near ? id : null)
+  const html = useMemo(() => {
+    if (!near) return ''
+    if (premium) {
+      if (!premiumSource) return ''
+      // Keep the template's curated palette for thumbnails.
+      return generateBusinessWebsite(
+        { ...seed, template: id, themeColor: '#0d9488' },
+        { premiumHtml: premiumSource }
+      )
+    }
+    return generateBusinessWebsite({ ...seed, template: id, themeColor: color })
+  }, [seed, id, color, near, premium, premiumSource])
+  if (!html) {
+    return (
+      <div
+        ref={boxRef}
+        className="w-full h-full flex items-center justify-center bg-muted/30 text-[10px] text-muted-foreground"
+      >
+        {near ? 'Loading preview…' : ''}
+      </div>
+    )
+  }
   return (
-    <ScaledSiteFrame
-      html={html}
-      title={id + ' preview'}
-      viewportWidth={1100}
-      sandbox="allow-same-origin allow-scripts allow-popups"
-      interactive={false}
-    />
+    <div ref={boxRef} className="w-full h-full">
+      <ScaledSiteFrame
+        html={html}
+        title={id + ' preview'}
+        viewportWidth={1100}
+        sandbox="allow-same-origin allow-scripts allow-popups"
+        interactive={false}
+      />
+    </div>
   )
 })

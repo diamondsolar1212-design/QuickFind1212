@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowlé Beauty | Clean Beauty, Honest Glow — Skincare & Cosmetics, New Delhi — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* ==========================================================================
+   Glowlé Beauty — Clean Beauty, Honest Glow
+   Blush pink glam · soft & airy · pill buttons · gradient blobs
+   ========================================================================== */
+
+:root {
+  --bg: #fdf2f5;
+  --surface: #ffffff;
+  --rose: #d6336c;
+  --rose-dark: #b02a59;
+  --rose-soft: rgba(214, 51, 108, 0.10);
+  --plum: #6d4c5e;
+  --pink: #f3d9e0;
+  --rose-gold: #e8b4b8;
+  --mint: #b8e0d2;
+  --ink: #4a3040;
+  --line: rgba(214, 51, 108, 0.14);
+  --shadow-soft: 0 20px 40px rgba(214, 51, 108, 0.10);
+  --shadow-bloom: 0 28px 56px rgba(214, 51, 108, 0.18);
+  --radius-pill: 999px;
+  --radius-card: 26px;
+  --font-display: "Italiana", serif;
+  --font-body: "Poppins", sans-serif;
+  --header-h: 78px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--plum);
+  line-height: 1.7;
+  font-size: 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+
+/* ---------- Layout helpers ---------- */
+.wrap { width: min(1180px, 92%); margin-inline: auto; }
+.section { padding: clamp(64px, 9vw, 110px) 0; position: relative; }
+.section-tight { padding: clamp(40px, 6vw, 72px) 0; }
+
+.center { text-align: center; }
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+}
+
+.kicker::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--rose-gold));
+}
+
+.display,
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+}
+
+h1 { font-size: clamp(2.6rem, 7vw, 4.9rem); }
+h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+
+.section-head { max-width: 640px; margin: 0 auto clamp(36px, 5vw, 56px); text-align: center; }
+.section-head p { margin-top: 14px; color: var(--plum); opacity: 0.85; }
+
+/* ---------- Gradient blobs (no images) ---------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+  z-index: 0;
+}
+
+.blob-1 {
+  width: clamp(300px, 44vw, 560px); height: clamp(300px, 44vw, 560px);
+  background: radial-gradient(circle at 30% 30%, rgba(232, 180, 184, 0.55), rgba(243, 217, 224, 0.35) 55%, transparent 72%);
+  top: -120px; left: -140px;
+}
+
+.blob-2 {
+  width: clamp(260px, 38vw, 480px); height: clamp(260px, 38vw, 480px);
+  background: radial-gradient(circle at 60% 40%, rgba(214, 51, 108, 0.16), rgba(184, 224, 210, 0.28) 60%, transparent 75%);
+  right: -120px; bottom: -140px;
+}
+
+.blob-3 {
+  width: clamp(220px, 30vw, 400px); height: clamp(220px, 30vw, 400px);
+  background: radial-gradient(circle at 50% 50%, rgba(184, 224, 210, 0.45), rgba(243, 217, 224, 0.30) 58%, transparent 74%);
+  top: 30%; right: 8%;
+}
+
+/* ---------- Buttons: fully rounded pills ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--radius-pill);
+  padding: 15px 34px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1.5px solid transparent;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--rose) 0%, #e8608f 100%);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn--primary:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-bloom);
+}
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--rose);
+  border-color: var(--line);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(6px);
+}
+
+.btn--ghost:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-bloom);
+  background: #fff;
+}
+
+.btn--mint {
+  background: var(--mint);
+  color: #2c5e4d;
+}
+
+.btn--mint:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(44, 94, 77, 0.16); }
+
+.btn--whatsapp {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.28);
+}
+
+.btn--whatsapp:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(37, 211, 102, 0.36); }
+
+.btn--sm { padding: 10px 22px; font-size: 13.5px; }
+.btn--block { width: 100%; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(253, 242, 245, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(214, 51, 108, 0.08);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 30px rgba(214, 51, 108, 0.10);
+}
+
+.header-inner {
+  width: min(1180px, 94%);
+  margin-inline: auto;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.brand i {
+  width: 40px; height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), #fff);
+  color: var(--rose);
+  font-size: 15px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.brand span.sub { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.34em; color: var(--rose); text-transform: uppercase; display: block; line-height: 1; margin-top: -4px; }
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.4vw, 14px);
+}
+
+.main-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--plum);
+  border-radius: var(--radius-pill);
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 4px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--rose), var(--rose-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.main-nav a:hover { color: var(--rose); background: rgba(214, 51, 108, 0.06); }
+
+.main-nav a.active { color: var(--rose); font-weight: 600; }
+.main-nav a.active::after { transform: scaleX(1); }
+
+.header-cta { display: inline-flex; }
+
+.nav-toggle {
+  display: none;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--rose);
+  font-size: 17px;
+  box-shadow: var(--shadow-soft);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile slide-in panel */
+.mobile-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(320px, 84vw);
+  background: linear-gradient(160deg, #fff 0%, var(--pink) 140%);
+  box-shadow: -24px 0 60px rgba(214, 51, 108, 0.18);
+  transform: translateX(105%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1002;
+  padding: 26px 26px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.mobile-panel.open { transform: translateX(0); }
+
+.mobile-panel .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.mobile-panel .panel-head .brand { font-size: 1.5rem; }
+
+.panel-close {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--rose);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-panel a {
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-weight: 500;
+  color: var(--plum);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mobile-panel a i { color: var(--rose); width: 20px; text-align: center; }
+.mobile-panel a:hover, .mobile-panel a.active { background: rgba(214, 51, 108, 0.08); color: var(--rose); }
+
+.mobile-panel .panel-cta { margin-top: 18px; }
+
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(109, 76, 94, 0.32);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 1001;
+}
+
+.nav-backdrop.show { opacity: 1; pointer-events: auto; }
+
+body.nav-locked { overflow: hidden; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(70px, 10vw, 130px) 0 clamp(60px, 8vw, 100px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(40px, 6vw, 84px);
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-copy .kicker { margin-bottom: 22px; }
+
+.hero-copy h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--rose) 10%, var(--rose-gold) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-copy .lead {
+  margin: 20px 0 30px;
+  max-width: 520px;
+  color: var(--plum);
+  opacity: 0.9;
+  font-size: clamp(15px, 1.6vw, 17px);
+}
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.hero-trust .face-stack { display: flex; }
+
+.hero-trust .face-stack span {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: -12px;
+  background: linear-gradient(135deg, var(--rose), var(--rose-gold));
+}
+
+.hero-trust .face-stack span:first-child { margin-left: 0; }
+
+.hero-trust .face-stack span:nth-child(2) { background: linear-gradient(135deg, #e8608f, var(--mint)); }
+.hero-trust .face-stack span:nth-child(3) { background: linear-gradient(135deg, var(--rose-gold), var(--rose)); }
+.hero-trust .face-stack span:last-child { background: linear-gradient(135deg, var(--mint), var(--rose-gold)); color: #6d4c5e; }
+
+.hero-trust p { font-size: 13px; color: var(--plum); }
+.hero-trust p strong { color: var(--rose); }
+
+/* Arch frame */
+.hero-visual { position: relative; display: flex; justify-content: center; }
+
+.arch {
+  position: relative;
+  width: min(430px, 88%);
+  aspect-ratio: 3 / 3.8;
+  border-radius: 999px 999px 28px 28px;
+  padding: 14px;
+  background: linear-gradient(150deg, rgba(232, 180, 184, 0.7), rgba(255, 255, 255, 0.55));
+  box-shadow: var(--shadow-bloom);
+}
+
+.arch-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 18px 18px;
+  overflow: hidden;
+  background: var(--pink);
+}
+
+.arch-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Floating badges */
+.float-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  backdrop-filter: blur(8px);
+  animation: floaty 6s ease-in-out infinite;
+  z-index: 3;
+}
+
+.float-badge i {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  background: var(--pink);
+  color: var(--rose);
+}
+
+.float-badge small { display: block; font-weight: 500; font-size: 11px; color: var(--plum); opacity: 0.85; line-height: 1.3; }
+
+.fb-1 { top: 12%; left: -18px; animation-delay: 0s; }
+.fb-2 { bottom: 30%; right: -14px; animation-delay: 1.4s; }
+.fb-3 { bottom: -16px; left: 8%; animation-delay: 2.8s; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ---------- Marquee promises strip ---------- */
+.promise-strip {
+  background: linear-gradient(90deg, var(--rose) 0%, #e8608f 50%, var(--rose-gold) 100%);
+  padding: 16px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 0;
+  animation: marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 26px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+
+.marquee-track span i { opacity: 0.85; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Product cards ---------- */
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: clamp(20px, 3vw, 34px);
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid rgba(214, 51, 108, 0.10);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-bloom);
+}
+
+.product-media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--pink);
+}
+
+.product-media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-media img { transform: scale(1.06); }
+
+.chip-cat {
+  position: absolute;
+  top: 12px; left: 12px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  color: var(--rose);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+}
+
+.chip-off {
+  position: absolute;
+  top: 12px; right: 12px;
+  z-index: 2;
+  background: var(--mint);
+  color: #2c5e4d;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(44, 94, 77, 0.18);
+}
+
+.product-body { padding: 16px 8px 6px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+.product-body h3 { font-size: 1.18rem; }
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--plum);
+}
+
+.rating .stars { color: var(--rose); letter-spacing: 2px; font-size: 12.5px; }
+.rating .stars .dim { color: var(--rose-gold); opacity: 0.6; }
+
+.price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+
+.price { font-size: 1.22rem; font-weight: 700; color: var(--rose); }
+.mrp { font-size: 13px; color: var(--plum); text-decoration: line-through; opacity: 0.65; }
+.off-chip {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2c5e4d;
+  background: var(--mint);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.product-card .btn { margin-top: 12px; }
+
+/* ---------- Ritual steps ---------- */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: clamp(20px, 3vw, 34px);
+}
+
+.ritual-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 34px 28px 30px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.ritual-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-bloom); }
+
+.ritual-num {
+  position: absolute;
+  top: -10px; right: 14px;
+  font-family: var(--font-display);
+  font-size: 4.6rem;
+  color: var(--pink);
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.ritual-card > i {
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--rose);
+  background: linear-gradient(135deg, var(--pink), #fff);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.ritual-card h3 { margin-bottom: 8px; }
+.ritual-card p { font-size: 14.5px; color: var(--plum); opacity: 0.88; }
+
+/* ---------- Offer band ---------- */
+.offer-band {
+  background: linear-gradient(120deg, var(--pink) 0%, #fff 45%, var(--mint) 100%);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  padding: clamp(30px, 5vw, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-soft);
+}
+
+.offer-band h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+.offer-band p { margin-top: 6px; font-size: 14.5px; }
+
+.code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  background: #fff;
+  border: 1.5px dashed var(--rose);
+  color: var(--rose);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+}
+
+/* ---------- Testimonials ---------- */
+.grid-3-c {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: clamp(20px, 3vw, 34px);
+}
+
+.testi-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(214, 51, 108, 0.10);
+  padding: 30px 26px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.testi-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-bloom); }
+
+.testi-card .quote-mark {
+  position: absolute;
+  top: 18px; right: 22px;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  color: var(--pink);
+  line-height: 1;
+}
+
+.testi-card .stars { color: var(--rose); letter-spacing: 3px; font-size: 13px; margin-bottom: 12px; }
+
+.testi-card blockquote { font-size: 14.5px; color: var(--plum); margin-bottom: 18px; }
+
+.testi-who { display: flex; align-items: center; gap: 12px; }
+
+.testi-who .avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #fff;
+  font-size: 14px;
+  background: linear-gradient(135deg, var(--rose), var(--rose-gold));
+}
+
+.testi-who strong { display: block; font-size: 14px; color: var(--ink); }
+.testi-who small { font-size: 12px; color: var(--rose); opacity: 0.85; }
+
+/* ---------- CTA band ---------- */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: 36px;
+  background: linear-gradient(120deg, var(--rose) 0%, #e8608f 55%, var(--rose-gold) 100%);
+  color: #fff;
+  text-align: center;
+  padding: clamp(48px, 7vw, 84px) clamp(24px, 5vw, 60px);
+  box-shadow: var(--shadow-bloom);
+}
+
+.cta-band h2 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); }
+.cta-band p { margin: 12px 0 26px; opacity: 0.92; }
+
+.cta-band .btn--ghost {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--rose);
+  border-color: transparent;
+}
+
+.cta-band::before, .cta-band::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.cta-band::before {
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+  top: -80px; left: -60px;
+}
+
+.cta-band::after {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+  bottom: -120px; right: -80px;
+}
+
+/* ---------- Page hero (inner pages) ---------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 9vw, 110px) 0 clamp(40px, 6vw, 70px);
+  text-align: center;
+}
+
+.page-hero h1 { margin: 18px 0 14px; }
+.page-hero p { max-width: 560px; margin-inline: auto; opacity: 0.9; }
+
+.crumbs { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); opacity: 0.85; }
+
+/* ---------- About page ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(36px, 6vw, 72px);
+  align-items: center;
+}
+
+.about-photo { position: relative; }
+
+.about-photo .frame {
+  border-radius: 30px 130px 30px 30px;
+  overflow: hidden;
+  box-shadow: var(--shadow-bloom);
+  border: 10px solid #fff;
+  aspect-ratio: 4 / 4.6;
+}
+
+.about-photo .frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.about-photo .tagline-chip {
+  position: absolute;
+  bottom: 22px; left: -14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.about-copy h2 { margin-bottom: 6px; }
+.about-copy .lead { margin: 16px 0; opacity: 0.9; }
+
+.about-sign {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--line);
+}
+
+.about-sign .sig {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--rose);
+}
+
+.about-sign small { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--plum); opacity: 0.8; }
+
+/* Promise grid (5 items) */
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(18px, 2.6vw, 28px);
+}
+
+.promise-card {
+  background: #fff;
+  border: 1px solid rgba(214, 51, 108, 0.10);
+  border-radius: 24px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.promise-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-bloom); }
+
+.promise-card i {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+  color: var(--rose);
+  background: linear-gradient(135deg, var(--pink), #fff);
+  border: 1px solid var(--line);
+}
+
+.promise-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+.promise-card p { font-size: 13.5px; opacity: 0.88; }
+
+/* Stats counters */
+.stats-band {
+  background: linear-gradient(120deg, #fff 0%, var(--pink) 120%);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  box-shadow: var(--shadow-soft);
+  padding: clamp(30px, 5vw, 52px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 22px;
+  text-align: center;
+}
+
+.stat .num {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 3.2rem);
+  color: var(--rose);
+  line-height: 1.05;
+}
+
+.stat .num sup { font-size: 0.5em; vertical-align: super; }
+.stat p { margin-top: 6px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--plum); opacity: 0.8; }
+
+/* Never list */
+.never-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.never-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-soft);
+  font-weight: 500;
+  font-size: 14.5px;
+}
+
+.never-item i {
+  width: 40px; height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose), #e8608f);
+  font-size: 14px;
+}
+
+.never-item small { display: block; font-weight: 400; font-size: 12px; opacity: 0.8; }
+
+/* Press strip */
+.press-strip { text-align: center; }
+.press-strip .logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.press-strip .logos span {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--plum);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  opacity: 0.85;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.press-strip .logos span:hover { transform: translateY(-4px); opacity: 1; color: var(--rose); }
+
+/* Gallery strip (about) */
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(16px, 2.4vw, 26px);
+}
+
+.strip-3 figure {
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 6px solid #fff;
+  position: relative;
+}
+
+.strip-3 img { width: 100%; aspect-ratio: 1 / 1.1; object-fit: cover; transition: transform 0.6s ease; }
+.strip-3 figure:hover img { transform: scale(1.05); }
+
+/* ---------- Filter pills (products) ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: clamp(30px, 4vw, 46px);
+}
+
+.filter-btn {
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--plum);
+  border-radius: var(--radius-pill);
+  padding: 11px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.filter-btn:hover { color: var(--rose); transform: translateY(-2px); }
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--rose), #e8608f);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 14px 30px rgba(214, 51, 108, 0.24);
+}
+
+.filter-btn .count { font-size: 11px; opacity: 0.75; margin-left: 6px; }
+
+.products-note {
+  text-align: center;
+  margin-top: 34px;
+  font-size: 13.5px;
+  color: var(--plum);
+  opacity: 0.85;
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-pill);
+  padding: 12px 24px;
+  display: inline-block;
+}
+
+.product-card.hidden { display: none; }
+
+/* ---------- Gallery ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(18px, 2.6vw, 30px);
+}
+
+.gallery-item {
+  position: relative;
+  border: none;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  cursor: zoom-in;
+  border: 1px solid rgba(214, 51, 108, 0.10);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1.14;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
+}
+
+.gallery-item:hover img { transform: scale(1.07); }
+
+.gallery-item figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 40px 18px 16px;
+  background: linear-gradient(to top, rgba(109, 76, 94, 0.78), transparent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.gallery-item figcaption i { color: var(--rose-gold); margin-right: 8px; }
+
+.ig-band {
+  text-align: center;
+  margin-top: clamp(36px, 5vw, 54px);
+}
+
+.ig-band a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose), #e8608f);
+  border-radius: var(--radius-pill);
+  padding: 15px 34px;
+  box-shadow: 0 16px 34px rgba(214, 51, 108, 0.26);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ig-band a:hover { transform: translateY(-4px); box-shadow: var(--shadow-bloom); }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(74, 48, 64, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.lightbox.open { opacity: 1; pointer-events: auto; }
+
+.lightbox-box {
+  position: relative;
+  max-width: min(760px, 92vw);
+  width: 100%;
+}
+
+.lightbox-box img, .lightbox-img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 22px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.4);
+  background: #fff;
+}
+
+.lightbox-cap {
+  text-align: center;
+  color: #fff;
+  margin-top: 16px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.lightbox-cap i { color: var(--rose-gold); margin-right: 8px; }
+
+.lb-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--rose);
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.lb-btn:hover { transform: translateY(-50%) scale(1.08); }
+
+.lb-prev { left: -64px; }
+.lb-next { right: -64px; }
+
+.lb-close {
+  position: absolute;
+  top: -54px; right: 0;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--rose);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+}
+
+.lb-count {
+  position: absolute;
+  top: -50px; left: 0;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Contact ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+.form-card {
+  background: #fff;
+  border: 1px solid rgba(214, 51, 108, 0.10);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(26px, 4vw, 42px);
+}
+
+.form-card h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 8px; }
+.form-card > p { margin-bottom: 24px; font-size: 14.5px; opacity: 0.88; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field-full { grid-column: 1 / -1; }
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 8px;
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  appearance: none;
+}
+
+.field select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d6336c' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.field textarea { resize: vertical; min-height: 130px; }
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--rose);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(214, 51, 108, 0.12);
+}
+
+.field input.invalid, .field textarea.invalid, .field select.invalid {
+  border-color: #e0316e;
+  background: #fff5f8;
+}
+
+.field .err {
+  display: none;
+  font-size: 12px;
+  color: #c2265c;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.field .err.show { display: block; }
+
+.form-success {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  background: var(--mint);
+  border: 1px solid rgba(44, 94, 77, 0.22);
+  color: #2c5e4d;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-success.show { display: flex; animation: pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.form-success i { font-size: 18px; }
+
+@keyframes pop-in {
+  from { transform: translateY(8px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.form-actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+.form-hint { font-size: 12px; opacity: 0.7; margin-top: 10px; }
+
+/* Side info cards */
+.side-stack { display: grid; gap: 20px; }
+
+.info-card {
+  background: #fff;
+  border: 1px solid rgba(214, 51, 108, 0.10);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  padding: 26px 26px;
+}
+
+.info-card h3 { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; margin-bottom: 14px; }
+
+.info-card h3 i {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--pink), #fff);
+  border: 1px solid var(--line);
+  color: var(--rose);
+  font-size: 16px;
+  flex: 0 0 42px;
+}
+
+.info-card ul { display: grid; gap: 10px; }
+
+.info-card ul li {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  align-items: flex-start;
+}
+
+.info-card ul li i { color: var(--rose); margin-top: 4px; flex: 0 0 16px; }
+.info-card ul li strong { color: var(--ink); }
+.info-card ul li a { color: var(--rose); font-weight: 600; }
+.info-card ul li a:hover { text-decoration: underline; }
+
+.mq-note {
+  font-size: 12.5px;
+  opacity: 0.82;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 12px;
+}
+
+.map-frame {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 8px solid #fff;
+  box-shadow: var(--shadow-bloom);
+  background: var(--pink);
+}
+
+.map-frame iframe { width: 100%; height: 300px; border: 0; display: block; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: clamp(50px, 7vw, 90px);
+  background: linear-gradient(170deg, #6d4c5e 0%, #58394a 100%);
+  color: rgba(255, 255, 255, 0.86);
+  padding: clamp(44px, 6vw, 70px) 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 51, 108, 0.25), transparent 70%);
+  top: -160px; right: -120px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.3fr 1.1fr;
+  gap: clamp(28px, 4vw, 48px);
+  padding-bottom: clamp(34px, 5vw, 54px);
+  position: relative;
+  z-index: 1;
+}
+
+.footer-brand .brand { color: #fff; margin-bottom: 14px; }
+.footer-brand .brand i { background: rgba(255, 255, 255, 0.14); color: var(--rose-gold); border-color: rgba(255, 255, 255, 0.2); }
+
+.footer-brand p { font-size: 13.5px; opacity: 0.85; max-width: 300px; }
+
+.footer-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.footer-cert i { color: var(--mint); }
+
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose-gold);
+  margin-bottom: 18px;
+}
+
+.footer-col ul { display: grid; gap: 10px; }
+.footer-col ul li { font-size: 14px; }
+
+.footer-col ul a { transition: color 0.25s ease, padding-left 0.25s ease; }
+.footer-col ul a:hover { color: #fff; padding-left: 5px; }
+
+.footer-col ul li i { width: 18px; color: var(--rose-gold); }
+
+.socials { display: flex; gap: 10px; margin-top: 6px; }
+
+.socials a {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 15px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.socials a:hover { transform: translateY(-4px); background: var(--rose); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  opacity: 0.85;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-bottom .hearts i { color: var(--rose); }
+
+/* ---------- Back to top ---------- */
+.to-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--rose), #e8608f);
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 14px 30px rgba(214, 51, 108, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 900;
+}
+
+.to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.to-top:hover { transform: translateY(-4px); }
+
+/* ---------- Reveal animations ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; opacity: 1; transform: none; }
+  .marquee-track, .float-badge { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .lb-prev { left: -10px; }
+  .lb-next { right: -10px; }
+}
+
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-visual { order: -1; max-width: 480px; margin-inline: auto; }
+  .about-photo { max-width: 460px; margin-inline: auto; }
+}
+
+@media (max-width: 768px) {
+  :root { --header-h: 68px; }
+  .main-nav, .header-cta { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { justify-content: center; text-align: center; }
+  .offer-band { text-align: center; justify-content: center; }
+  .fb-1 { left: -6px; top: 8%; }
+  .fb-2 { right: -4px; }
+  .fb-3 { left: 2%; }
+  .float-badge { padding: 8px 14px; font-size: 12px; }
+  .float-badge small { font-size: 10px; }
+}
+
+@media (max-width: 400px) {
+  .brand { font-size: 1.5rem; }
+  .btn { padding: 13px 26px; font-size: 14px; }
+  .arch { width: 100%; }
+}
+
+/* Accessibility focus */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2.5px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+/* ==== no-JS guard (added by QA) ==== */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.js .reveal{opacity:0!important;transform:translateY(26px)!important;transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible,.js .reveal.is-visible{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-contact:checked ~ #page-contact,
+#sfp-gallery:checked ~ #page-gallery,
+#sfp-products:checked ~ #page-products { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target),
+#sf-body:has(.sf-page:target) #page-products:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<input type="radio" name="sfp" id="sfp-products" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label> · <label class="sf-lw" for="sfp-products">Products</label></nav></noscript>
+<header class="site-header">
+  <div class="header-inner">
+    <label class="sf-lw" for="sfp-home"><a class="brand" href="#page-home" aria-label="Glowlé Beauty — home">
+      <i class="fa-solid fa-crown" aria-hidden="true"></i>
+      <span>Glowlé<small class="sub">Beauty</small></span>
+    </a></label>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><label class="sf-lw" for="sfp-home"><a href="#page-home" class="active" aria-current="page">Home</a></label></li>
+        <li><label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label></li>
+        <li><label class="sf-lw" for="sfp-products"><a href="#page-products">Shop</a></label></li>
+        <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label></li>
+        <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label></li>
+      </ul>
+    </nav>
+    <label class="sf-lw" for="sfp-products"><a class="btn btn--primary btn--sm header-cta" href="#page-products">Shop Bestsellers</a></label>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<!-- ======================= HEADER ======================= -->
+
+
+<!-- Mobile slide-in panel -->
+<aside class="mobile-panel" id="mobile-panel" aria-label="Mobile menu">
+  <div class="panel-head">
+    <span class="brand"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Glowlé</span></span>
+    <button class="panel-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active"><i class="fa-solid fa-house"></i> Home</a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about"><i class="fa-solid fa-seedling"></i> About</a></label>
+  <label class="sf-lw" for="sfp-products"><a href="#page-products"><i class="fa-solid fa-bag-shopping"></i> Shop</a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery"><i class="fa-solid fa-images"></i> Gallery</a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact"><i class="fa-solid fa-paper-plane"></i> Contact</a></label>
+  <label class="sf-lw" for="sfp-products"><a class="btn btn--primary panel-cta" href="#page-products">Shop Bestsellers</a></label>
+</aside>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<main>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="kicker">Clean Beauty · Since 2019 · New Delhi</span>
+      <h1>Glow that feels <em>honest</em></h1>
+      <p class="lead">Small-batch skincare and cosmetics made with clean, vegan formulas — no parabens, no sulphates, no tall claims. Just honest glow, dermat-tested in India.</p>
+      <div class="hero-actions">
+        <label class="sf-lw" for="sfp-products"><a class="btn btn--primary" href="#page-products"><i class="fa-solid fa-bag-shopping"></i> Shop Bestsellers</a></label>
+        <label class="sf-lw" for="sfp-about"><a class="btn btn--ghost" href="#page-about"><i class="fa-solid fa-book-open"></i> Our Story</a></label>
+      </div>
+      <div class="hero-trust">
+        <div class="face-stack" aria-hidden="true">
+          <span>AS</span><span>PK</span><span>RJ</span><span>+</span>
+        </div>
+        <p><strong>12,000+ glowing reviews</strong> · 4.8 average rating</p>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="arch">
+        <div class="arch-inner">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/63b00be5d922.jpeg" alt="Glowlé Beauty hero — rose dew skincare bottles in soft pink" width="640" height="810" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="float-badge fb-1"><i class="fa-solid fa-flask-vial"></i><span>Dermat-Tested<small>Safe for sensitive skin</small></span></span>
+        <span class="float-badge fb-2"><i class="fa-solid fa-leaf"></i><span>Cruelty-Free<small>100% vegan formulas</small></span></span>
+        <span class="float-badge fb-3"><i class="fa-solid fa-star"></i><span>4.8★ Rating<small>12,000+ reviews</small></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROMISE MARQUEE ======================= -->
+<section class="promise-strip" aria-label="Our promises">
+  <div class="marquee-track">
+    <span><i class="fa-solid fa-seedling"></i> 100% Vegan</span>
+    <span><i class="fa-solid fa-ban"></i> No Parabens</span>
+    <span><i class="fa-solid fa-droplet-slash"></i> No Sulphates</span>
+    <span><i class="fa-solid fa-indian-rupee-sign"></i> Made in India</span>
+    <span><i class="fa-solid fa-recycle"></i> Recyclable Packs</span>
+    <span><i class="fa-solid fa-seedling"></i> 100% Vegan</span>
+    <span><i class="fa-solid fa-ban"></i> No Parabens</span>
+    <span><i class="fa-solid fa-droplet-slash"></i> No Sulphates</span>
+    <span><i class="fa-solid fa-indian-rupee-sign"></i> Made in India</span>
+    <span><i class="fa-solid fa-recycle"></i> Recyclable Packs</span>
+  </div>
+</section>
+
+<!-- ======================= BESTSELLERS ======================= -->
+<section class="section" id="bestsellers">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Loved by 80,000+ customers</span>
+      <h2>Bestsellers</h2>
+      <p>The formulas our community repurchases most — serums, cleansers and lip colours that simply work.</p>
+    </div>
+
+    <div class="grid-products">
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-30%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7594bece9197.jpeg" alt="Vitamin C Glow Serum amber glass dropper bottle" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Vitamin C Glow Serum</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.9 (3,214)</p>
+          <div class="price-row"><span class="price">₹899</span><span class="mrp">₹1,299</span><span class="off-chip">Save ₹400</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-29%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/82485e5644a3.jpg" alt="Rose Dew Face Wash pink tube with rose petals" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Rose Dew Face Wash</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.8 (2,102)</p>
+          <div class="price-row"><span class="price">₹499</span><span class="mrp">₹699</span><span class="off-chip">Save ₹200</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-25%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b47809085579.jpg" alt="Hydra Silk Moisturiser cream jar" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Hydra Silk Moisturiser</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.8 (1,876)</p>
+          <div class="price-row"><span class="price">₹749</span><span class="mrp">₹999</span><span class="off-chip">Save ₹250</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-25%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f63123bd724a.jpg" alt="Sunshield SPF 50 PA+++ sunscreen tube" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Sunshield SPF 50 PA+++</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span> 4.7 (2,540)</p>
+          <div class="price-row"><span class="price">₹599</span><span class="mrp">₹799</span><span class="off-chip">Save ₹200</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="chip-cat">Makeup</span>
+          <span class="chip-off">-27%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/29d861606109.jpg" alt="Matte Liquid Lipstick in Rosewood shade" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Matte Liquid Lipstick — Rosewood</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.9 (4,018)</p>
+          <div class="price-row"><span class="price">₹399</span><span class="mrp">₹549</span><span class="off-chip">Save ₹150</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-27%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1a6372369a5e.jpg" alt="Charcoal Detox Mask black clay jar" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Charcoal Detox Mask</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.8 (1,559)</p>
+          <div class="price-row"><span class="price">₹549</span><span class="mrp">₹749</span><span class="off-chip">Save ₹200</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="center" style="margin-top:38px;">
+      <label class="sf-lw" for="sfp-products"><a class="btn btn--ghost reveal" href="#page-products">View all 120+ products <i class="fa-solid fa-arrow-right"></i></a></label>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= THE GLOWLÉ RITUAL ======================= -->
+<section class="section" id="ritual" style="background:linear-gradient(180deg,transparent,#ffffff 18% #ffffff 82%,transparent);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">3 steps, 5 minutes</span>
+      <h2>The Glowlé Ritual</h2>
+      <p>A simple AM/PM routine that layer well together — no ten-step overwhelm.</p>
+    </div>
+    <div class="grid-3">
+      <article class="ritual-card reveal">
+        <span class="ritual-num" aria-hidden="true">01</span>
+        <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+        <h3>Cleanse</h3>
+        <p>Start with Rose Dew Face Wash — a sulphate-free gel that melts sunscreen and grime without stripping your barrier.</p>
+      </article>
+      <article class="ritual-card reveal">
+        <span class="ritual-num" aria-hidden="true">02</span>
+        <i class="fa-solid fa-flask-vial" aria-hidden="true"></i>
+        <h3>Treat</h3>
+        <p>Three drops of Vitamin C Glow Serum in the morning, Charcoal Detox Mask twice a week, Niacinamide Night Cream before bed.</p>
+      </article>
+      <article class="ritual-card reveal">
+        <span class="ritual-num" aria-hidden="true">03</span>
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        <h3>Protect</h3>
+        <p>Lock it in with Hydra Silk Moisturiser and a generous layer of Sunshield SPF 50 PA+++ — rain or shine, indoors too.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OFFER BAND ======================= -->
+<section class="section-tight">
+  <div class="wrap">
+    <div class="offer-band reveal">
+      <div>
+        <h2>First order? Here's a treat.</h2>
+        <p>Use code <strong>FLAT25</strong> for 25% off your first order · free shipping over ₹499.</p>
+        <span class="code-chip"><i class="fa-solid fa-tag"></i> FLAT25</span>
+      </div>
+      <label class="sf-lw" for="sfp-products"><a class="btn btn--primary" href="#page-products"><i class="fa-solid fa-bag-shopping"></i> Shop &amp; Save</a></label>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TESTIMONIALS ======================= -->
+<section class="section" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Real skin, real words</span>
+      <h2>Glow stories</h2>
+      <p>Unfiltered notes from the Glowlé community across India.</p>
+    </div>
+    <div class="grid-3-c">
+      <article class="testi-card reveal">
+        <span class="quote-mark" aria-hidden="true">&rdquo;</span>
+        <p class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+        <blockquote>Eight weeks on the Vitamin C serum and my post-acne marks have genuinely faded. My sister thought I'd gotten a facial done.</blockquote>
+        <div class="testi-who"><span class="avatar">AS</span><span><strong>Ananya Sharma</strong><small>Oily, Bangalore</small></span></div>
+      </article>
+      <article class="testi-card reveal">
+        <span class="quote-mark" aria-hidden="true">&rdquo;</span>
+        <p class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+        <blockquote>The Rosewood lipstick survives my entire 9-hour clinic shift and chai breaks. It's the only matte that doesn't wreck my lips.</blockquote>
+        <div class="testi-who"><span class="avatar">DM</span><span><strong>Dr. Meera Deshmukh</strong><small>Dry, Pune</small></span></div>
+      </article>
+      <article class="testi-card reveal">
+        <span class="quote-mark" aria-hidden="true">&rdquo;</span>
+        <p class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+        <blockquote>Combo skin in Delhi humidity is a nightmare — Hydra Silk keeps me balanced without the afternoon grease. Packaging is adorable too.</blockquote>
+        <div class="testi-who"><span class="avatar">RK</span><span><strong>Ritika Kapoor</strong><small>Combination, New Delhi</small></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA BAND ======================= -->
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Find your ritual</h2>
+      <p>Answer your skin's needs, not the internet's noise. Shop the full range — free shipping over ₹499.</p>
+      <label class="sf-lw" for="sfp-products"><a class="btn btn--ghost" href="#page-products">Shop All Products <i class="fa-solid fa-arrow-right"></i></a></label>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-about">
+<!-- ======================= HEADER ======================= -->
+
+
+<!-- Mobile slide-in panel -->
+<aside class="mobile-panel" aria-label="Mobile menu">
+  <div class="panel-head">
+    <span class="brand"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Glowlé</span></span>
+    <button class="panel-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-house"></i> Home</a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about" class="active"><i class="fa-solid fa-seedling"></i> About</a></label>
+  <label class="sf-lw" for="sfp-products"><a href="#page-products"><i class="fa-solid fa-bag-shopping"></i> Shop</a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery"><i class="fa-solid fa-images"></i> Gallery</a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact"><i class="fa-solid fa-paper-plane"></i> Contact</a></label>
+  <label class="sf-lw" for="sfp-products"><a class="btn btn--primary panel-cta" href="#page-products">Shop Bestsellers</a></label>
+</aside>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<main>
+
+<!-- ======================= PAGE HERO ======================= -->
+<section class="page-hero">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="crumbs">Home · About</p>
+    <h1>Our story, unfiltered</h1>
+    <p>A chemist, a frustration with jargon-filled labels, and one small kitchen batch in 2019.</p>
+  </div>
+</section>
+
+<!-- ======================= FOUNDER STORY ======================= -->
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <div class="frame">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0bf8f087307b.jpg" alt="Ananya Mehrotra, founder of Glowlé Beauty, in the brand's Shahpur Jat studio" width="520" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </div>
+      <span class="tagline-chip"><i class="fa-solid fa-quote-left"></i> Clean Beauty, Honest Glow</span>
+    </div>
+
+    <div class="about-copy reveal">
+      <span class="kicker">The founder</span>
+      <h2>Ananya Mehrotra, 2019</h2>
+      <p class="lead">Before Glowlé, Ananya spent seven years as a formulation chemist in a large cosmetics lab — where she watched honest ingredients get renamed, diluted and dressed up in marketing.</p>
+      <p>She kept meeting customers who couldn't pronounce half their serum's label, and friends with sensitive skin who had given up on "miracle" creams altogether. So in the winter of 2019, she left the lab, rented a small unit in Shahpur Jat, and started making batches she'd happily put her own name on.</p>
+      <p>The rule she set then still governs every bottle: if we can't explain an ingredient to a 12-year-old, it doesn't go in. Formulas are dermat-tested, made in India, and priced so honest skincare isn't a luxury.</p>
+      <div class="about-sign">
+        <span class="sig">Ananya Mehrotra</span>
+        <small>Founder &amp; Chief Formulator</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROMISE GRID ======================= -->
+<section class="section" id="promises" style="background:linear-gradient(180deg,transparent,#ffffff 18% #ffffff 82%,transparent);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Our five promises</span>
+      <h2>What we stand by</h2>
+      <p>Five commitments printed on every Glowlé box — not buried in an FAQ.</p>
+    </div>
+    <div class="grid-5">
+      <article class="promise-card reveal">
+        <i class="fa-solid fa-flask-vial" aria-hidden="true"></i>
+        <h3>Clean Formulas</h3>
+        <p>Short, purposeful ingredient lists — every addition has to earn its place.</p>
+      </article>
+      <article class="promise-card reveal">
+        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+        <h3>Cruelty-Free</h3>
+        <p>Never tested on animals — only on happy volunteers at our Delhi studio.</p>
+      </article>
+      <article class="promise-card reveal">
+        <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+        <h3>Dermat-Tested</h3>
+        <p>Every batch patch-tested and signed off by a certified dermatologist.</p>
+      </article>
+      <article class="promise-card reveal">
+        <i class="fa-solid fa-recycle" aria-hidden="true"></i>
+        <h3>Sustainable Packs</h3>
+        <p>Recyclable glass and mono-material tubes, plastic-negative shipping.</p>
+      </article>
+      <article class="promise-card reveal">
+        <i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i>
+        <h3>Made in India</h3>
+        <p>Formulated, filled and finished at our Shahpur Jat unit in New Delhi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= STATS ======================= -->
+<section class="section-tight">
+  <div class="wrap">
+    <div class="stats-band reveal">
+      <div class="stat">
+        <p class="num" data-count="5" data-suffix="+">5+</p>
+        <p>Years of Glow</p>
+      </div>
+      <div class="stat">
+        <p class="num" data-count="120" data-suffix="+">120+</p>
+        <p>Products</p>
+      </div>
+      <div class="stat">
+        <p class="num" data-count="80000" data-suffix="">80,000</p>
+        <p>Customers</p>
+      </div>
+      <div class="stat">
+        <p class="num" data-count="4.8" data-decimals="1">4.8</p>
+        <p>Avg Rating</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= NEVER LIST ======================= -->
+<section class="section" id="never">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">The no-list</span>
+      <h2>What's never in our bottles</h2>
+      <p>If it's on this list, you will never find it in a Glowlé formula — checked at sourcing, again at filling.</p>
+    </div>
+    <div class="never-wrap">
+      <div class="never-item reveal"><i class="fa-solid fa-ban"></i><span>Parabens<small>preservative, potential irritant</small></span></div>
+      <div class="never-item reveal"><i class="fa-solid fa-ban"></i><span>Sulphates (SLS/SLES)<small>harsh foaming agents</small></span></div>
+      <div class="never-item reveal"><i class="fa-solid fa-ban"></i><span>Mineral Oil<small>petroleum-derived occlusive</small></span></div>
+      <div class="never-item reveal"><i class="fa-solid fa-ban"></i><span>Artificial Dyes<small>colourants with no skin benefit</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRESS STRIP ======================= -->
+<section class="section-tight press-strip">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:0;">
+      <span class="kicker">Kind words</span>
+      <h2>Featured in</h2>
+    </div>
+    <div class="logos reveal">
+      <span>Vogue India</span>
+      <span>Elle</span>
+      <span>Femina</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GALLERY STRIP ======================= -->
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Inside Glowlé</span>
+      <h2>From our studio</h2>
+    </div>
+    <div class="strip-3">
+      <figure class="reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d8461af07884.jpg" alt="Glowlé founder mixing a fresh batch in the Shahpur Jat studio" loading="lazy" width="400" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </figure>
+      <figure class="reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dc49ccbd0873.jpg" alt="Flat-lay of Glowlé bestsellers on rose petals" loading="lazy" width="400" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </figure>
+      <figure class="reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8bd05caf091f.jpg" alt="Model wearing the Rosewood matte liquid lipstick" loading="lazy" width="400" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </figure>
+    </div>
+    <div class="center" style="margin-top:34px;">
+      <label class="sf-lw" for="sfp-gallery"><a class="btn btn--ghost reveal" href="#page-gallery">See the full gallery <i class="fa-solid fa-arrow-right"></i></a></label>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-contact">
+<!-- ======================= HEADER ======================= -->
+
+
+<!-- Mobile slide-in panel -->
+<aside class="mobile-panel" aria-label="Mobile menu">
+  <div class="panel-head">
+    <span class="brand"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Glowlé</span></span>
+    <button class="panel-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-house"></i> Home</a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about"><i class="fa-solid fa-seedling"></i> About</a></label>
+  <label class="sf-lw" for="sfp-products"><a href="#page-products"><i class="fa-solid fa-bag-shopping"></i> Shop</a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery"><i class="fa-solid fa-images"></i> Gallery</a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="active"><i class="fa-solid fa-paper-plane"></i> Contact</a></label>
+  <label class="sf-lw" for="sfp-products"><a class="btn btn--primary panel-cta" href="#page-products">Shop Bestsellers</a></label>
+</aside>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<main>
+
+<!-- ======================= PAGE HERO ======================= -->
+<section class="page-hero">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="crumbs">Home · Contact</p>
+    <h1>Say hello to care</h1>
+    <p>Order help, shade advice, bulk gifting or honest feedback — we reply within 24 hours.</p>
+  </div>
+</section>
+
+<!-- ======================= CONTACT SPLIT ======================= -->
+<section class="section" id="contact" style="padding-top:20px;">
+  <div class="wrap contact-grid">
+
+    <!-- Form -->
+    <div class="form-card reveal">
+      <h2>Write to us</h2>
+      <p>Fill this in and our care team will get back within 24 hours, Mon–Sat.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input type="text" id="f-name" name="name" placeholder="e.g. Ananya Sharma" autocomplete="name" required>
+            <p class="err" id="err-name"><i class="fa-solid fa-circle-exclamation"></i> Please share your name (2+ letters).</p>
+          </div>
+          <div class="field">
+            <label for="f-topic">Topic</label>
+            <select id="f-topic" name="topic" required>
+              <option value="" selected disabled>Choose a topic</option>
+              <option value="order">Order Support</option>
+              <option value="bulk">Bulk &amp; Retail</option>
+              <option value="collab">Collaborations</option>
+              <option value="feedback">Feedback</option>
+            </select>
+            <p class="err" id="err-topic"><i class="fa-solid fa-circle-exclamation"></i> Please pick a topic.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" placeholder="you@example.com" autocomplete="email">
+            <p class="err" id="err-email"><i class="fa-solid fa-circle-exclamation"></i> Enter a valid email (or leave blank if phone is filled).</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input type="tel" id="f-phone" name="phone" placeholder="98XXXXXXXX (10 digits)" autocomplete="tel" inputmode="numeric">
+            <p class="err" id="err-phone"><i class="fa-solid fa-circle-exclamation"></i> Enter a valid 10-digit mobile (or leave blank if email is filled).</p>
+          </div>
+          <div class="field field-full">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" placeholder="Tell us about your order, skin concern, or the gifting plan…" required></textarea>
+            <p class="err" id="err-message"><i class="fa-solid fa-circle-exclamation"></i> A few more words, please (10+ characters).</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        </div>
+        <p class="form-hint">We use your details only to reply — never for spam.</p>
+      </form>
+
+      <p class="form-success" role="status"><i class="fa-solid fa-circle-check"></i> Thank you! Our care team replies within 24 hours.</p>
+    </div>
+
+    <!-- Side info -->
+    <div class="side-stack">
+      <div class="info-card reveal">
+        <h3><i class="fa-solid fa-location-dot"></i> Care address</h3>
+        <ul>
+          <li><i class="fa-solid fa-building"></i><span><strong>Glowlé Beauty Pvt Ltd</strong><br>14, Shahpur Jat,<br>New Delhi 110049, India</span></li>
+          <li><i class="fa-solid fa-clock"></i><span>Mon–Sat · 10:00–19:00<br><small style="opacity:.75;">Sundays we're formulating.</small></span></li>
+        </ul>
+        <p class="mq-note"><i class="fa-solid fa-boxes-stacked"></i> Bulk / corporate gifting: MOQ 50 units — write to us for a custom quote and lead time.</p>
+      </div>
+
+      <div class="info-card reveal">
+        <h3><i class="fa-solid fa-headset"></i> Talk to us</h3>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i><span><strong>Phone</strong><br><a href="tel:+919811022334">+91 98110 22334</a></span></li>
+          <li><i class="fa-solid fa-envelope"></i><span><strong>Email</strong><br><a href="mailto:care@glowle.in">care@glowle.in</a></span></li>
+        </ul>
+        <div style="margin-top:16px;">
+          <a class="btn btn--whatsapp btn--block" href="https://wa.me/919811022334" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="info-card reveal" style="padding:14px;">
+        <div class="map-frame">
+          <iframe title="Glowlé Beauty — Shahpur Jat, New Delhi map" src="https://www.google.com/maps?q=Shahpur+Jat+Delhi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-gallery">
+<!-- ======================= HEADER ======================= -->
+
+
+<!-- Mobile slide-in panel -->
+<aside class="mobile-panel" aria-label="Mobile menu">
+  <div class="panel-head">
+    <span class="brand"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Glowlé</span></span>
+    <button class="panel-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-house"></i> Home</a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about"><i class="fa-solid fa-seedling"></i> About</a></label>
+  <label class="sf-lw" for="sfp-products"><a href="#page-products"><i class="fa-solid fa-bag-shopping"></i> Shop</a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="active"><i class="fa-solid fa-images"></i> Gallery</a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact"><i class="fa-solid fa-paper-plane"></i> Contact</a></label>
+  <label class="sf-lw" for="sfp-products"><a class="btn btn--primary panel-cta" href="#page-products">Shop Bestsellers</a></label>
+</aside>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<main>
+
+<!-- ======================= PAGE HERO ======================= -->
+<section class="page-hero">
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="crumbs">Home · Gallery</p>
+    <h1>Moments of glow</h1>
+    <p>Flat-lays, studio mornings and campaign shoots — straight from our Shahpur Jat atelier. Tap any photo to view it larger.</p>
+  </div>
+</section>
+
+<!-- ======================= GALLERY GRID ======================= -->
+<section class="section" id="gallery" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="gallery-grid">
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/63b00be5d922.jpeg" alt="Rose dew skincare bottles arranged on pink silk" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-camera-retro"></i> Studio: rose dew</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d8461af07884.jpg" alt="Founder mixing a fresh batch in the Glowlé studio" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-flask-vial"></i> Batch No. 114, morning mix</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dc49ccbd0873.jpg" alt="Glowlé bestsellers flat-lay on rose petals" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-gift"></i> Diwali gift edit</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8bd05caf091f.jpg" alt="Model wearing Rosewood matte liquid lipstick" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-wand-magic-sparkles"></i> Campaign: Rosewood, model Diya</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5ae4e0da4ecf.jpg" alt="Skincare ritual flat-lay with serum and cotton pads" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-spa"></i> The 3-step ritual, shot at home</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c4d2f317ecc5.jpg" alt="Blush pink beauty campaign portrait with soft lighting" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-heart"></i> Spring glow campaign, 2024</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3920fe32f862.jpg" alt="Cosmetics collection styled on marble with gypsophila" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-box-open"></i> New shelf arrivals, June drop</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7125b5ae1a45.jpg" alt="Niacinamide night cream jar on linen" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-moon"></i> Night cream, first light</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4c3ad92dbd9e.jpg" alt="Velvet blush compact in peony shade on silk" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-face-smile"></i> Peony blush, texture study</figcaption>
+      </figure>
+
+      <figure class="gallery-item reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dc65939f1504.png" alt="Keratin smooth shampoo bottle styled with dried florals" loading="lazy" width="400" height="456" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <figcaption><i class="fa-solid fa-shower"></i> Haircare heroes, launch week</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="ig-band reveal">
+      <p style="margin-bottom:18px;font-size:14.5px;opacity:.85;">Tag <strong>@glowle.in</strong> in your shelfies — we repost our favourites every Friday.</p>
+      <a href="https://instagram.com/glowle.in" rel="noopener"><i class="fa-brands fa-instagram"></i> @glowle.in on Instagram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= LIGHTBOX ======================= -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lightbox-box">
+    <p class="lb-count" aria-live="polite">1 / 10</p>
+    <button class="lb-close" aria-label="Close photo viewer"><i class="fa-solid fa-xmark"></i></button>
+    <img class="lightbox-img" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/63b00be5d922.jpeg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+    <button class="lb-btn lb-prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lb-btn lb-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+    <p class="lightbox-cap">Studio: rose dew</p>
+  </div>
+</div>
+
+<!-- ======================= FOOTER ======================= -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-products">
+<!-- ======================= HEADER ======================= -->
+
+
+<!-- Mobile slide-in panel -->
+<aside class="mobile-panel" aria-label="Mobile menu">
+  <div class="panel-head">
+    <span class="brand"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Glowlé</span></span>
+    <button class="panel-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-house"></i> Home</a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about"><i class="fa-solid fa-seedling"></i> About</a></label>
+  <label class="sf-lw" for="sfp-products"><a href="#page-products" class="active"><i class="fa-solid fa-bag-shopping"></i> Shop</a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery"><i class="fa-solid fa-images"></i> Gallery</a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact"><i class="fa-solid fa-paper-plane"></i> Contact</a></label>
+  <label class="sf-lw" for="sfp-products"><a class="btn btn--primary panel-cta" href="#page-products">Shop Bestsellers</a></label>
+</aside>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<main>
+
+<!-- ======================= PAGE HERO ======================= -->
+<section class="page-hero">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="crumbs">Home · Shop</p>
+    <h1>The full shelf</h1>
+    <p>120+ products, one honest standard. Filter by what your routine needs — every bottle ships free over ₹499.</p>
+  </div>
+</section>
+
+<!-- ======================= SHOP ======================= -->
+<section class="section" id="shop" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="filter-bar reveal" role="group" aria-label="Filter products by category">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All <span class="count">10</span></button>
+      <button class="filter-btn" data-filter="skincare" aria-pressed="false">Skincare <span class="count">6</span></button>
+      <button class="filter-btn" data-filter="makeup" aria-pressed="false">Makeup <span class="count">2</span></button>
+      <button class="filter-btn" data-filter="haircare" aria-pressed="false">Haircare <span class="count">2</span></button>
+    </div>
+
+    <div class="grid-products">
+
+      <!-- Skincare 01 -->
+      <article class="product-card reveal" data-category="skincare">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-30%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7594bece9197.jpeg" alt="Vitamin C Glow Serum amber glass dropper bottle" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Vitamin C Glow Serum</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.9 (3,214)</p>
+          <div class="price-row"><span class="price">₹899</span><span class="mrp">₹1,299</span><span class="off-chip">Save ₹400</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Skincare 02 -->
+      <article class="product-card reveal" data-category="skincare">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-29%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/82485e5644a3.jpg" alt="Rose Dew Face Wash pink tube with rose petals" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Rose Dew Face Wash</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.8 (2,102)</p>
+          <div class="price-row"><span class="price">₹499</span><span class="mrp">₹699</span><span class="off-chip">Save ₹200</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Skincare 03 -->
+      <article class="product-card reveal" data-category="skincare">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-25%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b47809085579.jpg" alt="Hydra Silk Moisturiser cream jar" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Hydra Silk Moisturiser</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.8 (1,876)</p>
+          <div class="price-row"><span class="price">₹749</span><span class="mrp">₹999</span><span class="off-chip">Save ₹250</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Skincare 04 -->
+      <article class="product-card reveal" data-category="skincare">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-25%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f63123bd724a.jpg" alt="Sunshield SPF 50 PA+++ sunscreen tube" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Sunshield SPF 50 PA+++</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span> 4.7 (2,540)</p>
+          <div class="price-row"><span class="price">₹599</span><span class="mrp">₹799</span><span class="off-chip">Save ₹200</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Skincare 05 -->
+      <article class="product-card reveal" data-category="skincare">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-27%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1a6372369a5e.jpg" alt="Charcoal Detox Mask black clay jar" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Charcoal Detox Mask</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.8 (1,559)</p>
+          <div class="price-row"><span class="price">₹549</span><span class="mrp">₹749</span><span class="off-chip">Save ₹200</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Skincare 06 -->
+      <article class="product-card reveal" data-category="skincare">
+        <div class="product-media">
+          <span class="chip-cat">Skincare</span>
+          <span class="chip-off">-28%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7125b5ae1a45.jpg" alt="Niacinamide Night Cream frosted jar with gold lid" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Niacinamide Night Cream</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.8 (980)</p>
+          <div class="price-row"><span class="price">₹849</span><span class="mrp">₹1,199</span><span class="off-chip">Save ₹350</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Makeup 01 -->
+      <article class="product-card reveal" data-category="makeup">
+        <div class="product-media">
+          <span class="chip-cat">Makeup</span>
+          <span class="chip-off">-27%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/29d861606109.jpg" alt="Matte Liquid Lipstick in Rosewood shade" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Matte Liquid Lipstick — Rosewood</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.9 (4,018)</p>
+          <div class="price-row"><span class="price">₹399</span><span class="mrp">₹549</span><span class="off-chip">Save ₹150</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Makeup 02 -->
+      <article class="product-card reveal" data-category="makeup">
+        <div class="product-media">
+          <span class="chip-cat">Makeup</span>
+          <span class="chip-off">-25%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4c3ad92dbd9e.jpg" alt="Velvet Blush compact in Peony shade" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Velvet Blush — Peony</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span> 4.7 (1,342)</p>
+          <div class="price-row"><span class="price">₹599</span><span class="mrp">₹799</span><span class="off-chip">Save ₹200</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Haircare 01 -->
+      <article class="product-card reveal" data-category="haircare">
+        <div class="product-media">
+          <span class="chip-cat">Haircare</span>
+          <span class="chip-off">-26%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a111070d269b.jpg" alt="Argan Repair Hair Oil amber bottle with dropper" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Argan Repair Hair Oil</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.8 (2,231)</p>
+          <div class="price-row"><span class="price">₹649</span><span class="mrp">₹899</span><span class="off-chip">Save ₹250</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+      <!-- Haircare 02 -->
+      <article class="product-card reveal" data-category="haircare">
+        <div class="product-media">
+          <span class="chip-cat">Haircare</span>
+          <span class="chip-off">-25%</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dc65939f1504.png" alt="Keratin Smooth Shampoo blush bottle" loading="lazy" width="400" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23fdf2f5'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23fdf2f5'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23fdf2f5'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23fdf2f5'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23fdf2f5'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="product-body">
+          <h3>Keratin Smooth Shampoo</h3>
+          <p class="rating"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span> 4.7 (1,104)</p>
+          <div class="price-row"><span class="price">₹549</span><span class="mrp">₹749</span><span class="off-chip">Save ₹200</span></div>
+          <button class="btn btn--primary btn--sm btn--block" type="button"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="center reveal">
+      <p class="products-note"><i class="fa-solid fa-truck-fast"></i> Free shipping over ₹499 · COD available</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Glowlé</span></span>
+      <p>Clean beauty, honest glow. Small-batch skincare and cosmetics formulated in New Delhi since 2019.</p>
+      <span class="footer-cert"><i class="fa-solid fa-leaf"></i> Cruelty-free · Dermat-tested · Made in India</span>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label></li>
+        <li><label class="sf-lw" for="sfp-about"><a href="#page-about">About Us</a></label></li>
+        <li><label class="sf-lw" for="sfp-products"><a href="#page-products">Shop</a></label></li>
+        <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label></li>
+        <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i><span>14, Shahpur Jat,<br>New Delhi 110049</span></li>
+        <li><i class="fa-solid fa-phone"></i><a href="tel:+919811022334">+91 98110 22334</a></li>
+        <li><i class="fa-solid fa-envelope"></i><a href="mailto:care@glowle.in">care@glowle.in</a></li>
+        <li><i class="fa-solid fa-clock"></i><span>Mon–Sat · 10:00–19:00</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow the Glow</h4>
+      <div class="socials">
+        <a href="https://instagram.com/glowle.in" aria-label="Instagram" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com/glowlebeauty" aria-label="Facebook" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@glowle" aria-label="YouTube" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://pin.it/glowle" aria-label="Pinterest" rel="noopener"><i class="fa-brands fa-pinterest-p"></i></a>
+      </div>
+      <p style="margin-top:16px;font-size:13px;opacity:.85;">DM us on Instagram for shade help — our care team replies daily.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year"></span> Glowlé Beauty Pvt Ltd. All rights reserved.</p>
+    <p class="hearts">Crafted with <i class="fa-solid fa-heart"></i> in Shahpur Jat, New Delhi</p>
+  </div>
+</footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+/* ==========================================================================
+   Glowlé Beauty — main.js
+   Mobile nav · header scroll state · reveal stagger · counters ·
+   product filter · gallery lightbox · contact form validation · back-to-top
+   ========================================================================== */
+(function () {
+  try{document.documentElement.classList.add('js')}catch(e){}
+
+  "use strict";
+
+  var d = document;
+
+  function $(sel, ctx) { return (ctx || d).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || d).querySelectorAll(sel)); }
+
+  /* ---------------- Year in footer ---------------- */
+  $$("#year").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------------- Mobile slide-in nav ---------------- */
+  var toggle = $(".nav-toggle");
+  var panel = $(".mobile-panel");
+  var backdrop = $(".nav-backdrop");
+  var panelClose = $(".panel-close");
+
+  function closeNav() {
+    if (!panel) return;
+    panel.classList.remove("open");
+    backdrop.classList.remove("show");
+    d.body.classList.remove("nav-locked");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (toggle && panel) {
+    toggle.addEventListener("click", function () {
+      var open = panel.classList.toggle("open");
+      backdrop.classList.toggle("show", open);
+      d.body.classList.toggle("nav-locked", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    if (panelClose) panelClose.addEventListener("click", closeNav);
+    if (backdrop) backdrop.addEventListener("click", closeNav);
+    $$(".mobile-panel a").forEach(function (a) {
+      a.addEventListener("click", closeNav);
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNav();
+    });
+  }
+
+  /* ---------------- Header shadow on scroll + back-to-top ---------------- */
+  var header = $(".site-header");
+  var toTop = $(".to-top");
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle("is-scrolled", y > 24);
+    if (toTop) toTop.classList.toggle("show", y > 480);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------------- Smooth in-page anchors ---------------- */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var href = a.getAttribute("href");
+      if (href.length < 2) return;
+      var target = d.getElementById(href.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  /* ---------------- Reveal on scroll (IntersectionObserver, staggered) --- */
+  var revealEls = $$(".reveal");
+
+  if ("IntersectionObserver" in window && revealEls.length) {
+    revealEls.forEach(function (el) {
+      /* stagger siblings inside the same parent */
+      var sibs = el.parentElement ? $$(".reveal", el.parentElement) : [];
+      var idx = sibs.indexOf(el);
+      if (idx > -1) el.style.setProperty("--reveal-delay", (Math.min(idx, 8) * 90) + "ms");
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ---------------- Animated counters ---------------- */
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var dur = 1600;
+    var t0 = null;
+
+    function fmt(v) {
+      var s = v.toFixed(decimals);
+      /* indian-style grouping for big numbers */
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased) + suffix;
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+
+    window.requestAnimationFrame(step);
+  }
+
+  var counters = $$("[data-count]");
+
+  if ("IntersectionObserver" in window && counters.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(function (el) {
+      el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix") || "");
+    });
+  }
+
+  /* ---------------- Product filter (products.html) ---------------- */
+  var filterBar = $(".filter-bar");
+
+  if (filterBar) {
+    var filterBtns = $$(".filter-btn", filterBar);
+    var cards = $$("[data-category]");
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterBtns.forEach(function (b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+
+        var cat = btn.getAttribute("data-filter");
+
+        cards.forEach(function (card) {
+          var match = cat === "all" || card.getAttribute("data-category") === cat;
+          card.classList.toggle("hidden", !match);
+          if (match) {
+            card.classList.remove("visible");
+            void card.offsetWidth; /* restart transition */
+            card.classList.add("visible");
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------------- Gallery lightbox ---------------- */
+  var lightbox = $(".lightbox");
+
+  if (lightbox) {
+    var lbImg = $(".lightbox-img", lightbox);
+    var lbCap = $(".lightbox-cap", lightbox);
+    var lbCount = $(".lb-count", lightbox);
+    var items = $$(".gallery-item");
+    var current = 0;
+
+    function show(i) {
+      current = (i + items.length) % items.length;
+      var img = $("img", items[current]);
+      var cap = $("figcaption", items[current]);
+      if (lbImg && img) lbImg.src = img.getAttribute("data-full") || img.src;
+      if (lbImg && img) lbImg.alt = img.alt;
+      if (lbCap) {
+        /* caption text without the icon (icons have no textContent) */
+        var capText = cap ? cap.textContent.trim() : img.alt;
+        lbCap.innerHTML = '<i class="fa-solid fa-camera-retro"></i>' + capText;
+      }
+      if (lbCount) lbCount.textContent = (current + 1) + " / " + items.length;
+    }
+
+    function openLb(i) {
+      show(i);
+      lightbox.classList.add("open");
+      d.body.classList.add("nav-locked");
+    }
+
+    function closeLb() {
+      lightbox.classList.remove("open");
+      d.body.classList.remove("nav-locked");
+    }
+
+    items.forEach(function (item, i) {
+      item.addEventListener("click", function () { openLb(i); });
+      var opener = item.querySelector("a.open-lb");
+      if (opener) opener.addEventListener("click", function (e) { e.preventDefault(); openLb(i); });
+    });
+
+    var prevBtn = $(".lb-prev", lightbox);
+    var nextBtn = $(".lb-next", lightbox);
+    var closeBtn = $(".lb-close", lightbox);
+
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(current - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(current + 1); });
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLb();
+    });
+
+    d.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLb();
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+  }
+
+  /* ---------------- Contact form validation ---------------- */
+  var form = $("#contact-form");
+
+  if (form) {
+    var nameF = $("#f-name");
+    var emailF = $("#f-email");
+    var phoneF = $("#f-phone");
+    var topicF = $("#f-topic");
+    var msgF = $("#f-message");
+    var successBox = $(".form-success", form.parentElement);
+
+    function setError(input, show) {
+      var err = input.parentElement.querySelector(".err");
+      input.classList.toggle("invalid", show);
+      if (err) err.classList.toggle("show", show);
+      input.setAttribute("aria-invalid", show ? "true" : "false");
+    }
+
+    function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+    function validatePhone(v) { return /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")); }
+
+    function validate() {
+      var ok = true;
+
+      if (nameF) {
+        var bad = nameF.value.trim().length < 2;
+        setError(nameF, bad);
+        ok = ok && !bad;
+      }
+
+      if (msgF) {
+        var badMsg = msgF.value.trim().length < 10;
+        setError(msgF, badMsg);
+        ok = ok && !badMsg;
+      }
+
+      if (emailF || phoneF) {
+        var emailOk = emailF ? validateEmail(emailF.value.trim()) : false;
+        var phoneOk = phoneF ? validatePhone(phoneF.value.trim()) : false;
+        var emailVal = emailF ? emailF.value.trim() : "";
+        var phoneVal = phoneF ? phoneF.value.trim() : "";
+        var contactOk = (emailOk || phoneOk) && (!!emailVal || !!phoneVal);
+
+        if (emailF) {
+          /* invalid if filled-but-malformed, or if both fields are empty */
+          setError(emailF, (emailVal && !emailOk) || (!emailVal && !phoneVal));
+        }
+        if (phoneF) {
+          setError(phoneF, (phoneVal && !phoneOk) || (!emailVal && !phoneVal));
+        }
+        ok = ok && contactOk;
+      }
+
+      if (topicF) {
+        var badTopic = !topicF.value;
+        setError(topicF, badTopic);
+        ok = ok && !badTopic;
+      }
+
+      return ok;
+    }
+
+    /* live re-validation once a field was marked invalid */
+    [nameF, emailF, phoneF, msgF, topicF].forEach(function (f) {
+      if (!f) return;
+      f.addEventListener("input", function () {
+        if (f.classList.contains("invalid")) validate();
+      });
+      if (f.tagName === "SELECT") f.addEventListener("change", function () { if (f.classList.contains("invalid")) validate(); });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (!validate()) {
+        var firstBad = $(".field .invalid, input.invalid, select.invalid, textarea.invalid", form);
+        if (firstBad) firstBad.focus();
+        return;
+      }
+
+      if (successBox) successBox.classList.add("show");
+      form.reset();
+      $$(".err", form).forEach(function (el) { el.classList.remove("show"); });
+      $$("input.invalid, select.invalid, textarea.invalid", form).forEach(function (el) { el.classList.remove("invalid"); });
+    });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>

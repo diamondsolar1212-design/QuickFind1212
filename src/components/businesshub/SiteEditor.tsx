@@ -11,6 +11,8 @@ import { Check, ExternalLink, Eye, Globe, Loader2, Pencil, Rocket, RotateCcw, Sa
 import { toast } from 'sonner'
 import { generateBusinessWebsite, withPreviewEditor } from '@/lib/template-engine'
 import { isEngineSkin } from '@/lib/site-engine'
+import { isPremiumTemplate, premiumTemplateMeta, premiumTemplatePages } from '@/lib/premium-templates/meta'
+import { usePremiumTemplateHtml } from '@/lib/premium-templates/client'
 import { sanitizeSiteContent } from '@/lib/templates/shared'
 import { parseProducts } from '@/lib/products'
 import { toBusinessData } from '@/lib/business-site'
@@ -22,11 +24,15 @@ type Draft = {
   texts: Record<string, string>
   copy: Record<string, string>
   products: Record<string, string>
+  images: Record<string, string>
+  theme: Record<string, string>
   ctaLabel?: string
   cta2Label?: string
 }
 
-const EMPTY_DRAFT: Draft = { texts: {}, copy: {}, products: {} }
+const EMPTY_DRAFT: Draft = { texts: {}, copy: {}, products: {}, images: {}, theme: {} }
+
+const THEME_SWATCHES = ['#0d9488', '#2563eb', '#7c3aed', '#e11d48', '#ea580c', '#16a34a', '#d97706', '#475569']
 
 /** What /api/website/[id] reports about the saved builds. */
 interface BuildRecord {
@@ -77,6 +83,17 @@ function mergeDraft(raw: string, draft: Draft): string {
   }
   if (Object.keys(texts).length > 0) merged.texts = texts
   else delete merged.texts
+  const mergeMap = (key: 'images' | 'theme' | 'products', incoming: Record<string, string>) => {
+    const out = { ...(base[key] && typeof base[key] === 'object' ? base[key] : {}), ...incoming }
+    for (const [k, v] of Object.entries(out)) {
+      if (!String(v ?? '').trim()) delete out[k]
+    }
+    if (Object.keys(out).length > 0) merged[key] = out
+    else delete merged[key]
+  }
+  mergeMap('images', draft.images)
+  mergeMap('theme', draft.theme)
+  mergeMap('products', draft.products)
   return sanitizeSiteContent(merged)
 }
 
@@ -90,6 +107,16 @@ export function SiteEditor({
   onSaved?: (updated: any) => void
 }) {
   const frameRef = useRef<HTMLIFrameElement | null>(null)
+  const premium = isPremiumTemplate(business.template)
+  const premiumSource = usePremiumTemplateHtml(premium ? business.template : null)
+  const premiumMeta = premium ? premiumTemplateMeta(business.template) : null
+  const pages = useMemo(
+    () =>
+      premium
+        ? premiumTemplatePages(business.template).map((page) => ({ id: page.id, label: page.label }))
+        : SITE_PAGES,
+    [premium, business.template]
+  )
   const [content, setContent] = useState<string>(business.siteContent || '')
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT)
   const [editing, setEditing] = useState(false)
@@ -102,19 +129,21 @@ export function SiteEditor({
   const [frameKey, setFrameKey] = useState(0)
 
   const build = useCallback(
-    (siteContent: string, cta?: string, cta2?: string, products?: string | null) =>
-      withPreviewEditor(
-        generateBusinessWebsite(
-          toBusinessData({
-            ...business,
-            siteContent,
-            ctaLabel: cta ?? business.ctaLabel,
-            cta2Label: cta2 ?? business.cta2Label,
-            ...(products ? { products } : {})
-          })
-        )
-      ),
-    [business]
+    (siteContent: string, cta?: string, cta2?: string, products?: string | null) => {
+      if (premium && !premiumSource) return ''
+      const data = toBusinessData({
+        ...business,
+        siteContent,
+        ctaLabel: cta ?? business.ctaLabel,
+        cta2Label: cta2 ?? business.cta2Label,
+        ...(products ? { products } : {})
+      })
+      if (premium) {
+        return generateBusinessWebsite(data, { premiumHtml: premiumSource || '' })
+      }
+      return withPreviewEditor(generateBusinessWebsite(data))
+    },
+    [business, premium, premiumSource]
   )
 
   const [shownHtml, setShownHtml] = useState(() => build(business.siteContent || ''))
@@ -131,15 +160,16 @@ export function SiteEditor({
     setDirty(false)
     setShownHtml(build(business.siteContent || ''))
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [business.id, business.siteContent, business.template, business.products])
+  }, [business.id, business.siteContent, business.template, business.products, premiumSource])
 
+  const safePage = pages.some((page) => page.id === activePage) ? activePage : 'home'
   const sendMode = useCallback(() => {
     frameRef.current?.contentWindow?.postMessage(
       { type: 'site-edit-mode', enabled: editing },
       '*'
     )
-    frameRef.current?.contentWindow?.postMessage({ type: 'site-page', page: activePage }, '*')
-  }, [editing, activePage])
+    frameRef.current?.contentWindow?.postMessage({ type: 'site-page', page: safePage }, '*')
+  }, [editing, safePage])
 
   // Answer the iframe's ready ping with the page the provider was looking at.
   const sendModeRef = useRef(sendMode)
@@ -184,6 +214,16 @@ export function SiteEditor({
           return { ...prev, texts }
         })
         setDirty(true)
+      } else if (data.type === 'site-image-edit' && typeof data.path === 'string') {
+        const url = String(data.url ?? '').trim()
+        if (!/^(https?:\/\/|data:image\/|\/)/i.test(url)) return
+        setDraft((prev) => ({ ...prev, images: { ...prev.images, [data.path]: url.slice(0, 500) } }))
+        setDirty(true)
+      } else if (data.type === 'site-theme-edit' && typeof data.var === 'string') {
+        const value2 = String(data.value ?? '').trim()
+        if (!/^--[a-z0-9-]+$/i.test(data.var) || !/^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value2)) return
+        setDraft((prev) => ({ ...prev, theme: { ...prev.theme, [data.var]: value2 } }))
+        setDirty(true)
       } else if (data.type === 'site-page-change' && typeof data.page === 'string') {
         setActivePage(data.page)
       } else if (data.type === 'site-ready') {
@@ -192,20 +232,30 @@ export function SiteEditor({
         const index = Number(data.index)
         const field = String(data.field ?? '')
         if (!Number.isInteger(index) || index < 0) return
-        if (field !== 'name' && field !== 'price') return
-        setDraft((prev) => ({
-          ...prev,
-          products: { ...prev.products, [`${index}:${field}`]: value.slice(0, 120) }
-        }))
+        if (premium) {
+          if (!['name', 'price', 'details', 'image'].includes(field)) return
+          const limit = field === 'details' ? 240 : field === 'image' ? 500 : 120
+          setDraft((prev) => ({
+            ...prev,
+            products: { ...prev.products, [`${index}:${field}`]: value.slice(0, limit) }
+          }))
+        } else {
+          if (field !== 'name' && field !== 'price') return
+          setDraft((prev) => ({
+            ...prev,
+            products: { ...prev.products, [`${index}:${field}`]: value.slice(0, 120) }
+          }))
+        }
         setDirty(true)
       }
     }
     window.addEventListener('message', handleMessage)
     return () => window.removeEventListener('message', handleMessage)
-  }, [])
+  }, [premium])
 
   const nextContent = useMemo(() => mergeDraft(content, draft), [content, draft])
   const editedProducts = useMemo(() => {
+    if (premium) return null
     const entries = Object.entries(draft.products)
     if (entries.length === 0) return null
     const list = parseProducts(business.products).map((item) => ({ ...(item as Record<string, unknown>) }))
@@ -217,7 +267,7 @@ export function SiteEditor({
       list[index][field] = value
     }
     return JSON.stringify(list)
-  }, [draft.products, business.products])
+  }, [draft.products, business.products, premium])
   const canSave = dirty || nextContent !== content
 
   // Leaving full-screen editing re-renders the page from the draft, so nothing
@@ -242,6 +292,19 @@ export function SiteEditor({
       setEditing(true)
       setFullscreen(true)
     }
+  }
+
+  const themeVar = premiumMeta?.accentVars?.[0] || ''
+  const activeAccent =
+    (themeVar && draft.theme[themeVar]) ||
+    (business.themeColor && business.themeColor !== '#0d9488' ? business.themeColor : '') ||
+    ''
+
+  const applyThemeColor = (value: string) => {
+    if (!themeVar) return
+    setDraft((prev) => ({ ...prev, theme: { ...prev.theme, [themeVar]: value } }))
+    setDirty(true)
+    frameRef.current?.contentWindow?.postMessage({ type: 'site-theme-edit', var: themeVar, value }, '*')
   }
 
   /**
@@ -519,13 +582,13 @@ export function SiteEditor({
 
       <div className="flex flex-wrap items-center gap-1.5 px-3 py-1.5 border-b border-border/60 bg-muted/20">
         <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground mr-1">Pages</span>
-        {SITE_PAGES.map((page) => (
+        {pages.map((page) => (
           <button
             key={page.id}
             type="button"
             onClick={() => goPage(page.id)}
             className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-colors ${
-              activePage === page.id
+              safePage === page.id
                 ? 'bg-brand text-brand-foreground border-brand'
                 : 'bg-card text-muted-foreground border-border hover:border-brand/50 hover:text-brand'
             }`}
@@ -535,6 +598,27 @@ export function SiteEditor({
         ))}
       </div>
 
+      {premium && themeVar && (
+        <div className="flex flex-wrap items-center gap-1.5 px-3 py-1.5 border-b border-border/60 bg-muted/10">
+          <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground mr-1">Accent</span>
+          {THEME_SWATCHES.map((color) => (
+            <button
+              key={color}
+              type="button"
+              onClick={() => applyThemeColor(color)}
+              title={`Use ${color}`}
+              aria-label={`Accent color ${color}`}
+              className={`w-5 h-5 rounded-full border-2 transition-transform ${
+                activeAccent.toLowerCase() === color.toLowerCase()
+                  ? 'border-navy scale-110 shadow-sm'
+                  : 'border-white hover:scale-105'
+              }`}
+              style={{ background: color }}
+            />
+          ))}
+        </div>
+      )}
+
       <div
         style={
           fullscreen
@@ -542,21 +626,36 @@ export function SiteEditor({
             : { height: 'min(72vh, 760px)', minHeight: 420, overflow: 'hidden', background: '#fff' }
         }
       >
-        <iframe
-          key={frameKey}
-          ref={frameRef}
-          srcDoc={shownHtml}
-          onLoad={sendMode}
-          title={`${business.name} live website`}
-          style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
-          sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-popups-to-escape-sandbox"
-        />
+        {shownHtml ? (
+          <iframe
+            key={frameKey}
+            ref={frameRef}
+            srcDoc={shownHtml}
+            onLoad={sendMode}
+            title={`${business.name} live website`}
+            style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+            sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-popups-to-escape-sandbox"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            <Loader2 className="w-4 h-4 animate-spin" /> Loading website template…
+          </div>
+        )}
       </div>
 
       <div className="px-3 py-2 text-[11px] text-muted-foreground border-t border-border/60 bg-muted/20">
-        Tip: your <strong>Products &amp; services</strong> page is always included. Click a product name or price in
-        the preview to edit it, or add more products from <strong>Edit listing</strong> — customers can see prices and
-        enquire directly.
+        {premium ? (
+          <>
+            Tip: in edit mode click any outlined text, product card or image to change it. Use the accent swatches to
+            recolor the template — every change stays editable.
+          </>
+        ) : (
+          <>
+            Tip: your <strong>Products &amp; services</strong> page is always included. Click a product name or price in
+            the preview to edit it, or add more products from <strong>Edit listing</strong> — customers can see prices and
+            enquire directly.
+          </>
+        )}
       </div>
     </div>
   )
@@ -662,9 +761,9 @@ export function SiteEditor({
   return (
     <div className="space-y-4">
       {card}
-      {/* Generation only applies to the rule-based families; legacy skins have
-          their own renderer and nothing here can rebuild them. */}
-      {isEngineSkin(business.template) && buildPanel}
+      {/* Generation applies to the rule-based families and the premium
+          single-file templates; legacy skins have their own renderer. */}
+      {(isEngineSkin(business.template) || premium) && buildPanel}
     </div>
   )
 }

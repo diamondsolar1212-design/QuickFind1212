@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexaTech Solutions | Engineering Digital Growth — Software Company in Bengaluru — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* ==========================================================================
+   NexaTech Solutions — Dark Navy + Cyan Glassmorphism Tech Theme
+   ========================================================================== */
+:root {
+  --bg: #0a1628;
+  --bg-2: #0c1c31;
+  --panel: #0e2238;
+  --card: rgba(255, 255, 255, 0.04);
+  --glass-brd: rgba(34, 211, 238, 0.25);
+  --glass-brd-2: rgba(34, 211, 238, 0.45);
+  --primary: #22d3ee;
+  --secondary: #38bdf8;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --success: #34d399;
+  --danger: #f87171;
+  --grad: linear-gradient(135deg, #22d3ee, #38bdf8);
+  --r: 14px;
+  --font-head: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --container: 1180px;
+  --header-h: 76px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.25; font-weight: 600; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); }
+h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+
+p { color: var(--muted); }
+
+a { color: var(--primary); text-decoration: none; transition: color .25s; }
+a:hover { color: var(--secondary); }
+
+ul { list-style: none; }
+
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+
+/* ---- background mesh / grid (global) ---- */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(34, 211, 238, 0.10), transparent 60%),
+    radial-gradient(700px 480px at -10% 30%, rgba(56, 189, 248, 0.08), transparent 60%),
+    radial-gradient(600px 600px at 50% 110%, rgba(34, 211, 238, 0.06), transparent 60%),
+    var(--bg);
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* ---- type helpers ---- */
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.kicker {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-family: var(--font-head); font-size: .8rem; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--primary);
+}
+.kicker::before { content: ""; width: 26px; height: 2px; background: var(--grad); border-radius: 2px; }
+
+.section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
+.section-head { max-width: 640px; margin-bottom: clamp(2.2rem, 4vw, 3.2rem); }
+.section-head p { margin-top: .9rem; font-size: 1.02rem; }
+
+/* ---- glass cards ---- */
+.glass {
+  background: var(--card);
+  border: 1px solid var(--glass-brd);
+  border-radius: var(--r);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.glass:hover {
+  transform: translateY(-6px);
+  border-color: var(--glass-brd-2);
+  box-shadow: 0 18px 40px -18px rgba(34, 211, 238, 0.35);
+}
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  font-family: var(--font-head); font-weight: 600; font-size: .95rem;
+  padding: .85rem 1.7rem; border-radius: 10px; cursor: pointer;
+  border: 1px solid transparent; transition: all .25s ease; text-decoration: none;
+}
+.btn-primary {
+  background: var(--grad); color: #06121f;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.45), 0 8px 22px -10px rgba(34, 211, 238, 0.5);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(34, 211, 238, 0.6), 0 12px 26px -10px rgba(34, 211, 238, 0.55); color: #06121f; }
+.btn-ghost { background: rgba(34, 211, 238, 0.06); border-color: var(--glass-brd); color: var(--text); backdrop-filter: blur(8px); }
+.btn-ghost:hover { border-color: var(--glass-brd-2); box-shadow: 0 0 22px rgba(34, 211, 238, 0.25); transform: translateY(-2px); color: var(--primary); }
+
+/* ---- chips ---- */
+.chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: "Space Grotesk", monospace, sans-serif; font-size: .78rem; font-weight: 600;
+  letter-spacing: .06em; color: var(--secondary);
+  background: rgba(34, 211, 238, 0.07); border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 999px; padding: .4rem .9rem;
+  transition: all .25s;
+}
+.chip:hover { background: rgba(34, 211, 238, 0.14); border-color: var(--glass-brd-2); box-shadow: 0 0 14px rgba(34, 211, 238, 0.2); }
+.chip .fa, .chip .fab, .chip .fas, .chip .fa-solid { color: var(--primary); }
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--header-h);
+  display: flex; align-items: center;
+  background: rgba(10, 22, 40, 0.55);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.14);
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.header.scrolled {
+  background: rgba(10, 22, 40, 0.92);
+  border-bottom-color: rgba(34, 211, 238, 0.3);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+
+.logo { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.logo-mark {
+  width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+  display: grid; place-items: center; color: var(--primary); font-size: 1.25rem;
+  background: rgba(34, 211, 238, 0.1); border: 1px solid var(--glass-brd);
+  box-shadow: inset 0 0 14px rgba(34, 211, 238, 0.2);
+}
+.logo-word { font-family: var(--font-head); font-weight: 700; font-size: 1.22rem; color: var(--text); letter-spacing: .02em; }
+.logo-word span { color: var(--primary); }
+.logo-word small { display: block; font-size: .62rem; font-weight: 500; color: var(--muted); letter-spacing: .3em; }
+
+.nav { display: flex; align-items: center; gap: 1.6rem; }
+.nav a {
+  position: relative; font-size: .93rem; font-weight: 500; color: var(--muted);
+  padding: .4rem 0;
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px;
+  background: var(--grad); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.nav a:hover { color: var(--text); }
+.nav a:hover::after { transform: scaleX(1); }
+.nav a.active { color: var(--primary); }
+.nav a.active::after { transform: scaleX(1); box-shadow: 0 0 8px rgba(34, 211, 238, 0.8); }
+.nav .btn { padding: .6rem 1.25rem; }
+.nav .btn::after { display: none; }
+
+.nav-toggle {
+  display: none; background: none; border: 1px solid var(--glass-brd); border-radius: 10px;
+  width: 44px; height: 44px; color: var(--primary); font-size: 1.15rem; cursor: pointer;
+  place-items: center;
+}
+
+/* mobile panel */
+.mobile-panel {
+  position: fixed; top: var(--header-h); right: 1rem; left: 1rem; z-index: 999;
+  background: rgba(12, 28, 49, 0.96);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-brd); border-radius: var(--r);
+  padding: 1.4rem 1.5rem;
+  transform: translateY(-16px); opacity: 0; pointer-events: none;
+  transition: transform .3s ease, opacity .3s ease;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+}
+.mobile-panel.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.mobile-panel a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .8rem .4rem; color: var(--text); font-weight: 500;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.12); border-radius: 8px;
+}
+.mobile-panel a i { color: var(--primary); font-size: .8rem; }
+.mobile-panel a.active { color: var(--primary); }
+.mobile-panel .btn { margin-top: 1rem; width: 100%; border-bottom: none; }
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero {
+  position: relative; overflow: hidden;
+  padding: calc(var(--header-h) + clamp(3.5rem, 8vw, 6rem)) 0 clamp(3.5rem, 7vw, 5.5rem);
+}
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero h1 { margin: 1.1rem 0 1.2rem; letter-spacing: -0.02em; }
+.hero-sub { max-width: 54ch; font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--muted); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.2rem; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 2rem; font-size: .85rem; color: var(--muted); }
+.hero-points span { display: inline-flex; align-items: center; gap: .5rem; }
+.hero-points i { color: var(--success); }
+
+.hero-visual { position: relative; }
+.hero-img-frame {
+  position: relative; border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--glass-brd);
+  box-shadow: 0 30px 70px -30px rgba(34, 211, 238, 0.4);
+  aspect-ratio: 4 / 4.4;
+}
+.hero-img-frame img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.hero-img-frame::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(10, 22, 40, 0.55) 100%),
+              linear-gradient(120deg, rgba(34, 211, 238, 0.12), transparent 45%);
+}
+.hero-badge {
+  position: absolute; bottom: -18px; left: -14px; z-index: 2;
+  display: flex; align-items: center; gap: .7rem;
+  background: rgba(12, 28, 49, 0.95); border: 1px solid var(--glass-brd);
+  border-radius: 12px; padding: .75rem 1.1rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+.hero-badge .pulse-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--success);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+.hero-badge b { font-family: var(--font-head); font-size: .9rem; color: var(--text); }
+.hero-badge small { display: block; font-size: .72rem; color: var(--muted); }
+
+/* ---- stats ---- */
+.stats-band { padding-bottom: clamp(3.5rem, 7vw, 5rem); }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.stat-card { padding: 1.6rem 1.4rem; text-align: center; }
+.stat-num {
+  font-family: var(--font-head); font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 700;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.stat-label { margin-top: .3rem; font-size: .85rem; color: var(--muted); letter-spacing: .04em; }
+
+/* ==========================================================================
+   BENTO / SERVICES GRID
+   ========================================================================== */
+.bento { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.3rem; }
+.svc-card { padding: 1.8rem; display: flex; flex-direction: column; gap: .9rem; }
+.svc-icon {
+  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 1.35rem; color: var(--primary);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(56, 189, 248, 0.08));
+  border: 1px solid var(--glass-brd);
+  box-shadow: inset 0 0 16px rgba(34, 211, 238, 0.15);
+}
+.svc-card h3 a { color: var(--text); }
+.svc-card h3 a:hover { color: var(--primary); }
+.svc-card p { font-size: .93rem; }
+.svc-link {
+  margin-top: auto; display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--font-head); font-weight: 600; font-size: .88rem; color: var(--primary);
+}
+.svc-link i { font-size: .75rem; transition: transform .25s; }
+.svc-link:hover { color: var(--secondary); }
+.svc-link:hover i { transform: translateX(5px); }
+
+/* ==========================================================================
+   PROCESS TIMELINE
+   ========================================================================== */
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; counter-reset: step; }
+.step-card { position: relative; padding: 1.8rem 1.5rem 1.6rem; }
+.step-card::before {
+  counter-increment: step; content: "0" counter(step);
+  font-family: var(--font-head); font-size: 2.4rem; font-weight: 700;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent; opacity: .8;
+  display: block; line-height: 1; margin-bottom: .8rem;
+}
+.step-card h3 { font-size: 1.05rem; margin-bottom: .5rem; }
+.step-card p { font-size: .88rem; }
+.step-card::after {
+  content: ""; position: absolute; top: 2.4rem; right: -1.05rem; width: .8rem; height: 2px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, .5), transparent);
+}
+.step-card:last-child::after { display: none; }
+
+/* ==========================================================================
+   CASE STUDIES
+   ========================================================================== */
+.cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.3rem; }
+.case-card { overflow: hidden; display: flex; flex-direction: column; }
+.case-media { aspect-ratio: 16 / 10; overflow: hidden; position: relative; }
+.case-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.case-card:hover .case-media img { transform: scale(1.06); }
+.case-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(10, 22, 40, 0.75));
+}
+.case-tag {
+  position: absolute; top: .9rem; left: .9rem; z-index: 2;
+  background: rgba(10, 22, 40, 0.8); border: 1px solid var(--glass-brd);
+  color: var(--primary); border-radius: 999px; padding: .28rem .85rem;
+  font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.case-body { padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .55rem; }
+.case-metric {
+  display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-head);
+  font-weight: 700; color: var(--success); font-size: 1rem;
+}
+.case-metric i { font-size: .85rem; }
+.case-body p { font-size: .88rem; }
+
+/* ==========================================================================
+   TESTIMONIALS
+   ========================================================================== */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.3rem; }
+.testi-card { padding: 1.8rem; display: flex; flex-direction: column; gap: 1rem; }
+.quote-mark { font-size: 1.6rem; color: var(--primary); opacity: .7; }
+.testi-card blockquote { font-size: .95rem; color: var(--text); line-height: 1.75; }
+.testi-who { display: flex; align-items: center; gap: .9rem; margin-top: auto; }
+.testi-avatar {
+  width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%; overflow: hidden;
+  border: 1px solid var(--glass-brd);
+}
+.testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.testi-who b { display: block; font-size: .92rem; color: var(--text); font-family: var(--font-head); }
+.testi-who small { color: var(--muted); font-size: .8rem; }
+.stars { color: #fbbf24; font-size: .8rem; letter-spacing: .12em; }
+
+/* ==========================================================================
+   TECH STACK
+   ========================================================================== */
+.stack-wrap { text-align: center; }
+.stack-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.6rem; }
+
+/* ==========================================================================
+   CTA BAND
+   ========================================================================== */
+.cta-band {
+  position: relative; overflow: hidden; text-align: center;
+  padding: clamp(2.8rem, 6vw, 4.2rem) clamp(1.4rem, 5vw, 3rem);
+  border-radius: var(--r); border: 1px solid var(--glass-brd);
+  background:
+    radial-gradient(500px 260px at 20% 0%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(500px 260px at 80% 100%, rgba(56, 189, 248, 0.12), transparent 60%),
+    var(--panel);
+}
+.cta-band h2 { margin-bottom: .9rem; }
+.cta-band p { max-width: 56ch; margin: 0 auto 1.8rem; }
+.cta-band .btn { margin: .35rem; }
+
+/* ==========================================================================
+   PAGE HERO (inner pages)
+   ========================================================================== */
+.page-hero {
+  position: relative; padding: calc(var(--header-h) + clamp(2.8rem, 6vw, 4.5rem)) 0 clamp(2.5rem, 5vw, 3.8rem);
+  background:
+    radial-gradient(700px 300px at 80% 0%, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(500px 300px at 10% 100%, rgba(56, 189, 248, 0.08), transparent 60%);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.12);
+}
+.page-hero h1 { margin: 1rem 0 .9rem; font-size: clamp(1.9rem, 4.2vw, 3rem); }
+.page-hero p { max-width: 62ch; }
+.crumbs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .82rem; color: var(--muted); }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--primary); }
+.crumbs i { font-size: .6rem; color: var(--primary); }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  margin-top: 4rem; border-top: 1px solid rgba(34, 211, 238, 0.16);
+  background: linear-gradient(180deg, rgba(14, 34, 56, 0.5), rgba(10, 22, 40, 0.9));
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+  gap: 2.2rem; padding: clamp(2.5rem, 5vw, 3.6rem) 0 2.2rem;
+}
+.footer h4 { font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); margin-bottom: 1rem; }
+.footer-brand p { font-size: .9rem; margin-top: 1rem; max-width: 34ch; }
+.footer-links li + li { margin-top: .55rem; }
+.footer-links a { color: var(--muted); font-size: .9rem; display: inline-flex; align-items: center; gap: .5rem; }
+.footer-links a i { font-size: .65rem; color: var(--primary); }
+.footer-links a:hover { color: var(--primary); }
+.footer-contact li { display: flex; gap: .8rem; color: var(--muted); font-size: .9rem; margin-bottom: .8rem; align-items: flex-start; }
+.footer-contact i { color: var(--primary); width: 18px; margin-top: .25rem; font-size: .9rem; }
+.footer-contact a { color: var(--muted); }
+.footer-contact a:hover { color: var(--primary); }
+.socials { display: flex; gap: .7rem; margin-top: 1.2rem; }
+.socials a {
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px;
+  color: var(--muted); border: 1px solid var(--glass-brd); background: rgba(34, 211, 238, 0.05);
+  transition: all .25s;
+}
+.socials a:hover { color: var(--primary); border-color: var(--glass-brd-2); box-shadow: 0 0 16px rgba(34, 211, 238, 0.3); transform: translateY(-3px); }
+.footer-bottom {
+  border-top: 1px solid rgba(34, 211, 238, 0.1); padding: 1.3rem 0;
+  display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between;
+  font-size: .82rem; color: var(--muted);
+}
+.footer-bottom .made { color: var(--muted); }
+.footer-bottom .made b { color: var(--primary); font-weight: 600; }
+
+/* ==========================================================================
+   ABOUT PAGE
+   ========================================================================== */
+.mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+.mv-card { padding: 2rem; }
+.mv-card .svc-icon { margin-bottom: 1rem; }
+.mv-card h3 { margin-bottom: .7rem; }
+.mv-card p { font-size: .95rem; }
+
+.journey { position: relative; padding-left: 2rem; }
+.journey::before {
+  content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+  background: linear-gradient(180deg, var(--primary), rgba(34, 211, 238, 0.05));
+}
+.journey li { position: relative; padding: 0 0 1.6rem 1.4rem; }
+.journey li::before {
+  content: ""; position: absolute; left: -2rem; top: .45rem; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--primary);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+.journey-time { font-family: var(--font-head); font-weight: 700; color: var(--primary); font-size: 1rem; letter-spacing: .04em; }
+.journey h3 { font-size: 1.02rem; margin: .2rem 0 .35rem; }
+.journey p { font-size: .88rem; }
+
+.lead-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.3rem; }
+.lead-card { padding: 1.5rem; text-align: center; }
+.lead-photo {
+  width: 92px; height: 92px; margin: 0 auto 1rem; border-radius: 50%; overflow: hidden;
+  border: 1px solid var(--glass-brd-2); box-shadow: 0 0 22px rgba(34, 211, 238, 0.25);
+}
+.lead-photo img { width: 100%; height: 100%; object-fit: cover; }
+.lead-card h3 { font-size: 1.02rem; }
+.lead-card .role { color: var(--primary); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-top: .15rem; }
+.lead-card p { font-size: .85rem; margin-top: .7rem; }
+
+.perks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; }
+.perk { padding: 1.5rem; }
+.perk .svc-icon { width: 44px; height: 44px; font-size: 1.05rem; border-radius: 12px; margin-bottom: .8rem; }
+.perk h3 { font-size: .98rem; margin-bottom: .4rem; }
+.perk p { font-size: .85rem; }
+
+.values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.value-card { padding: 1.6rem; display: flex; gap: 1rem; align-items: flex-start; }
+.value-card i { color: var(--primary); font-size: 1.3rem; margin-top: .2rem; }
+.value-card h3 { font-size: 1rem; margin-bottom: .35rem; }
+.value-card p { font-size: .87rem; }
+
+.dc-strip { position: relative; border-radius: var(--r); overflow: hidden; border: 1px solid var(--glass-brd); }
+.dc-strip img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+.dc-strip figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem 1.3rem;
+  background: linear-gradient(transparent, rgba(10, 22, 40, 0.92));
+  font-size: .85rem; color: var(--text);
+  display: flex; align-items: center; gap: .55rem;
+}
+.dc-strip figcaption i { color: var(--primary); }
+
+/* ==========================================================================
+   SERVICES PAGE
+   ========================================================================== */
+.svc-section { padding: clamp(2.6rem, 5vw, 4rem) 0; border-bottom: 1px solid rgba(34, 211, 238, 0.1); }
+.svc-section:last-of-type { border-bottom: none; }
+.svc-row { display: grid; grid-template-columns: 64px 1fr; gap: 1.4rem; align-items: flex-start; }
+.svc-row .svc-icon { width: 64px; height: 64px; font-size: 1.6rem; border-radius: 16px; }
+.svc-row h2 { font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin-bottom: .7rem; }
+.svc-row > div > p { max-width: 72ch; }
+.svc-detail { display: grid; grid-template-columns: 1.2fr .9fr; gap: 1.6rem; margin-top: 1.6rem; align-items: start; }
+.includes { padding: 1.5rem; }
+.includes h3 { font-size: .95rem; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); margin-bottom: 1rem; }
+.includes li { display: flex; gap: .7rem; align-items: flex-start; font-size: .9rem; color: var(--text); padding: .45rem 0; border-bottom: 1px dashed rgba(34, 211, 238, 0.14); }
+.includes li:last-child { border-bottom: none; }
+.includes i { color: var(--success); font-size: .85rem; margin-top: .3rem; }
+.svc-chips { display: flex; flex-wrap: wrap; gap: .6rem; padding: 1.2rem 0; }
+
+.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; align-items: stretch; }
+.plan { padding: 1.9rem; display: flex; flex-direction: column; position: relative; }
+.plan-name { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.plan-price { font-family: var(--font-head); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; margin: .6rem 0 .2rem; }
+.plan-price small { font-size: .8rem; font-weight: 500; color: var(--muted); }
+.plan-desc { font-size: .85rem; color: var(--muted); margin-bottom: 1.2rem; }
+.plan ul { margin-bottom: 1.5rem; }
+.plan li { display: flex; gap: .6rem; align-items: flex-start; font-size: .87rem; color: var(--text); padding: .38rem 0; }
+.plan li i { color: var(--success); font-size: .8rem; margin-top: .28rem; }
+.plan .btn { margin-top: auto; }
+.plan.popular { border-color: var(--glass-brd-2); box-shadow: 0 0 34px rgba(34, 211, 238, 0.18); }
+.plan-tag {
+  position: absolute; top: -12px; right: 1.2rem;
+  background: var(--grad); color: #06121f; font-family: var(--font-head); font-weight: 700;
+  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: .3rem .85rem; border-radius: 999px;
+}
+
+/* FAQ */
+.faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: .9rem; }
+.faq-item { border-radius: var(--r); overflow: hidden; }
+.faq-q {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: none; border: none; cursor: pointer; text-align: left;
+  padding: 1.1rem 1.3rem; color: var(--text); font-family: var(--font-head);
+  font-size: .98rem; font-weight: 600;
+}
+.faq-q .faq-icon {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  border: 1px solid var(--glass-brd); color: var(--primary); font-size: .85rem;
+  transition: transform .3s ease, background .3s ease;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(34, 211, 238, 0.12); }
+.faq-item.open { border-color: var(--glass-brd-2); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.faq-a-inner { padding: 0 1.3rem 1.2rem; font-size: .9rem; color: var(--muted); border-top: 1px dashed rgba(34, 211, 238, 0.15); margin: 0 0; padding-top: 1rem; }
+
+/* ==========================================================================
+   GALLERY
+   ========================================================================== */
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.gal-item { position: relative; overflow: hidden; cursor: pointer; border-radius: var(--r); }
+.gal-media { aspect-ratio: 4 / 3; overflow: hidden; }
+.gal-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, filter .5s; filter: saturate(.9); }
+.gal-item:hover .gal-media img { transform: scale(1.07); filter: saturate(1.15); }
+.gal-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem .95rem .85rem;
+  background: linear-gradient(transparent, rgba(10, 22, 40, 0.94));
+  font-size: .85rem; color: var(--text); display: flex; align-items: center; gap: .5rem;
+}
+.gal-cap i { color: var(--primary); font-size: .75rem; }
+.gal-item .gal-zoom {
+  position: absolute; top: .8rem; right: .8rem; width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center; background: rgba(10, 22, 40, 0.75); border: 1px solid var(--glass-brd);
+  color: var(--primary); opacity: 0; transform: translateY(6px); transition: all .3s;
+  backdrop-filter: blur(6px);
+}
+.gal-item:hover .gal-zoom { opacity: 1; transform: translateY(0); }
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
+  background: rgba(5, 12, 24, 0.88); backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity .3s ease; padding: 1.5rem;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox figure { max-width: min(920px, 92vw); width: 100%; }
+.lightbox img {
+  width: 100%; max-height: 76vh; object-fit: contain; border-radius: var(--r);
+  border: 1px solid var(--glass-brd-2); box-shadow: 0 30px 90px rgba(34, 211, 238, 0.25);
+}
+.lightbox figcaption { text-align: center; margin-top: 1rem; color: var(--muted); font-size: .9rem; }
+.lb-close {
+  position: absolute; top: 1.2rem; right: 1.4rem; width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(34, 211, 238, 0.1); border: 1px solid var(--glass-brd); color: var(--primary);
+  font-size: 1.15rem; cursor: pointer; display: grid; place-items: center; transition: all .25s;
+}
+.lb-close:hover { background: rgba(34, 211, 238, 0.2); }
+.lb-prev, .lb-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 46px; height: 46px; border-radius: 12px;
+  background: rgba(34, 211, 238, 0.08); border: 1px solid var(--glass-brd); color: var(--primary);
+  font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; transition: all .25s;
+}
+.lb-prev { left: 1.2rem; } .lb-next { right: 1.2rem; }
+.lb-prev:hover, .lb-next:hover, .lb-close:hover { box-shadow: 0 0 20px rgba(34, 211, 238, 0.35); }
+
+/* ==========================================================================
+   CONTACT
+   ========================================================================== */
+.contact-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.6rem; align-items: start; }
+.form-card { padding: clamp(1.5rem, 3vw, 2.2rem); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.field { margin-bottom: 1.1rem; }
+.field label { display: block; font-size: .85rem; font-weight: 600; color: var(--text); margin-bottom: .45rem; }
+.field label span { color: var(--primary); }
+.field input, .field select, .field textarea {
+  width: 100%; background: rgba(10, 22, 40, 0.6); color: var(--text);
+  border: 1px solid rgba(34, 211, 238, 0.2); border-radius: 10px;
+  padding: .8rem 1rem; font-family: var(--font-body); font-size: .93rem;
+  transition: border-color .25s, box-shadow .25s;
+}
+.field select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--primary) 50%), linear-gradient(135deg, var(--primary) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
+.field select option { background: var(--panel); color: var(--text); }
+.field textarea { resize: vertical; min-height: 130px; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+}
+.field .err { display: none; font-size: .78rem; color: var(--danger); margin-top: .35rem; }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: rgba(248, 113, 113, 0.6); }
+.field.invalid .err { display: block; }
+.field.valid input, .field.valid select, .field.valid textarea { border-color: rgba(52, 211, 153, 0.5); }
+
+.form-success {
+  display: none; align-items: flex-start; gap: .8rem;
+  background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--success); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+  font-size: .9rem;
+}
+.form-success.show { display: flex; }
+.form-success i { font-size: 1.1rem; margin-top: .15rem; }
+.form-note { font-size: .78rem; color: var(--muted); margin-top: 1rem; }
+
+.side-card { padding: 1.6rem; margin-bottom: 1.3rem; }
+.side-card h3 { font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem; }
+.side-card h3 i { color: var(--primary); }
+.side-card ul li { display: flex; gap: .8rem; align-items: flex-start; color: var(--muted); font-size: .9rem; padding: .5rem 0; }
+.side-card ul i { color: var(--primary); width: 18px; margin-top: .3rem; }
+.side-card a { color: var(--muted); }
+.side-card a:hover { color: var(--primary); }
+.map-frame { overflow: hidden; border-radius: var(--r); border: 1px solid var(--glass-brd); }
+.map-frame iframe { width: 100%; height: 260px; border: 0; display: block; filter: grayscale(.6) invert(.92) hue-rotate(180deg) saturate(.7) contrast(.95); }
+
+/* ==========================================================================
+   BACK TO TOP + REVEAL
+   ========================================================================== */
+.to-top {
+  position: fixed; right: 1.3rem; bottom: 1.3rem; z-index: 1500;
+  width: 46px; height: 46px; border-radius: 12px; cursor: pointer;
+  background: rgba(12, 28, 49, 0.9); border: 1px solid var(--glass-brd); color: var(--primary);
+  backdrop-filter: blur(10px); font-size: 1rem; display: grid; place-items: center;
+  opacity: 0; pointer-events: none; transform: translateY(10px);
+  transition: opacity .3s, transform .3s, box-shadow .3s;
+}
+.to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.to-top:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.4); border-color: var(--glass-brd-2); }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transition: none; opacity: 1; transform: none; }
+  .hero-badge .pulse-dot { animation: none; }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 560px; margin: 0 auto; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .step-card::after { display: none; }
+  .plans-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .svc-detail { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .nav-toggle { display: grid; }
+  .mv-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .lb-prev { left: .5rem; } .lb-next { right: .5rem; }
+}
+@media (max-width: 560px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+  .stat-card { padding: 1.2rem .9rem; }
+  .process-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .hero-ctas .btn { flex: 1 1 auto; }
+  .journey { padding-left: 1.6rem; }
+  .svc-row { grid-template-columns: 1fr; }
+  .svc-row .svc-icon { width: 54px; height: 54px; }
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+/* ==== no-JS guard (added by QA) ==== */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.js .reveal{opacity:0!important;transform:translateY(26px)!important;transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible,.js .reveal.is-visible{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-contact:checked ~ #page-contact,
+#sfp-gallery:checked ~ #page-gallery,
+#sfp-services:checked ~ #page-services { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target),
+#sf-body:has(.sf-page:target) #page-services:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<input type="radio" name="sfp" id="sfp-services" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label> · <label class="sf-lw" for="sfp-services">Services</label></nav></noscript>
+<header class="header">
+  <div class="container header-inner">
+    <label class="sf-lw" for="sfp-home"><a class="logo" href="#page-home" aria-label="NexaTech Solutions home">
+      <span class="logo-mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+      <span class="logo-word">Nexa<span>Tech</span><small>SOLUTIONS</small></span>
+    </a></label>
+    <nav class="nav" aria-label="Primary">
+      <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+      <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+      <label class="sf-lw" for="sfp-services"><a href="#page-services">Services</a></label>
+      <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote</a></label>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<div class="mobile-panel" id="mobile-panel">
+  <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about">About <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-services"><a href="#page-services">Services <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote</a></label>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker">Bengaluru · Est. 2014</span>
+      <h1>We Engineer <span class="grad-text">Digital Growth</span></h1>
+      <p class="hero-sub">From startups in HSR Layout to enterprises across 12 countries, NexaTech designs, builds and scales software that moves the needle — web platforms, mobile apps, cloud infrastructure and applied AI, all under one roof.</p>
+      <div class="hero-ctas">
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Start Your Project</a></label>
+        <label class="sf-lw" for="sfp-services"><a href="#page-services" class="btn btn-ghost">Explore Services <i class="fa-solid fa-arrow-right"></i></a></label>
+      </div>
+      <div class="hero-points">
+        <span><i class="fa-solid fa-circle-check"></i> ISO 27001 certified</span>
+        <span><i class="fa-solid fa-circle-check"></i> Agile pods, 2-week sprints</span>
+        <span><i class="fa-solid fa-circle-check"></i> NDA on request</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-img-frame">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7bbc5fabf88a.jpg" alt="NexaTech engineering team collaborating at the HSR Layout office in Bengaluru" loading="eager" width="600" height="660" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </div>
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span><b>80+ engineers</b><small>building right now</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats-band" aria-label="Company statistics">
+  <div class="container stats-grid">
+    <div class="glass stat-card reveal"><div class="stat-num" data-count="150" data-suffix="+">150</div><div class="stat-label">Projects Delivered</div></div>
+    <div class="glass stat-card reveal"><div class="stat-num" data-count="80" data-suffix="+">80</div><div class="stat-label">Engineers</div></div>
+    <div class="glass stat-card reveal"><div class="stat-num" data-count="12">12</div><div class="stat-label">Countries Served</div></div>
+    <div class="glass stat-card reveal"><div class="stat-num" data-count="98" data-suffix="%">98</div><div class="stat-label">Client Retention</div></div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE DO ============ -->
+<section class="section" id="what-we-do">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">What We Do</span>
+      <h2>Six practices, <span class="grad-text">one engineering culture</span></h2>
+      <p>Every practice is staffed with senior leads and a delivery pod — so your project never waits on a generalist.</p>
+    </div>
+    <div class="bento">
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+        <h3><label class="sf-lw" for="sfp-services"><a href="#page-services">Web Development</a></label></h3>
+        <p>High-performance websites, customer portals and SaaS front-ends built on modern JavaScript, with Lighthouse-first engineering baked in.</p>
+        <label class="sf-lw" for="sfp-services"><a class="svc-link" href="#page-services">Learn more <i class="fa-solid fa-arrow-right"></i></a></label>
+      </article>
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+        <h3><label class="sf-lw" for="sfp-services"><a href="#page-services">Mobile Apps</a></label></h3>
+        <p>Native-quality iOS and Android apps in Flutter and React Native, from MVP to store-featured products with a million downloads.</p>
+        <label class="sf-lw" for="sfp-services"><a class="svc-link" href="#page-services">Learn more <i class="fa-solid fa-arrow-right"></i></a></label>
+      </article>
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+        <h3><label class="sf-lw" for="sfp-services"><a href="#page-services">Cloud & DevOps</a></label></h3>
+        <p>AWS and GCP architecture, Kubernetes orchestration, CI/CD pipelines and zero-downtime migrations monitored 24×7.</p>
+        <label class="sf-lw" for="sfp-services"><a class="svc-link" href="#page-services">Learn more <i class="fa-solid fa-arrow-right"></i></a></label>
+      </article>
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+        <h3><label class="sf-lw" for="sfp-services"><a href="#page-services">Cybersecurity</a></label></h3>
+        <p>Security audits, VAPT, ISO 27001 readiness and secure SDLC practices that keep regulated fintech and healthtech products compliant.</p>
+        <label class="sf-lw" for="sfp-services"><a class="svc-link" href="#page-services">Learn more <i class="fa-solid fa-arrow-right"></i></a></label>
+      </article>
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+        <h3><label class="sf-lw" for="sfp-services"><a href="#page-services">AI & ML Solutions</a></label></h3>
+        <p>LLM copilots, recommendation engines and computer-vision pipelines shipped on TensorFlow with measurable ROI, not demos.</p>
+        <label class="sf-lw" for="sfp-services"><a class="svc-link" href="#page-services">Learn more <i class="fa-solid fa-arrow-right"></i></a></label>
+      </article>
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
+        <h3><label class="sf-lw" for="sfp-services"><a href="#page-services">UI/UX Design</a></label></h3>
+        <p>Research-driven product design — design systems, prototypes and usability testing that turn flows into conversions.</p>
+        <label class="sf-lw" for="sfp-services"><a class="svc-link" href="#page-services">Learn more <i class="fa-solid fa-arrow-right"></i></a></label>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">How We Work</span>
+      <h2>Discovery → Design → Build → <span class="grad-text">Scale</span></h2>
+      <p>A transparent four-step delivery model. You see demos every two weeks and own the repo from day one.</p>
+    </div>
+    <div class="process-grid">
+      <div class="glass step-card reveal">
+        <h3>Discovery</h3>
+        <p>Workshops to map user journeys, technical constraints and success metrics. You get a scoped roadmap with a fixed estimate band.</p>
+      </div>
+      <div class="glass step-card reveal">
+        <h3>Design</h3>
+        <p>Wireframes evolve into a clickable design system. Architecture diagrams and a working PoC de-risk the build before a line of production code.</p>
+      </div>
+      <div class="glass step-card reveal">
+        <h3>Build</h3>
+        <p>Two-week agile sprints with demos, automated tests and staging environments. Your product manager gets a live burndown, not a status deck.</p>
+      </div>
+      <div class="glass step-card reveal">
+        <h3>Scale</h3>
+        <p>Load testing, observability dashboards and 24×7 runbooks. We stay on as your product grows — or hand over a documented, owned codebase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="section" id="case-studies">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Case Studies</span>
+      <h2>Outcomes, <span class="grad-text">not just output</span></h2>
+      <p>A snapshot of recent engagements across commerce, fintech and logistics.</p>
+    </div>
+    <div class="cases-grid">
+      <article class="glass case-card reveal">
+        <div class="case-media">
+          <span class="case-tag">D2C Commerce</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/77b8eca8f5f5.jpg" alt="E-commerce checkout flow design session at NexaTech" loading="lazy" width="420" height="262" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="case-body">
+          <span class="case-metric"><i class="fa-solid fa-gauge-high"></i> 37% faster checkout</span>
+          <p>Rebuilt a D2C brand's storefront headlessly and cut the checkout to three taps — conversion followed the speed.</p>
+        </div>
+      </article>
+      <article class="glass case-card reveal">
+        <div class="case-media">
+          <span class="case-tag">Fintech</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/177cf495e06d.jpg" alt="Data center racks hosting the fintech platform migrated by NexaTech" loading="lazy" width="420" height="262" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="case-body">
+          <span class="case-metric"><i class="fa-solid fa-server"></i> 99.99% uptime migration</span>
+          <p>Shifted a payments platform to multi-region Kubernetes with zero customer-visible downtime across the cutover window.</p>
+        </div>
+      </article>
+      <article class="glass case-card reveal">
+        <div class="case-media">
+          <span class="case-tag">Logistics</span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d282a5a14e8f.jpg" alt="Product team reviewing the logistics app that crossed one million downloads" loading="lazy" width="420" height="262" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="case-body">
+          <span class="case-metric"><i class="fa-solid fa-star"></i> 4.7★ app · 1M downloads</span>
+          <p>Driver and shipper apps in Flutter with offline-first tracking — now a million installs and a 4.7-star store rating.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH STACK ============ -->
+<section class="section" id="stack">
+  <div class="container stack-wrap reveal">
+    <span class="kicker">Our Toolkit</span>
+    <h2>The stack we <span class="grad-text">run in production</span></h2>
+    <div class="stack-grid">
+      <span class="chip"><i class="fa-brands fa-aws" aria-hidden="true"></i> AWS</span>
+      <span class="chip"><i class="fa-brands fa-google" aria-hidden="true"></i> GCP</span>
+      <span class="chip"><i class="fa-solid fa-dharmachakra" aria-hidden="true"></i> Kubernetes</span>
+      <span class="chip"><i class="fa-brands fa-react" aria-hidden="true"></i> React</span>
+      <span class="chip"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Flutter</span>
+      <span class="chip"><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</span>
+      <span class="chip"><i class="fa-brands fa-python" aria-hidden="true"></i> Python</span>
+      <span class="chip"><i class="fa-solid fa-brain" aria-hidden="true"></i> TensorFlow</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Client Voices</span>
+      <h2>What CTOs say <span class="grad-text">after launch day</span></h2>
+    </div>
+    <div class="testi-grid">
+      <article class="glass testi-card reveal">
+        <span class="quote-mark"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>
+        <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+        <blockquote>"NexaTech rebuilt our checkout in eight weeks and the numbers moved in week one. What impressed me most was the honesty — they pushed back on features we didn't need."</blockquote>
+        <div class="testi-who">
+          <span class="testi-avatar"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e2452bad5de0.jpg" alt="Portrait of Ananya Rao, CTO at a Bengaluru D2C brand" loading="lazy" width="46" height="46" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></span>
+          <span><b>Ananya Rao</b><small>CTO, UrbanKart (D2C)</small></span>
+        </div>
+      </article>
+      <article class="glass testi-card reveal">
+        <span class="quote-mark"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>
+        <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+        <blockquote>"A fintech migration with zero downtime sounded impossible. Their cloud team rehearsed the cutover three times and regulators never got a single page from us."</blockquote>
+        <div class="testi-who">
+          <span class="testi-avatar"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6ba1b5a1105f.jpg" alt="Portrait of Rohit Menon, CTO at Finpay" loading="lazy" width="46" height="46" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></span>
+          <span><b>Rohit Menon</b><small>CTO, Finpay</small></span>
+        </div>
+      </article>
+      <article class="glass testi-card reveal">
+        <span class="quote-mark"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>
+        <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+        <blockquote>"One million downloads in fourteen months. The pod shipped every sprint like clockwork and treated our app like their own product, not a ticket queue."</blockquote>
+        <div class="testi-who">
+          <span class="testi-avatar"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1196c32dbe87.jpg" alt="Portrait of Priya Sharma, VP Product at FreightLoop Logistics" loading="lazy" width="46" height="46" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></span>
+          <span><b>Priya Sharma</b><small>VP Product, FreightLoop Logistics</small></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" aria-label="Get started">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Ready to engineer your <span class="grad-text">next stage of growth?</span></h2>
+      <p>Tell us where you're stuck — a legacy platform, a launch deadline or a scaling wall. We'll reply with an honest assessment within one business day.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Get a Quote</a></label>
+      <label class="sf-lw" for="sfp-about"><a href="#page-about" class="btn btn-ghost">Meet the Team</a></label>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-about">
+<div class="mobile-panel">
+  <label class="sf-lw" for="sfp-home"><a href="#page-home">Home <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about" class="active">About <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-services"><a href="#page-services">Services <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote</a></label>
+</div>
+
+<main>
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label><i class="fa-solid fa-chevron-right"></i><span>About</span></nav>
+    <span class="kicker">Since 2014 · HSR Layout, Bengaluru</span>
+    <h1>Engineers first. <span class="grad-text">Company second.</span></h1>
+    <p>NexaTech began as three engineers in a shared office above a HSR Layout bakery. A decade later we're 80+ engineers serving clients in 12 countries — and the rule hasn't changed: craft over shortcuts, always.</p>
+  </div>
+</section>
+
+<!-- ============ MISSION / VISION ============ -->
+<section class="section" id="mission" style="padding-top:clamp(2.5rem,5vw,4rem)">
+  <div class="container">
+    <div class="mv-grid">
+      <article class="glass mv-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+        <h3>Our Mission</h3>
+        <p>To make world-class software engineering accessible to ambitious teams everywhere — pairing startup speed with enterprise discipline, so a two-founder company in Bengaluru gets the same engineering rigour as a listed enterprise in Singapore.</p>
+      </article>
+      <article class="glass mv-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
+        <h3>Our Vision</h3>
+        <p>To be the most trusted engineering partner to emerge from India's startup ecosystem — the firm CTOs recommend to their successors, known for honest estimates, secure code and products that scale past their first million users.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats-band" aria-label="Company statistics">
+  <div class="container stats-grid">
+    <div class="glass stat-card reveal"><div class="stat-num" data-count="10" data-suffix="+">10</div><div class="stat-label">Years in Business</div></div>
+    <div class="glass stat-card reveal"><div class="stat-num" data-count="80" data-suffix="+">80</div><div class="stat-label">Engineers</div></div>
+    <div class="glass stat-card reveal"><div class="stat-num" data-count="150" data-suffix="+">150</div><div class="stat-label">Projects Delivered</div></div>
+    <div class="glass stat-card reveal"><div class="stat-num" data-count="98" data-suffix="%">98</div><div class="stat-label">Client Retention</div></div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="section" id="journey">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">The Journey</span>
+      <h2>From garage desks to <span class="grad-text">global deliveries</span></h2>
+      <p>Ten years, four turning points.</p>
+    </div>
+    <div class="reveal">
+    <ol class="journey glass" style="padding:2rem 2.2rem">
+      <li>
+        <span class="journey-time">2014</span>
+        <h3>Founded in HSR Layout</h3>
+        <p>Three engineers, one borrowed desk and a first contract: an inventory dashboard for a local retailer. We've been in HSR ever since.</p>
+      </li>
+      <li>
+        <span class="journey-time">2017</span>
+        <h3>50 people, first enterprise clients</h3>
+        <p>Word of mouth carried us into fintech and healthtech. We crossed 50 people, moved to our own floor on 27th Main and formalised the pod model we still run.</p>
+      </li>
+      <li>
+        <span class="journey-time">2020</span>
+        <h3>ISO 27001 certification</h3>
+        <p>Remote-first before it was normal. We doubled down on security — ISO 27001 certification and a full VAPT practice, at a time when every client suddenly cared about both.</p>
+      </li>
+      <li>
+        <span class="journey-time">2024</span>
+        <h3>80+ engineers, 12 countries</h3>
+        <p>Applied AI practice launched, dedicated cloud ops team running 24×7, and a client base spanning 12 countries — most of it still referral, which is how we like it.</p>
+      </li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEADERSHIP ============ -->
+<section class="section" id="leadership">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Leadership</span>
+      <h2>The people accountable <span class="grad-text">for your outcome</span></h2>
+      <p>Every engagement is sponsored by one of these four. You'll know them by name, not by ticket.</p>
+    </div>
+    <div class="lead-grid">
+      <article class="glass lead-card reveal">
+        <div class="lead-photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e2452bad5de0.jpg" alt="Portrait of Ananya Rao, Co-founder and CEO of NexaTech Solutions" loading="lazy" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+        <h3>Ananya Rao</h3>
+        <div class="role">Co-founder & CEO</div>
+        <p>Ex-fintech PM turned founder. Owns client success and still joins every kickoff workshop personally.</p>
+      </article>
+      <article class="glass lead-card reveal">
+        <div class="lead-photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6ba1b5a1105f.jpg" alt="Portrait of Rohit Menon, Co-founder and CTO of NexaTech Solutions" loading="lazy" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+        <h3>Rohit Menon</h3>
+        <div class="role">Co-founder & CTO</div>
+        <p>Architect of our cloud and security practices. Signs off on every production cutover plan we ship.</p>
+      </article>
+      <article class="glass lead-card reveal">
+        <div class="lead-photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1196c32dbe87.jpg" alt="Portrait of Priya Sharma, VP of Engineering at NexaTech Solutions" loading="lazy" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+        <h3>Priya Sharma</h3>
+        <div class="role">VP, Engineering</div>
+        <p>Runs the pod model and our engineering standards — test coverage, review culture and release discipline.</p>
+      </article>
+      <article class="glass lead-card reveal">
+        <div class="lead-photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e4d91cf75ed2.jpg" alt="Portrait of Arjun Iyer, Head of AI and Design at NexaTech Solutions" loading="lazy" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+        <h3>Arjun Iyer</h3>
+        <div class="role">Head of AI & Design</div>
+        <p>Leads the applied AI practice and the design studio, making sure models and interfaces ship as one product.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CULTURE / PERKS ============ -->
+<section class="section" id="culture">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Life at NexaTech</span>
+      <h2>Perks that keep <span class="grad-text">senior engineers here</span></h2>
+    </div>
+    <div class="perks-grid">
+      <article class="glass perk reveal">
+        <span class="svc-icon"><i class="fa-solid fa-house-laptop" aria-hidden="true"></i></span>
+        <h3>Remote-First</h3>
+        <p>Work from anywhere in India with quarterly onsites in Bengaluru — half our pods haven't met a commute since 2020.</p>
+      </article>
+      <article class="glass perk reveal">
+        <span class="svc-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+        <h3>Hack Days</h3>
+        <p>Every quarter, 48 hours to build anything. Two internal tools we now sell as products started as hack-day demos.</p>
+      </article>
+      <article class="glass perk reveal">
+        <span class="svc-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+        <h3>Certification Budget</h3>
+        <p>₹75,000 a year per engineer for AWS, GCP and security certs — paid study leave included, exam retakes too.</p>
+      </article>
+      <article class="glass perk reveal">
+        <span class="svc-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+        <h3>Health & Recharge</h3>
+        <p>Family floater insurance and a mandatory two-week full-off vacation each year — laptops stay in the drawer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES ============ -->
+<section class="section" id="values">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Values</span>
+      <h2>Four rules we <span class="grad-text">actually enforce</span></h2>
+    </div>
+    <div class="values-grid">
+      <article class="glass value-card reveal">
+        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+        <div><h3>Honest estimates</h3><p>We quote ranges with assumptions attached — never a number designed to win the deal.</p></div>
+      </article>
+      <article class="glass value-card reveal">
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+        <div><h3>Own your code</h3><p>Repos live in your organisation from day one. Leave whenever you want, with everything.</p></div>
+      </article>
+      <article class="glass value-card reveal">
+        <i class="fa-solid fa-comments" aria-hidden="true"></i>
+        <div><h3>No black boxes</h3><p>Weekly demos, shared boards, direct access to the engineers building your product.</p></div>
+      </article>
+      <article class="glass value-card reveal">
+        <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+        <div><h3>Build to last</h3><p>Documentation and handover are deliverables, not favours. Every launch has an exit plan.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATACENTER STRIP ============ -->
+<section class="section" id="infrastructure" style="padding-top:0">
+  <div class="container">
+    <figure class="dc-strip reveal">
+      <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/177cf495e06d.jpg" alt="Tier-III partner data center in Mumbai with rows of server racks and cyan safety lighting" loading="lazy" width="1180" height="506" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      <figcaption><i class="fa-solid fa-server"></i> Tier-III partner DC, Mumbai — where the platforms we build stay up 99.99%.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" style="padding-top:2rem" aria-label="Contact prompt">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Want to build with a team like this?</h2>
+      <p>Whether you're hiring a pod or joining one — the door on 27th Main is open.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Get a Quote</a></label>
+      <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="btn btn-ghost">See the Office</a></label>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-contact">
+<div class="mobile-panel">
+  <label class="sf-lw" for="sfp-home"><a href="#page-home">Home <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about">About <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-services"><a href="#page-services">Services <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="active">Contact <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote</a></label>
+</div>
+
+<main>
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label><i class="fa-solid fa-chevron-right"></i><span>Contact</span></nav>
+    <span class="kicker">Response within 1 business day · NDA on request</span>
+    <h1>Let's talk about <span class="grad-text">your build</span></h1>
+    <p>Share a few lines about your project and we'll reply with an honest read on scope, approach and indicative pricing — no sales choreography, straight to an engineer-led assessment.</p>
+  </div>
+</section>
+
+<!-- ============ SPLIT ============ -->
+<section class="section" style="padding-top:clamp(2rem,4vw,3rem)" id="contact-form-section">
+  <div class="container contact-grid">
+    <!-- form -->
+    <div class="glass form-card reveal">
+      <div class="form-success" role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span>Thanks! Our solutions team replies within one business day.</span>
+      </div>
+      <form data-validate novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full name <span>*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Ananya Rao">
+            <span class="err">Please enter your full name.</span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com">
+            <span class="err">Enter a valid email like you@company.com.</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98860 34455">
+            <span class="err">Phone must be a 10-digit Indian mobile number.</span>
+          </div>
+          <div class="field">
+            <label for="service">Service needed <span>*</span></label>
+            <select id="service" name="service">
+              <option value="" selected disabled>Select a service…</option>
+              <option value="web">Web Development</option>
+              <option value="mobile">Mobile Apps</option>
+              <option value="cloud">Cloud & DevOps</option>
+              <option value="security">Cybersecurity</option>
+              <option value="ai-ml">AI & ML Solutions</option>
+              <option value="ui-ux">UI/UX Design</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="err">Please pick a service.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="budget">Project budget</label>
+          <select id="budget" name="budget">
+            <option value="" selected disabled>Select a range…</option>
+            <option value="lt-1l">Under ₹1 Lakh</option>
+            <option value="1-5l">₹1 – 5 Lakhs</option>
+            <option value="5-20l">₹5 – 20 Lakhs</option>
+            <option value="gt-20l">₹20 Lakhs +</option>
+          </select>
+          <span class="err"></span>
+        </div>
+        <div class="field">
+          <label for="message">Project details <span>*</span></label>
+          <textarea id="message" name="message" placeholder="What are you building, what's the timeline, and what does success look like? (min. 20 characters)"></textarea>
+          <span class="err">Tell us a bit more — at least 20 characters.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        <p class="form-note"><i class="fa-solid fa-lock" style="color:var(--primary)"></i> Email or phone — one is enough for us to reply. Your details stay with NexaTech only.</p>
+      </form>
+    </div>
+
+    <!-- side -->
+    <div class="reveal">
+      <div class="glass side-card">
+        <h3><i class="fa-solid fa-location-dot"></i> Headquarters</h3>
+        <ul>
+          <li><i class="fa-solid fa-building"></i><span><b style="color:var(--text)">91, 27th Main</b>, HSR Layout,<br>Bengaluru 560102, Karnataka</span></li>
+          <li><i class="fa-solid fa-clock"></i><span>Mon–Fri · 9:30–18:30 IST<br>Sat by appointment</span></li>
+        </ul>
+      </div>
+      <div class="glass side-card">
+        <h3><i class="fa-solid fa-headset"></i> Direct lines</h3>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i><span><a href="tel:+919886034455">+91 98860 34455</a></span></li>
+          <li><i class="fa-solid fa-envelope"></i><span><a href="mailto:hello@nexatech.io">hello@nexatech.io</a></span></li>
+          <li><i class="fa-solid fa-shield-halved"></i><span>NDA on request, before any detail is shared</span></li>
+          <li><i class="fa-solid fa-bolt"></i><span><b style="color:var(--success)">Response within 1 business day</b> — guaranteed, not aspirational</span></li>
+        </ul>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps?q=HSR+Layout+Bengaluru&output=embed" title="Map showing NexaTech Solutions location in HSR Layout, Bengaluru" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" style="padding-top:1rem" aria-label="Alternate contact prompt">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Prefer to skip the form?</h2>
+      <p>Call between 9:30 and 18:30 IST, Monday to Friday — you'll reach a solutions engineer, not a switchboard. Or walk in to 27th Main; the coffee corner is on the right.</p>
+      <a href="tel:+919886034455" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call +91 98860 34455</a>
+      <a href="mailto:hello@nexatech.io" class="btn btn-ghost"><i class="fa-solid fa-envelope"></i> Email Us</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-gallery">
+<div class="mobile-panel">
+  <label class="sf-lw" for="sfp-home"><a href="#page-home">Home <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about">About <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-services"><a href="#page-services">Services <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="active">Gallery <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote</a></label>
+</div>
+
+<main>
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label><i class="fa-solid fa-chevron-right"></i><span>Gallery</span></nav>
+    <span class="kicker">Inside NexaTech</span>
+    <h1>Where the <span class="grad-text">work happens</span></h1>
+    <p>Ten frames from our HSR Layout office, the cloud ops war room and the Tier-III partner data center behind our 99.99% uptime record. Click any photo for a closer look.</p>
+  </div>
+</section>
+
+<!-- ============ GRID ============ -->
+<section class="section" style="padding-top:clamp(2rem,4vw,3rem)" aria-label="Photo gallery">
+  <div class="container">
+    <div class="gal-grid">
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: Sprint review, HSR office">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7bbc5fabf88a.jpg" alt="Engineering team gathered around a screen during a sprint review in the HSR office" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-cube"></i> Sprint review, HSR office</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: Cloud ops war room">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/177cf495e06d.jpg" alt="Cloud operations war room with monitoring dashboards and server status walls" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-cloud"></i> Cloud ops war room</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: Design sprint in progress">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/77b8eca8f5f5.jpg" alt="Designers mapping user flows on a glass wall during a design sprint" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-pen-ruler"></i> Design sprint in progress</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: Late-night release, war room">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/92da8c8c0047.jpg" alt="Engineers monitoring a production release during a late-night deployment window" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-moon"></i> Late-night release, war room</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: Pair programming session">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d282a5a14e8f.jpg" alt="Two engineers pair programming at a shared desk with code on screen" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-code"></i> Pair programming session</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: Tier-III partner DC, Mumbai">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2622f8209d8b.jpg" alt="Rows of illuminated server racks inside the Tier-III partner data center in Mumbai" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-server"></i> Tier-III partner DC, Mumbai</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: Hack day demos">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/78c0587e3266.jpg" alt="Team presenting hack day prototypes to colleagues in the office common area" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-lightbulb"></i> Hack day demos</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: The 27th Main coffee corner">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/20b71a149dcd.jpg" alt="Engineers chatting over coffee in the office lounge on 27th Main" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-mug-hot"></i> The 27th Main coffee corner</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: AI lab, model review">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7787285995cf.jpg" alt="Data scientist reviewing model evaluation charts on large monitors in the AI lab" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-brain"></i> AI lab, model review</figcaption>
+      </figure>
+      <figure class="glass gal-item reveal" tabindex="0" role="button" aria-label="Open photo: Network core, partner DC">
+        <div class="gal-media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/42ab6caebe87.jpg" alt="Cabling and network core equipment inside the partner data center" loading="lazy" width="420" height="315" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <span class="gal-zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gal-cap"><i class="fa-solid fa-network-wired"></i> Network core, partner DC</figcaption>
+      </figure>
+    </div>
+
+    <div class="glass cta-band reveal" style="margin-top:2.5rem">
+      <h2>Want to see it in person?</h2>
+      <p>We host client visits and candidate interviews at 91, 27th Main, HSR Layout. Careers and collaborations both start the same way — one email.</p>
+      <p style="margin-bottom:0;font-size:1rem"><i class="fa-solid fa-envelope" style="color:var(--primary)"></i> Careers: <a href="mailto:hello@nexatech.io">hello@nexatech.io</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-close" aria-label="Close photo viewer"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+  <button class="lb-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+  <figure>
+    <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7bbc5fabf88a.jpg" alt="Gallery photo enlarged view" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2322d3ee'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2322d3ee'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2322d3ee'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2322d3ee'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2322d3ee'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+    <figcaption>Sprint review, HSR office</figcaption>
+  </figure>
+</div>
+
+<!-- ============ FOOTER ============ -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-services">
+<div class="mobile-panel">
+  <label class="sf-lw" for="sfp-home"><a href="#page-home">Home <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-about"><a href="#page-about">About <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-services"><a href="#page-services" class="active">Services <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact <i class="fa-solid fa-chevron-right"></i></a></label>
+  <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote</a></label>
+</div>
+
+<main>
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label><i class="fa-solid fa-chevron-right"></i><span>Services</span></nav>
+    <span class="kicker">Six practices · 150+ deliveries</span>
+    <h1>Services built to <span class="grad-text">compound</span></h1>
+    <p>Every practice below runs as a senior-led pod: one accountable lead, one backlog, one demo every two weeks. Jump to a practice, then check how we engage and what it costs.</p>
+    <div class="stack-grid" style="justify-content:flex-start;margin-top:1.6rem">
+      <a class="chip" href="#web-development"><i class="fa-solid fa-code"></i> Web</a>
+      <a class="chip" href="#mobile-apps"><i class="fa-solid fa-mobile-screen-button"></i> Mobile</a>
+      <a class="chip" href="#cloud-devops"><i class="fa-solid fa-cloud"></i> Cloud</a>
+      <a class="chip" href="#cybersecurity"><i class="fa-solid fa-shield-halved"></i> Security</a>
+      <a class="chip" href="#ai-ml"><i class="fa-solid fa-brain"></i> AI/ML</a>
+      <a class="chip" href="#ui-ux"><i class="fa-solid fa-pen-ruler"></i> UI/UX</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. WEB DEVELOPMENT ============ -->
+<section class="svc-section" id="web-development">
+  <div class="container svc-row reveal">
+    <span class="svc-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+    <div>
+      <h2>Web Development</h2>
+      <p>We build websites, customer portals and SaaS front-ends that load in under a second and stay maintainable after handover. Our front-end teams work React-first with server-side rendering where it earns its keep, and every build ships with accessibility checks and Lighthouse budgets enforced in CI.</p>
+      <div class="svc-detail">
+        <div class="glass includes">
+          <h3>What's included</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-check"></i> Discovery workshop, sitemap and technical SEO baseline</li>
+            <li><i class="fa-solid fa-circle-check"></i> Responsive, accessible UI (WCAG 2.1 AA) with Lighthouse budget gates</li>
+            <li><i class="fa-solid fa-circle-check"></i> CMS or headless setup — your team edits without a developer</li>
+            <li><i class="fa-solid fa-circle-check"></i> API layer and third-party integrations (payments, CRM, analytics)</li>
+            <li><i class="fa-solid fa-circle-check"></i> Staging pipeline, UAT support and post-launch monitoring</li>
+          </ul>
+        </div>
+        <div class="glass includes">
+          <h3>Typical stack</h3>
+          <div class="svc-chips">
+            <span class="chip"><i class="fa-brands fa-react"></i> React</span>
+            <span class="chip"><i class="fa-brands fa-node-js"></i> Node.js</span>
+            <span class="chip"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="chip"><i class="fa-brands fa-js"></i> TypeScript</span>
+            <span class="chip"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. MOBILE APPS ============ -->
+<section class="svc-section" id="mobile-apps">
+  <div class="container svc-row reveal">
+    <span class="svc-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+    <div>
+      <h2>Mobile Apps</h2>
+      <p>One codebase, both stores, native feel. Our Flutter and React Native teams have shipped apps that crossed a million downloads — offline-first architectures, push notifications that respect battery life, and release management so store review never surprises you.</p>
+      <div class="svc-detail">
+        <div class="glass includes">
+          <h3>What's included</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-check"></i> Product discovery with app store market research</li>
+            <li><i class="fa-solid fa-circle-check"></i> Flutter / React Native build for iOS and Android from one codebase</li>
+            <li><i class="fa-solid fa-circle-check"></i> Offline-first data layer with conflict-safe sync</li>
+            <li><i class="fa-solid fa-circle-check"></i> Push notifications, deep links and analytics instrumentation</li>
+            <li><i class="fa-solid fa-circle-check"></i> Play Store / App Store submission, phased rollout and crash monitoring</li>
+          </ul>
+        </div>
+        <div class="glass includes">
+          <h3>Typical stack</h3>
+          <div class="svc-chips">
+            <span class="chip"><i class="fa-solid fa-mobile-screen"></i> Flutter</span>
+            <span class="chip"><i class="fa-brands fa-react"></i> React Native</span>
+            <span class="chip"><i class="fa-brands fa-node-js"></i> Node.js</span>
+            <span class="chip"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+            <span class="chip"><i class="fa-solid fa-bolt"></i> Firebase</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CLOUD & DEVOPS ============ -->
+<section class="svc-section" id="cloud-devops">
+  <div class="container svc-row reveal">
+    <span class="svc-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+    <div>
+      <h2>Cloud & DevOps</h2>
+      <p>AWS and GCP architecture with Kubernetes orchestration and infrastructure as code — versioned, reviewable, reversible. Our cloud ops team runs a 24×7 rotation from the war room you'll see in our gallery, and our migration record includes a fintech cutover with 99.99% availability maintained throughout.</p>
+      <div class="svc-detail">
+        <div class="glass includes">
+          <h3>What's included</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-check"></i> Cloud architecture review and cost-optimised target design</li>
+            <li><i class="fa-solid fa-circle-check"></i> Terraform infrastructure-as-code with peer-reviewed changes</li>
+            <li><i class="fa-solid fa-circle-check"></i> CI/CD pipelines with automated tests and blue-green deploys</li>
+            <li><i class="fa-solid fa-circle-check"></i> Kubernetes setup, autoscaling and managed observability (logs, traces, alerts)</li>
+            <li><i class="fa-solid fa-circle-check"></i> Zero-downtime migration runbooks and 24×7 on-call support</li>
+          </ul>
+        </div>
+        <div class="glass includes">
+          <h3>Typical stack</h3>
+          <div class="svc-chips">
+            <span class="chip"><i class="fa-brands fa-aws"></i> AWS</span>
+            <span class="chip"><i class="fa-brands fa-google"></i> GCP</span>
+            <span class="chip"><i class="fa-solid fa-dharmachakra"></i> Kubernetes</span>
+            <span class="chip"><i class="fa-solid fa-code-branch"></i> Terraform</span>
+            <span class="chip"><i class="fa-solid fa-diagram-project"></i> GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CYBERSECURITY ============ -->
+<section class="svc-section" id="cybersecurity">
+  <div class="container svc-row reveal">
+    <span class="svc-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+    <div>
+      <h2>Cybersecurity</h2>
+      <p>Security that survives audits and attackers. Being ISO 27001 certified ourselves, we know what a certification actually requires — our VAPT and secure-SDLC engagements leave regulated fintech and healthtech clients both compliant and genuinely harder to breach.</p>
+      <div class="svc-detail">
+        <div class="glass includes">
+          <h3>What's included</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-check"></i> Application & infrastructure penetration testing (VAPT) with CVSS-scored findings</li>
+            <li><i class="fa-solid fa-circle-check"></i> OWASP top-10 remediation and secure code review</li>
+            <li><i class="fa-solid fa-circle-check"></i> ISO 27001 / SOC 2 readiness gap assessment and remediation roadmap</li>
+            <li><i class="fa-solid fa-circle-check"></i> Secrets management, IAM hardening and compliance-grade logging</li>
+            <li><i class="fa-solid fa-circle-check"></i> Incident response runbook plus tabletop exercise with your team</li>
+          </ul>
+        </div>
+        <div class="glass includes">
+          <h3>Typical stack</h3>
+          <div class="svc-chips">
+            <span class="chip"><i class="fa-solid fa-user-shield"></i> Burp Suite</span>
+            <span class="chip"><i class="fa-solid fa-network-wired"></i> Nessus</span>
+            <span class="chip"><i class="fa-solid fa-key"></i> Vault</span>
+            <span class="chip"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="chip"><i class="fa-solid fa-file-shield"></i> ISO 27001</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. AI & ML ============ -->
+<section class="svc-section" id="ai-ml">
+  <div class="container svc-row reveal">
+    <span class="svc-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+    <div>
+      <h2>AI & ML Solutions</h2>
+      <p>Applied AI that pays for itself. We ship LLM copilots wired to your real data with guardrails, recommendation engines measured against uplift, and computer-vision pipelines that run at the edge — each with an evaluation harness so accuracy claims survive production.</p>
+      <div class="svc-detail">
+        <div class="glass includes">
+          <h3>What's included</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-check"></i> Feasibility sprint: data audit, ROI model and a working proof of concept</li>
+            <li><i class="fa-solid fa-circle-check"></i> LLM copilots with RAG over your documents, guardrails and eval harness</li>
+            <li><i class="fa-solid fa-circle-check"></i> Recommendation and churn models with A/B-measured uplift</li>
+            <li><i class="fa-solid fa-circle-check"></i> Computer-vision pipelines deployed on cloud or edge hardware</li>
+            <li><i class="fa-solid fa-circle-check"></i> MLOps: versioned datasets, model registry, drift monitoring and retraining</li>
+          </ul>
+        </div>
+        <div class="glass includes">
+          <h3>Typical stack</h3>
+          <div class="svc-chips">
+            <span class="chip"><i class="fa-solid fa-brain"></i> TensorFlow</span>
+            <span class="chip"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="chip"><i class="fa-solid fa-language"></i> PyTorch</span>
+            <span class="chip"><i class="fa-brands fa-aws"></i> AWS</span>
+            <span class="chip"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. UI/UX ============ -->
+<section class="svc-section" id="ui-ux">
+  <div class="container svc-row reveal">
+    <span class="svc-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
+    <div>
+      <h2>UI/UX Design</h2>
+      <p>Design that converts because it starts with evidence. Our studio pairs user research with rapid prototyping and hands engineering a tokenised design system — so what ships looks like the mockup, and the next feature doesn't need a redesign to match.</p>
+      <div class="svc-detail">
+        <div class="glass includes">
+          <h3>What's included</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-check"></i> User research: stakeholder interviews, personas and journey mapping</li>
+            <li><i class="fa-solid fa-circle-check"></i> Wireframes and high-fidelity clickable prototypes in Figma</li>
+            <li><i class="fa-solid fa-circle-check"></i> Usability testing with real users and iteration on findings</li>
+            <li><i class="fa-solid fa-circle-check"></i> Tokenised design system: colour, type, components, dark mode</li>
+            <li><i class="fa-solid fa-circle-check"></i> Accessibility pass (WCAG 2.1 AA) and developer handover docs</li>
+          </ul>
+        </div>
+        <div class="glass includes">
+          <h3>Typical stack</h3>
+          <div class="svc-chips">
+            <span class="chip"><i class="fa-solid fa-pen-ruler"></i> Figma</span>
+            <span class="chip"><i class="fa-solid fa-circle-half-stroke"></i> Design Tokens</span>
+            <span class="chip"><i class="fa-solid fa-users-viewfinder"></i> Maze</span>
+            <span class="chip"><i class="fa-solid fa-chart-simple"></i> Hotjar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENGAGEMENT MODELS ============ -->
+<section class="section" id="engagement">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Engagement Models</span>
+      <h2>Three ways to <span class="grad-text">work with us</span></h2>
+      <p>Pick the model that fits your roadmap — you can switch between them as scope changes.</p>
+    </div>
+    <div class="bento">
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+        <h3>Dedicated Team</h3>
+        <p>A full pod — lead, engineers, QA and a part-time designer — working exclusively on your product, sprint cadence and demos included. Best for products in active growth.</p>
+      </article>
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+        <h3>Fixed Scope</h3>
+        <p>A defined outcome with a locked estimate and timeline, milestone reviews and a warranty period. Best for launches, rebuilds and compliance-driven projects.</p>
+      </article>
+      <article class="glass svc-card reveal">
+        <span class="svc-icon"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span>
+        <h3>Staff Augmentation</h3>
+        <p>Vetted engineers embedded in your team and tools within two weeks, managed on your side. Best when speed matters more than process change.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing" style="padding-top:1rem">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Pricing</span>
+      <h2>Transparent plans, <span class="grad-text">no hidden hours</span></h2>
+      <p>Indicative pricing to plan against — every project gets a formal quote after discovery.</p>
+    </div>
+    <div class="plans-grid">
+      <article class="glass plan reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">₹24,999 <small>one-time</small></div>
+        <p class="plan-desc">A fast, professional landing presence for new businesses.</p>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> 5-section responsive website on modern stack</li>
+          <li><i class="fa-solid fa-circle-check"></i> Contact form with spam protection</li>
+          <li><i class="fa-solid fa-circle-check"></i> Technical SEO & Lighthouse 90+ targets</li>
+          <li><i class="fa-solid fa-circle-check"></i> 2 content update rounds</li>
+          <li><i class="fa-solid fa-circle-check"></i> 30 days post-launch support</li>
+        </ul>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-ghost">Start Small</a></label>
+      </article>
+      <article class="glass plan popular reveal">
+        <span class="plan-tag">Popular</span>
+        <div class="plan-name">Growth</div>
+        <div class="plan-price">₹59,999 <small>/ month</small></div>
+        <p class="plan-desc">A full product team shipping every sprint of your roadmap.</p>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> Dedicated 4-person pod + lead</li>
+          <li><i class="fa-solid fa-circle-check"></i> Unlimited sprint requests, one backlog</li>
+          <li><i class="fa-solid fa-circle-check"></i> Design + QA included every cycle</li>
+          <li><i class="fa-solid fa-circle-check"></i> Cloud hosting & DevOps pipeline managed</li>
+          <li><i class="fa-solid fa-circle-check"></i> Monthly roadmap & metrics review</li>
+        </ul>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Scale Up</a></label>
+      </article>
+      <article class="glass plan reveal">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom <small>per engagement</small></div>
+        <p class="plan-desc">Multi-pod programmes with compliance and 24×7 operations.</p>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> Multiple pods across practices</li>
+          <li><i class="fa-solid fa-circle-check"></i> ISO 27001 / SOC 2 aligned delivery</li>
+          <li><i class="fa-solid fa-circle-check"></i> Dedicated SRE & 24×7 on-call rotations</li>
+          <li><i class="fa-solid fa-circle-check"></i> Security reviews & VAPT cycles</li>
+          <li><i class="fa-solid fa-circle-check"></i> Named executive sponsor</li>
+        </ul>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-ghost">Talk to Sales</a></label>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="padding-top:1rem">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>Questions we get <span class="grad-text">before kickoff</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="glass faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1">
+          <span>What are typical project timelines?</span>
+          <span class="faq-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+        </button>
+        <div class="faq-a" id="faq-a1">
+          <div class="faq-a-inner">A landing site ships in 3–4 weeks, a mobile MVP in 8–12 weeks, and cloud migrations run 6–10 weeks depending on estate size. After discovery you get a milestone-level plan with dates you can hold us to — most fixed-scope projects we run land within the original window.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">
+          <span>Will you sign an NDA before we share details?</span>
+          <span class="faq-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+        </button>
+        <div class="faq-a" id="faq-a2">
+          <div class="faq-a-inner">Yes, as standard practice. We countersign your NDA or provide our mutual one on request — before any workshop, code access or document exchange. Engineers with repository access also sign individual confidentiality commitments.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">
+          <span>What does post-launch support look like?</span>
+          <span class="faq-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+        </button>
+        <div class="faq-a" id="faq-a3">
+          <div class="faq-a-inner">Every launch includes a 30–90 day warranty window for defect fixes at no charge. After that, a named engineer stays on your channel, monitoring runs 24×7, and we hold a quarterly review of incidents, performance and roadmap. You keep full access to runbooks and dashboards.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4">
+          <span>How do maintenance costs work after launch?</span>
+          <span class="faq-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+        </button>
+        <div class="faq-a" id="faq-a4">
+          <div class="faq-a-inner">Infrastructure bills (AWS/GCP, domains, third-party licences) are paid by you directly — we help optimise them. Our maintenance retainer starts at ₹18,000/month per product and covers patching, dependency upgrades, backups and a monthly health report; hours beyond the retainer are billed transparently at pre-agreed rates.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5">
+          <span>Do you choose our tech stack, or do we?</span>
+          <span class="faq-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+        </button>
+        <div class="faq-a" id="faq-a5">
+          <div class="faq-a-inner">Your call, informed by our recommendation. In discovery we score candidate stacks against your team's skills, hiring market, scale needs and hosting costs, and document the trade-offs. If you already run a stack we'll happily extend it — we've joined plenty of teams on their existing choices.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" style="padding-top:2rem" aria-label="Contact prompt">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Not sure which service you need?</h2>
+      <p>Describe the problem in plain words — we'll tell you which practice fits and what it would roughly cost, within one business day.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Get a Quote</a></label>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <label class="sf-lw" for="sfp-home"><a class="logo" href="#page-home" aria-label="NexaTech Solutions home">
+          <span class="logo-mark"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+          <span class="logo-word">Nexa<span>Tech</span><small>SOLUTIONS</small></span>
+        </a></label>
+        <p>Software & IT services from HSR Layout, Bengaluru. Since 2014 we've helped startups and enterprises ship web, mobile, cloud and AI products across 12 countries.</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com" aria-label="NexaTech on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.x.com" aria-label="NexaTech on X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://github.com" aria-label="NexaTech on GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.instagram.com" aria-label="NexaTech on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><label class="sf-lw" for="sfp-services"><a href="#page-services"><i class="fa-solid fa-chevron-right"></i> Web Development</a></label></li>
+          <li><label class="sf-lw" for="sfp-services"><a href="#page-services"><i class="fa-solid fa-chevron-right"></i> Mobile Apps</a></label></li>
+          <li><label class="sf-lw" for="sfp-services"><a href="#page-services"><i class="fa-solid fa-chevron-right"></i> Cloud & DevOps</a></label></li>
+          <li><label class="sf-lw" for="sfp-services"><a href="#page-services"><i class="fa-solid fa-chevron-right"></i> Cybersecurity</a></label></li>
+          <li><label class="sf-lw" for="sfp-services"><a href="#page-services"><i class="fa-solid fa-chevron-right"></i> AI & ML Solutions</a></label></li>
+          <li><label class="sf-lw" for="sfp-services"><a href="#page-services"><i class="fa-solid fa-chevron-right"></i> UI/UX Design</a></label></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><label class="sf-lw" for="sfp-about"><a href="#page-about"><i class="fa-solid fa-chevron-right"></i> About Us</a></label></li>
+          <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery"><i class="fa-solid fa-chevron-right"></i> Gallery</a></label></li>
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-chevron-right"></i> Case Studies</a></label></li>
+          <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact"><i class="fa-solid fa-chevron-right"></i> Contact</a></label></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i><span>91, 27th Main, HSR Layout,<br>Bengaluru 560102</span></li>
+          <li><i class="fa-solid fa-phone"></i><a href="tel:+919886034455">+91 98860 34455</a></li>
+          <li><i class="fa-solid fa-envelope"></i><a href="mailto:hello@nexatech.io">hello@nexatech.io</a></li>
+          <li><i class="fa-solid fa-clock"></i><span>Mon–Fri · 9:30–18:30 IST</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> NexaTech Solutions Pvt Ltd. All rights reserved.</span>
+      <span class="made">Engineered in <b>HSR Layout, Bengaluru</b></span>
+    </div>
+  </div>
+</footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>document.body.classList.remove("no-js")</script>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+/* NexaTech Solutions — main.js
+   nav · header scroll · reveal · counters · FAQ · form validation · back-to-top · lightbox */
+(function () {
+  try{document.documentElement.classList.add('js')}catch(e){}
+
+  "use strict";
+
+  /* ---------- year ---------- */
+  document.querySelectorAll("#year").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- mobile nav ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var panel = document.querySelector(".mobile-panel");
+  if (toggle && panel) {
+    toggle.addEventListener("click", function () {
+      var open = panel.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    panel.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        panel.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.contains(e.target) && !toggle.contains(e.target)) {
+        panel.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      }
+    });
+  }
+
+  /* ---------- header scroll intensify ---------- */
+  var header = document.querySelector(".header");
+  function onScroll() {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 40);
+    if (toTop) toTop.classList.toggle("show", window.scrollY > 500);
+  }
+  var toTop = document.querySelector(".to-top");
+
+  /* ---------- back to top ---------- */
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- smooth scroll for in-page anchors ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href");
+      if (id.length > 1) {
+        var t = document.querySelector(id);
+        if (t) {
+          e.preventDefault();
+          t.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  });
+
+  /* ---------- reveal on scroll (staggered) ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var siblings = Array.prototype.slice.call(
+            entry.target.parentElement.querySelectorAll(":scope > .reveal")
+          );
+          var idx = Math.max(0, siblings.indexOf(entry.target));
+          entry.target.style.transitionDelay = Math.min(idx * 90, 450) + "ms";
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ---------- counters ---------- */
+  var counters = document.querySelectorAll("[data-count]");
+  function runCounter(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    var decimals = target % 1 !== 0 ? 1 : 0;
+    var start = null, dur = 1600;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      el.textContent = (decimals ? val.toFixed(1) : Math.round(val)) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = (decimals ? target.toFixed(1) : target) + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window && counters.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(function (el) {
+      el.textContent = el.getAttribute("data-count") + (el.getAttribute("data-suffix") || "");
+    });
+  }
+
+  /* ---------- FAQ accordion (one open at a time) ---------- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
+  faqItems.forEach(function (item) {
+    var btn = item.querySelector(".faq-q");
+    var ans = item.querySelector(".faq-a");
+    if (!btn || !ans) return;
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () {
+      var isOpen = item.classList.contains("open");
+      faqItems.forEach(function (other) {
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.maxHeight = null;
+        var b = other.querySelector(".faq-q");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        ans.style.maxHeight = ans.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- contact form validation ---------- */
+  var form = document.querySelector("[data-validate]");
+  if (form) {
+    var success = form.querySelector(".form-success");
+    function fieldWrap(el) { return el.closest(".field"); }
+    function setErr(el, msg) {
+      var w = fieldWrap(el);
+      w.classList.add("invalid"); w.classList.remove("valid");
+      var e = w.querySelector(".err");
+      if (e && msg) e.textContent = msg;
+    }
+    function setOk(el) {
+      var w = fieldWrap(el);
+      w.classList.remove("invalid"); w.classList.add("valid");
+    }
+    function validateInput(el) {
+      var v = (el.value || "").trim();
+      var name = el.name;
+      if (name === "name") {
+        if (v.length < 2) { setErr(el, "Please enter your full name."); return false; }
+        setOk(el); return true;
+      }
+      if (name === "email") {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { setErr(el, "Enter a valid email like you@company.com."); return false; }
+        setOk(el); return true;
+      }
+      if (name === "phone") {
+        if (v === "") { setOk(el); return true; } /* optional if email provided */
+        var digits = v.replace(/\D/g, "");
+        if (digits.length === 12 && digits.indexOf("91") === 0) digits = digits.slice(2);
+        if (digits.length !== 10 || !/^[6-9]/.test(digits)) {
+          setErr(el, "Phone must be a 10-digit Indian mobile number.");
+          return false;
+        }
+        setOk(el); return true;
+      }
+      if (name === "service") {
+        if (!v) { setErr(el, "Please pick a service."); return false; }
+        setOk(el); return true;
+      }
+      if (name === "budget") {
+        setOk(el); return true; /* optional */
+      }
+      if (name === "message") {
+        if (v.length < 20) { setErr(el, "Tell us a bit more — at least 20 characters."); return false; }
+        setOk(el); return true;
+      }
+      return true;
+    }
+    var inputs = form.querySelectorAll("input, select, textarea");
+    inputs.forEach(function (el) {
+      el.addEventListener("blur", function () { if (el.name !== "budget") validateInput(el); });
+      el.addEventListener("input", function () {
+        var w = fieldWrap(el);
+        if (w && w.classList.contains("invalid")) validateInput(el);
+      });
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true, firstBad = null;
+      /* email OR phone rule: at least one must be filled and valid */
+      var emailEl = form.querySelector('[name="email"]');
+      var phoneEl = form.querySelector('[name="phone"]');
+      var emailFilled = emailEl && emailEl.value.trim() !== "";
+      var phoneFilled = phoneEl && phoneEl.value.trim() !== "";
+      inputs.forEach(function (el) {
+        if (el.name === "email" || el.name === "phone") return;
+        if (!validateInput(el)) { ok = false; if (!firstBad) firstBad = el; }
+      });
+      if (emailFilled || phoneFilled) {
+        if (emailFilled && !validateInput(emailEl)) { ok = false; if (!firstBad) firstBad = emailEl; }
+        if (phoneFilled && !validateInput(phoneEl)) { ok = false; if (!firstBad) firstBad = phoneEl; }
+      } else {
+        ok = false; firstBad = emailEl;
+        setErr(emailEl, "Provide a 10-digit phone number or a valid email so we can reply.");
+      }
+      if (!ok) {
+        if (firstBad) firstBad.focus();
+        return;
+      }
+      if (success) success.classList.add("show");
+      form.reset();
+      inputs.forEach(function (el) {
+        var w = fieldWrap(el);
+        if (w) w.classList.remove("valid", "invalid");
+      });
+      window.setTimeout(function () { if (success) success.classList.remove("show"); }, 9000);
+    });
+  }
+
+  /* ---------- gallery lightbox ---------- */
+  var lightbox = document.querySelector(".lightbox");
+  var galItems = Array.prototype.slice.call(document.querySelectorAll(".gal-item"));
+  if (lightbox && galItems.length) {
+    var lbImg = lightbox.querySelector("img");
+    var lbCap = lightbox.querySelector("figcaption");
+    var current = 0;
+    function show(i) {
+      current = (i + galItems.length) % galItems.length;
+      var item = galItems[current];
+      var img = item.querySelector("img");
+      var cap = item.querySelector(".gal-cap");
+      if (lbImg && img) { lbImg.src = img.getAttribute("src"); lbImg.alt = img.alt || ""; }
+      if (lbCap && cap) lbCap.textContent = cap.textContent.trim();
+    }
+    function openLb(i) {
+      show(i);
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLb() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+    galItems.forEach(function (item, i) {
+      item.addEventListener("click", function () { openLb(i); });
+      item.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(i); }
+      });
+    });
+    var closeBtn = lightbox.querySelector(".lb-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    var prevBtn = lightbox.querySelector(".lb-prev");
+    var nextBtn = lightbox.querySelector(".lb-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(current - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(current + 1); });
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLb();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLb();
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>

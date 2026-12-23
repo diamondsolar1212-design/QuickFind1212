@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratnavali Jewels | Timeless Elegance, Crafted in Jaipur — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* ==========================================================================
+   Ratnavali Jewels — Luxury dark-gold design system
+   Fonts: Playfair Display (headings) · Jost (body)
+   ========================================================================== */
+
+:root {
+  --bg: #141210;
+  --panel: #1b1815;
+  --border: #2c2823;
+  --ivory: #f5efe0;
+  --muted: #a89f8d;
+  --gold: #d4af37;
+  --gold-h: #e6c96a;
+  --gold-dim: rgba(212, 175, 55, 0.35);
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Jost", Arial, sans-serif;
+  --header-h: 76px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--gold); text-decoration: none; transition: color 0.3s ease; }
+a:hover { color: var(--gold-h); }
+
+section[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+
+.container { width: min(1160px, 92%); margin: 0 auto; }
+
+/* ---------- Typography ---------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ivory);
+  line-height: 1.25;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+
+.kicker {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.kicker::before { content: "✦ "; color: var(--gold-dim); }
+
+.section { padding: clamp(56px, 8vw, 104px) 0; }
+
+.section-head { text-align: center; max-width: 640px; margin: 0 auto clamp(36px, 5vw, 60px); }
+.section-head p { color: var(--muted); margin-top: 12px; }
+
+.gold { color: var(--gold); }
+.serif-italic { font-family: var(--serif); font-style: italic; }
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--gold);
+  margin: clamp(28px, 4vw, 44px) 0;
+}
+.ornament::before, .ornament::after {
+  content: "";
+  height: 1px;
+  width: min(120px, 30%);
+  background: linear-gradient(to right, transparent, var(--gold-dim));
+}
+.ornament::after { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+
+.lead { color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.1rem); }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 15px 34px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.btn-outline { color: var(--gold); background: transparent; }
+.btn-outline:hover { background: var(--gold); color: #141210; box-shadow: 0 8px 28px rgba(212, 175, 55, 0.3); }
+
+.btn-gold { color: #141210; background: var(--gold); }
+.btn-gold:hover { background: var(--gold-h); border-color: var(--gold-h); box-shadow: 0 8px 28px rgba(212, 175, 55, 0.35); }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(20, 18, 16, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s ease;
+}
+.site-header.scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
+
+.header-inner {
+  width: min(1240px, 94%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: var(--header-h);
+}
+
+.brand { display: flex; flex-direction: column; line-height: 1.3; }
+.brand-name {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ivory);
+}
+.brand-sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
+.nav a {
+  position: relative;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 2px;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav a:hover, .nav a.active { color: var(--gold); }
+.nav a.active::after, .nav a:hover::after { transform: scaleX(1); }
+
+.header-cta {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 10px 20px;
+  white-space: nowrap;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--gold);
+  font-size: 1.05rem;
+  width: 44px;
+  height: 40px;
+  cursor: pointer;
+}
+
+/* ---------- Mobile nav ---------- */
+
+@media (max-width: 767px) {
+  .nav, .header-cta { display: none; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: min(300px, 84vw);
+  height: 100vh;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  padding: 84px 30px 30px;
+  z-index: 1500;
+  transition: right 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mobile-nav.open { right: 0; }
+.mobile-nav a {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-nav a.active, .mobile-nav a:hover { color: var(--gold); }
+.mobile-nav-close {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1400;
+}
+.nav-backdrop.show { opacity: 1; pointer-events: auto; }
+
+/* ---------- Reveal animations ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+.d5 { transition-delay: 0.5s; }
+
+/* ---------- Cards (shared) ---------- */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold-dim);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--gold-dim);
+}
+
+.card-img { aspect-ratio: 4 / 3; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.card:hover .card-img img { transform: scale(1.06); }
+
+.card-body { padding: clamp(18px, 2.4vw, 26px); }
+
+.card-tagline { color: var(--muted); font-size: 0.9rem; margin: 8px 0 16px; }
+
+.view-link {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.view-link:hover { color: var(--gold-h); }
+
+/* ---------- HERO (home) ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9fc10185405f.png") center / cover no-repeat;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(20, 18, 16, 0.94) 18%, rgba(20, 18, 16, 0.72) 55%, rgba(20, 18, 16, 0.45));
+}
+.hero-content { position: relative; width: min(1160px, 92%); margin: 0 auto; padding: 110px 0 90px; }
+.hero h1 { max-width: 14ch; margin-bottom: 22px; }
+.hero-sub { max-width: 52ch; color: #cfc6b2; margin-bottom: 38px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* ---------- Trust strip ---------- */
+
+.trust-strip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.trust-inner {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  padding: 30px 0;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.trust-item i { color: var(--gold); font-size: 1.1rem; }
+
+/* ---------- Craft steps ---------- */
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+.step { border-top: 1px solid var(--border); padding-top: 22px; }
+.step-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 2.6rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.step h3 { margin: 12px 0 8px; font-size: 1.2rem; }
+.step p { color: var(--muted); font-size: 0.92rem; }
+
+/* ---------- Gemstone guide ---------- */
+
+.gem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.gem-card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 22px 20px;
+  border-radius: 8px;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.gem-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-dim);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+.gem-name { font-family: var(--serif); font-size: 1.25rem; color: var(--ivory); }
+.gem-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 6px 0 12px;
+}
+.gem-benefit { color: var(--muted); font-size: 0.88rem; }
+
+/* ---------- Testimonials ---------- */
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+}
+.testi-card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: clamp(22px, 3vw, 32px);
+}
+.stars { color: var(--gold); letter-spacing: 4px; margin-bottom: 14px; font-size: 0.85rem; }
+.testi-quote { font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.6; margin-bottom: 18px; }
+.testi-who { font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.testi-who strong { color: var(--gold); font-weight: 500; }
+
+/* ---------- CTA band ---------- */
+
+.cta-band {
+  border-top: 1px solid var(--gold-dim);
+  border-bottom: 1px solid var(--gold-dim);
+  background:
+    radial-gradient(ellipse at top, rgba(212, 175, 55, 0.08), transparent 65%),
+    var(--panel);
+  text-align: center;
+  padding: clamp(56px, 8vw, 88px) 0;
+}
+.cta-band h2 { margin-bottom: 14px; }
+.cta-band p { color: var(--muted); margin-bottom: 30px; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: #100e0c;
+  padding-top: clamp(48px, 6vw, 72px);
+}
+.footer-grid {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  padding-bottom: clamp(36px, 5vw, 56px);
+}
+.footer-title {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  margin-bottom: 18px;
+}
+.footer-col p, .footer-col li { color: var(--muted); font-size: 0.88rem; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { color: var(--muted); }
+.footer-col a:hover { color: var(--gold); }
+.footer-brand { font-family: var(--serif); font-size: 1.3rem; letter-spacing: 0.16em; color: var(--ivory); }
+.footer-sep { color: var(--gold); margin: 0 6px; font-size: 0.7rem; }
+
+.socials { display: flex; gap: 14px; margin-top: 16px; }
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--gold);
+  transition: all 0.3s ease;
+}
+.socials a:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.1); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* ---------- Page hero (inner pages) ---------- */
+
+.page-hero {
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at top left, rgba(212, 175, 55, 0.07), transparent 55%),
+    var(--panel);
+  text-align: center;
+  padding: clamp(64px, 9vw, 110px) 0 clamp(40px, 6vw, 64px);
+}
+.page-hero .lead { max-width: 60ch; margin: 14px auto 0; }
+
+/* ---------- Stats / counters ---------- */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(18px, 3vw, 30px);
+  text-align: center;
+}
+.stat { border: 1px solid var(--border); background: var(--panel); border-radius: 8px; padding: 30px 18px; }
+.stat-num { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); color: var(--gold); line-height: 1.1; }
+.stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* ---------- Values / team / certs (about) ---------- */
+
+.value-card { text-align: center; }
+.value-card .card-body { text-align: center; }
+.value-icon { font-size: 1.4rem; color: var(--gold); }
+.value-card h3 { margin: 12px 0 6px; }
+.value-card p { color: var(--muted); font-size: 0.9rem; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+  text-align: center;
+}
+.avatar {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-dim);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar span {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+.team-role {
+  font-size: 0.66rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 6px 0 8px;
+}
+.team-card p { color: var(--muted); font-size: 0.88rem; }
+
+.cert-list { list-style: none; display: grid; gap: 14px; max-width: 720px; margin: 0 auto; }
+.cert-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 20px 22px;
+}
+.cert-item i { color: var(--gold); font-size: 1.2rem; margin-top: 4px; }
+.cert-item h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.cert-item p { color: var(--muted); font-size: 0.88rem; }
+
+.pull-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  line-height: 1.55;
+  color: var(--ivory);
+  text-align: center;
+  max-width: 34ch;
+  margin: 0 auto;
+  position: relative;
+  padding: 0 20px;
+}
+.pull-quote::before { content: "✦"; display: block; color: var(--gold); font-size: 1rem; margin-bottom: 16px; font-style: normal; }
+.pull-cite {
+  margin-top: 18px;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.strip-item {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.strip-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, opacity 0.6s ease; }
+.strip-item:hover img { transform: scale(1.06); opacity: 0.75; }
+.strip-cap {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14px 16px;
+  background: linear-gradient(transparent, rgba(20, 18, 16, 0.88));
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+/* ---------- Collection ---------- */
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: clamp(30px, 4vw, 48px); }
+.filter-btn {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.filter-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
+.filter-btn.active { color: #141210; background: var(--gold); border-color: var(--gold); }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
+.product-card { position: relative; display: flex; flex-direction: column; }
+.product-card.hide { display: none; }
+.product-card .card-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #141210;
+  background: var(--gold);
+  border-radius: 3px;
+  padding: 5px 10px;
+}
+.cat-tag { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+.product-name { font-family: var(--serif); font-size: 1.25rem; }
+.product-spec { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.06em; }
+.price { font-family: var(--serif); font-size: 1.3rem; color: var(--gold); margin-top: 4px; }
+.enquire-link { margin-top: auto; padding-top: 14px; font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; }
+
+.footnote {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  margin-top: clamp(30px, 4vw, 44px);
+}
+
+/* ---------- Gallery / masonry ---------- */
+
+.masonry { columns: 3; column-gap: clamp(14px, 2vw, 22px); }
+.m-item { break-inside: avoid; margin-bottom: clamp(14px, 2vw, 22px); position: relative; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+.m-item img { width: 100%; object-fit: cover; transition: transform 0.6s ease, opacity 0.6s ease; }
+.m-item:hover img { transform: scale(1.05); opacity: 0.8; }
+.m-cap {
+  padding: 12px 16px;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+.gallery-follow { text-align: center; margin-top: clamp(28px, 4vw, 44px); color: var(--muted); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.gallery-follow a { color: var(--gold); }
+
+@media (max-width: 900px) { .masonry { columns: 2; } }
+@media (max-width: 560px) { .masonry { columns: 1; } }
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 9, 8, 0.94);
+  padding: clamp(16px, 4vw, 48px);
+}
+.lightbox.open { display: flex; }
+.lb-figure { max-width: min(860px, 92vw); text-align: center; }
+.lb-img { max-width: 100%; max-height: 74vh; object-fit: contain; border: 1px solid var(--gold-dim); border-radius: 6px; margin: 0 auto; }
+.lb-caption { margin-top: 14px; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.lb-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(27, 24, 21, 0.85);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.lb-btn:hover { background: var(--gold); color: #141210; }
+.lb-prev { left: clamp(10px, 3vw, 40px); }
+.lb-next { right: clamp(10px, 3vw, 40px); }
+.lb-close {
+  position: absolute;
+  top: clamp(14px, 3vw, 30px);
+  right: clamp(14px, 3vw, 30px);
+  background: none;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.lb-close:hover { background: var(--gold); color: #141210; }
+
+/* ---------- Contact ---------- */
+
+.contact-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+@media (max-width: 860px) { .contact-split { grid-template-columns: 1fr; } }
+
+.contact-form {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: clamp(24px, 3.4vw, 40px);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+.field { margin-bottom: 20px; display: flex; flex-direction: column; }
+.field label {
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.field input, .field select, .field textarea {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--ivory);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+.field select option { background: var(--bg); }
+
+.error-msg { display: none; color: #e08a8a; font-size: 0.74rem; letter-spacing: 0.06em; margin-top: 6px; }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #b05454; }
+.field.invalid .error-msg { display: block; }
+
+.success-msg {
+  display: none;
+  margin-top: 18px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--gold-h);
+  padding: 16px 20px;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+.success-msg.show { display: block; }
+
+.side-panel { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 30px); }
+
+.boutique {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 22px 24px;
+}
+.boutique h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.boutique-flag {
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #141210;
+  background: var(--gold);
+  border-radius: 3px;
+  padding: 3px 8px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.boutique ul { list-style: none; margin-top: 10px; }
+.boutique li { color: var(--muted); font-size: 0.86rem; margin-bottom: 6px; display: flex; gap: 10px; align-items: baseline; }
+.boutique li i { color: var(--gold); width: 16px; flex: none; }
+
+.consult-note {
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.09), transparent 60%),
+    var(--panel);
+  padding: 26px 28px;
+}
+.consult-note h3 { color: var(--gold); font-size: 1.2rem; }
+.consult-note ul { list-style: none; margin: 14px 0; }
+.consult-note li { color: var(--muted); font-size: 0.86rem; margin-bottom: 8px; }
+.consult-note .price { font-size: 1.45rem; }
+
+.map-frame { border: 1px solid var(--gold-dim); border-radius: 8px; overflow: hidden; }
+.map-frame iframe { display: block; width: 100%; height: 320px; border: 0; filter: grayscale(0.4) contrast(1.05); }
+
+/* ---------- Back to top ---------- */
+
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1200;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(27, 24, 21, 0.9);
+  color: var(--gold);
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all 0.35s ease;
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { background: var(--gold); color: #141210; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .hero { min-height: 92vh; }
+  .hero-ctas .btn { width: 100%; text-align: center; }
+  .lb-btn { width: 40px; height: 40px; }
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+/* ==== no-JS guard (added by QA) ==== */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.js .reveal{opacity:0!important;transform:translateY(26px)!important;transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible,.js .reveal.is-visible{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-collection:checked ~ #page-collection,
+#sfp-contact:checked ~ #page-contact,
+#sfp-gallery:checked ~ #page-gallery { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-collection:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-collection" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-collection">Collection</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label></nav></noscript>
+<header class="site-header">
+    <div class="header-inner">
+      <label class="sf-lw" for="sfp-home"><a class="brand" href="#page-home" aria-label="Ratnavali Jewels home">
+        <span class="brand-name">RATNAVALI</span>
+        <span class="brand-sub">JEWELS · JOHARI BAZAAR</span>
+      </a></label>
+      <nav class="nav" aria-label="Primary">
+        <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+        <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+        <label class="sf-lw" for="sfp-collection"><a href="#page-collection">Collection</a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+      </nav>
+      <a class="header-cta" href="tel:+919829045678">+91 98290 45678</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<!-- ================= HEADER ================= -->
+  
+
+  <div class="nav-backdrop" id="navBackdrop"></div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+    <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+    <label class="sf-lw" for="sfp-collection"><a href="#page-collection">Collection</a></label>
+    <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+    <a href="tel:+919829045678">Call +91 98290 45678</a>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-bg" role="img" aria-label="Gold jewellery arranged in the Ratnavali atelier"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="kicker reveal">SINCE 1987 · JOHARI BAZAAR, JAIPUR</p>
+      <h1 class="reveal d1">Timeless Elegance, <br><span class="serif-italic gold">Crafted in Gold</span></h1>
+      <p class="hero-sub lead reveal d2">
+        For four generations, the Sharma family and their master karigars have shaped kundan,
+        polki and diamond creations in the heart of Jaipur's jewellers' quarter — every piece
+        hand-finished, hallmarked and made to be worn for a lifetime.
+      </p>
+      <div class="hero-ctas reveal d3">
+        <label class="sf-lw" for="sfp-collection"><a class="btn btn-gold" href="#page-collection">Explore the Collection</a></label>
+        <label class="sf-lw" for="sfp-contact"><a class="btn btn-outline" href="#page-contact">Book a Private Viewing</a></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST STRIP ================= -->
+  <section class="trust-strip" aria-label="Our assurances">
+    <div class="trust-inner">
+      <div class="trust-item"><i class="fa-solid fa-certificate"></i> BIS Hallmarked Gold</div>
+      <div class="trust-item"><i class="fa-solid fa-gem"></i> IGI Certified Diamonds</div>
+      <div class="trust-item"><i class="fa-solid fa-pen-ruler"></i> 500+ Signature Designs</div>
+      <div class="trust-item"><i class="fa-solid fa-spray-can-sparkles"></i> Lifetime Free Polish</div>
+    </div>
+  </section>
+
+  <!-- ================= SIGNATURE COLLECTIONS ================= -->
+  <section class="section" id="collections">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">OUR HOUSE STYLES</p>
+        <h2 class="reveal d1">Signature Collections</h2>
+        <p class="lead reveal d2">Four houses of craft, each with its own karigar lineage — from bridal kundan sets to certified solitaires.</p>
+      </div>
+      <div class="cards-grid">
+
+        <article class="card reveal">
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d1792716224c.webp" alt="Bridal Kundan necklace with uncut stones" width="800" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <h3>Bridal Kundan</h3>
+            <p class="card-tagline">Royal wedding sets of uncut stones and gold foil, finished by Jaipur's oldest karigar families.</p>
+            <label class="sf-lw" for="sfp-collection"><a class="view-link" href="#page-collection">View Collection →</a></label>
+          </div>
+        </article>
+
+        <article class="card reveal d1">
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bc21dca8f69b.jpg" alt="Diamond solitaire ring in a velvety display case" width="800" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <h3>Diamond Solitaires</h3>
+            <p class="card-tagline">IGI-certified single stones set in 18K gold — chosen for cut, clarity and a lifetime of light.</p>
+            <label class="sf-lw" for="sfp-collection"><a class="view-link" href="#page-collection">View Collection →</a></label>
+          </div>
+        </article>
+
+        <article class="card reveal d2">
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3f6086162db5.jpeg" alt="Polki heritage pendant with mirror-work plating" width="800" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <h3>Polki Heritage</h3>
+            <p class="card-tagline">Uncut diamond polki in the Mughal manner — reverse-plated, enameled and entirely handmade.</p>
+            <label class="sf-lw" for="sfp-collection"><a class="view-link" href="#page-collection">View Collection →</a></label>
+          </div>
+        </article>
+
+        <article class="card reveal d3">
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/53767dc0ada8.png" alt="Navratna bracelet with nine astrological gems" width="800" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <h3>Navratna Ratna</h3>
+            <p class="card-tagline">The nine planetary gems in one talisman — prescribed by our astrologer, set by our karigars.</p>
+            <label class="sf-lw" for="sfp-collection"><a class="view-link" href="#page-collection">View Collection →</a></label>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE CRAFT ================= -->
+  <section class="section" id="craft" style="background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">FOUR STEPS, ONE PIECE</p>
+        <h2 class="reveal d1">The Craft</h2>
+        <p class="lead reveal d2">A single necklace passes through four pairs of hands before it ever reaches the display case.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Design &amp; Casting</h3>
+          <p>Every commission begins as a hand sketch, then a wax model — approved by you before a gram of gold is poured.</p>
+        </div>
+        <div class="step reveal d1">
+          <div class="step-num">02</div>
+          <h3>Stone Setting</h3>
+          <p>Our karigars seat each stone in gold over days of work — kundan foil, polki claws or solitaire prongs, by hand.</p>
+        </div>
+        <div class="step reveal d2">
+          <div class="step-num">03</div>
+          <h3>Hand Enamel</h3>
+          <p>Meenakari artists paint the reverse in kiln-fired enamel — the Jaipuri signature hidden on the inside of the piece.</p>
+        </div>
+        <div class="step reveal d3">
+          <div class="step-num">04</div>
+          <h3>Final Polish</h3>
+          <p>Each finished jewel is weighed, hallmarked and polished to a mirror finish — and re-polished free, for life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GEMSTONE GUIDE ================= -->
+  <section class="section" id="gemstones">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">JYOTISH GEMSTONES</p>
+        <h2 class="reveal d1">Gemstone Guide</h2>
+        <p class="lead reveal d2">Nine gems, nine planets. Our astrologer matches each stone to your birth chart before we ever set it.</p>
+      </div>
+      <div class="gem-grid">
+
+        <article class="gem-card reveal">
+          <h3 class="gem-name">Ruby <span class="serif-italic gold">/ Manik</span></h3>
+          <p class="gem-sub">PLANET · SUN</p>
+          <p class="gem-benefit">Worn for authority, confidence and recognition in public life.</p>
+        </article>
+
+        <article class="gem-card reveal d1">
+          <h3 class="gem-name">Pearl <span class="serif-italic gold">/ Moti</span></h3>
+          <p class="gem-sub">PLANET · MOON</p>
+          <p class="gem-benefit">Calms the mind, steadies emotions and brings restful sleep.</p>
+        </article>
+
+        <article class="gem-card reveal d2">
+          <h3 class="gem-name">Emerald <span class="serif-italic gold">/ Panna</span></h3>
+          <p class="gem-sub">PLANET · MERCURY</p>
+          <p class="gem-benefit">Sharpens intellect, speech and business judgement.</p>
+        </article>
+
+        <article class="gem-card reveal d3">
+          <h3 class="gem-name">Blue Sapphire <span class="serif-italic gold">/ Neelam</span></h3>
+          <p class="gem-sub">PLANET · SATURN</p>
+          <p class="gem-benefit">Brings discipline, focus and relief in Saturn periods.</p>
+        </article>
+
+        <article class="gem-card reveal d4">
+          <h3 class="gem-name">Yellow Sapphire <span class="serif-italic gold">/ Pukhraj</span></h3>
+          <p class="gem-sub">PLANET · JUPITER</p>
+          <p class="gem-benefit">Favours marriage, children, teaching and prosperity.</p>
+        </article>
+
+        <article class="gem-card reveal d5">
+          <h3 class="gem-name">Red Coral <span class="serif-italic gold">/ Moonga</span></h3>
+          <p class="gem-sub">PLANET · MARS</p>
+          <p class="gem-benefit">Builds courage, energy and land-property fortune.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="section" style="background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">FROM OUR PATRONS</p>
+        <h2 class="reveal d1">Words We Treasure</h2>
+      </div>
+      <div class="testi-grid">
+
+        <article class="testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testi-quote">"My mother's kundan set was remade here for my own wedding. The karigars understood the old design better than I could describe it."</p>
+          <p class="testi-who"><strong>Ananya Kulkarni</strong> · Jaipur</p>
+        </article>
+
+        <article class="testi-card reveal d1">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testi-quote">"I bought a neelam on Panditji's advice after a proper chart reading. Honest pricing, certified stone, and it still gets compliments every meeting."</p>
+          <p class="testi-who"><strong>Rohan Mehta</strong> · Mumbai</p>
+        </article>
+
+        <article class="testi-card reveal d2">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testi-quote">"Three generations of my family have shopped at this one counter in Johari Bazaar. That says more than any certificate can."</p>
+          <p class="testi-who"><strong>Lakshmi Iyer</strong> · Delhi</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA BAND ================= -->
+  <section class="cta-band">
+    <div class="container">
+      <p class="kicker reveal">JOHARI BAZAAR · JAIPUR</p>
+      <h2 class="reveal d1">Visit our Johari Bazaar boutique</h2>
+      <p class="lead reveal d2">Private viewings by appointment — sit with our designers, see the karigars at work, and try on the collection at your leisure.</p>
+      <label class="sf-lw" for="sfp-contact"><a class="btn btn-gold reveal d3" href="#page-contact">Book a Visit</a></label>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <!-- ================= BACK TO TOP ================= -->
+  <button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-about">
+<!-- ================= HEADER ================= -->
+  
+
+  <div class="nav-backdrop"></div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label>
+    <label class="sf-lw" for="sfp-about"><a href="#page-about" class="active">About</a></label>
+    <label class="sf-lw" for="sfp-collection"><a href="#page-collection">Collection</a></label>
+    <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+    <a href="tel:+919829045678">Call +91 98290 45678</a>
+  </nav>
+
+  <!-- ================= PAGE HERO ================= -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker reveal">EST. 1987 · JAIPUR</p>
+      <h1 class="reveal d1">Our Story</h1>
+      <p class="lead reveal d2">From a single counter in Johari Bazaar to three boutiques — the story of a temple-jeweller family and the karigars who never left the bench.</p>
+    </div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="section" id="story">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">THE FOUNDING</p>
+        <h2 class="reveal d1">A Temple Jeweller's Counter</h2>
+      </div>
+      <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center;">
+
+        <div class="reveal d1">
+          <p class="lead" style="margin-bottom: 18px;">
+            Ratnavali Jewels began in 1987, when <strong class="gold">Pandit Ratanlal Sharma</strong> — born into a
+            family of temple jewellers who once crafted ornaments for the deities of Jaipur's shrines — opened a
+            modest counter in Johari Bazaar with one belief: that the hands which make jewellery for gods should
+            make nothing less for families.
+          </p>
+          <p class="lead" style="margin-bottom: 18px;">
+            He kept the old ways alive. Kundan set by hand, polki left uncut as the Mughals preferred it, meenakari
+            fired on the hidden reverse of every piece. Word travelled the bazaar lanes; patrons became families,
+            and families brought their daughters.
+          </p>
+          <p class="lead">
+            Today the house is led by its <strong class="gold">fourth generation</strong>, with 50 master karigars
+            across three boutiques — but every commission still begins the way Panditji began his: with a sketch,
+            a conversation, and a promise kept in 22-karat gold.
+          </p>
+        </div>
+
+        <div class="card reveal d2" style="max-width: 520px; justify-self: center;">
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0f6ac9d32879.jpg" alt="Inside the Ratnavali Jewels flagship boutique in Johari Bazaar" width="800" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="card-tagline" style="margin: 0;">The flagship counter, Johari Bazaar — where the family still sits every day.</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="ornament reveal">✦ ✦ ✦</div>
+      <blockquote class="pull-quote reveal d1">
+        A piece of jewellery should outlive the occasion it was bought for — and the karigar who made it must be proud to sign his work with his life.
+        
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="section" id="stats" style="background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">THE HOUSE IN NUMBERS</p>
+        <h2 class="reveal d1">Four Decades, Counted</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat reveal">
+          <div class="stat-num" data-count="38" data-suffix="+">38+</div>
+          <p class="stat-label">Years of Craft</p>
+        </div>
+        <div class="stat reveal d1">
+          <div class="stat-num" data-count="12000" data-suffix="+">12,000+</div>
+          <p class="stat-label">Patrons Served</p>
+        </div>
+        <div class="stat reveal d2">
+          <div class="stat-num" data-count="50" data-suffix="">50</div>
+          <p class="stat-label">Master Karigars</p>
+        </div>
+        <div class="stat reveal d3">
+          <div class="stat-num" data-count="3" data-suffix="">3</div>
+          <p class="stat-label">Boutiques in Jaipur</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VALUES ================= -->
+  <section class="section" id="values">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">WHAT WE STAND ON</p>
+        <h2 class="reveal d1">Our Values</h2>
+      </div>
+      <div class="cards-grid">
+
+        <article class="card value-card reveal">
+          <div class="card-body">
+            <i class="fa-solid fa-shield-halved value-icon"></i>
+            <h3>Purity</h3>
+            <p>Every gram we sell is BIS hallmarked and weighed in front of you. No exceptions, no seasonal purity.</p>
+          </div>
+        </article>
+
+        <article class="card value-card reveal d1">
+          <div class="card-body">
+            <i class="fa-solid fa-hands value-icon"></i>
+            <h3>Craftsmanship</h3>
+            <p>Setting, enamel and polish are done in-house by karigars whose families have worked with ours for generations.</p>
+          </div>
+        </article>
+
+        <article class="card value-card reveal d2">
+          <div class="card-body">
+            <i class="fa-solid fa-scale-balanced value-icon"></i>
+            <h3>Trust</h3>
+            <p>The same rate card for every patron, transparent making charges, and a lifetime free polish on everything we make.</p>
+          </div>
+        </article>
+
+        <article class="card value-card reveal d3">
+          <div class="card-body">
+            <i class="fa-solid fa-landmark value-icon"></i>
+            <h3>Heritage</h3>
+            <p>Temple-jeweller techniques kept alive as living practice, not museum pieces — passed from father to son at the bench.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM ================= -->
+  <section class="section" id="team" style="background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">AT THE BENCH &amp; THE COUNTER</p>
+        <h2 class="reveal d1">The Family Today</h2>
+        <p class="lead reveal d2">Fourth-generation custodians — and the astrologer who reads the charts behind our gemstones.</p>
+      </div>
+      <div class="team-grid">
+
+        <article class="team-card card value-card reveal" style="padding: clamp(22px, 3vw, 30px); border: 1px solid var(--border); border-radius: 8px;">
+          <div class="avatar">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ecb033fc48e7.jpg" alt="Devendra Sharma, Managing Director" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <h3>Devendra Sharma</h3>
+          <p class="team-role">Managing Director</p>
+          <p>Grandson of the founder; selects every diamond and signs off each hallmark before dispatch.</p>
+        </article>
+
+        <article class="team-card card value-card reveal d1" style="padding: clamp(22px, 3vw, 30px); border: 1px solid var(--border); border-radius: 8px;">
+          <div class="avatar">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/988ed2134034.png" alt="Meera Sharma, Head of Design" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <h3>Meera Sharma</h3>
+          <p class="team-role">Head of Design</p>
+          <p>Sketches every commission by hand; keeper of the house's 500+ archive drawings.</p>
+        </article>
+
+        <article class="team-card card value-card reveal d2" style="padding: clamp(22px, 3vw, 30px); border: 1px solid var(--border); border-radius: 8px;">
+          <div class="avatar">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d37221fd9076.jpg" alt="Vikram Sharma, Master Karigar" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <h3>Vikram Sharma</h3>
+          <p class="team-role">Master Karigar</p>
+          <p>Leads the kundan and polki bench; began apprenticing under Panditji at the age of fourteen.</p>
+        </article>
+
+        <article class="team-card card value-card reveal d3" style="padding: clamp(22px, 3vw, 30px); border: 1px solid var(--border); border-radius: 8px;">
+          <div class="avatar"><span>SS</span></div>
+          <h3>Pt. Shivendra Sharma</h3>
+          <p class="team-role">Resident Astrologer</p>
+          <p>Twenty years of jyotish practice; matches every gemstone to a birth chart before we set it.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATIONS ================= -->
+  <section class="section" id="certifications">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">PAPER YOU CAN ASK FOR</p>
+        <h2 class="reveal d1">Certifications &amp; Assurances</h2>
+      </div>
+      <ul class="cert-list">
+        <li class="cert-item reveal">
+          <i class="fa-solid fa-certificate"></i>
+          <div>
+            <h3>BIS Hallmark</h3>
+            <p>Every gold article carries the BIS mark, purity code and the house's own HUID registry — verifiable at the counter.</p>
+          </div>
+        </li>
+        <li class="cert-item reveal d1">
+          <i class="fa-solid fa-gem"></i>
+          <div>
+            <h3>IGI Certified Diamonds</h3>
+            <p>Solitaires above 0.30 ct are sold with an IGI dossier — cut, colour, clarity and carat on paper, with you.</p>
+          </div>
+        </li>
+        <li class="cert-item reveal d2">
+          <i class="fa-solid fa-stamp"></i>
+          <div>
+            <h3>Govt-Approved Assayer</h3>
+            <p>An independent government-approved assayer verifies weight and purity for every wholesale and trade consignment.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY STRIP ================= -->
+  <section class="section" id="gallery-strip" style="background: var(--panel); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker reveal">INSIDE THE HOUSE</p>
+        <h2 class="reveal d1">A Glimpse of the Atelier</h2>
+      </div>
+      <div class="gallery-strip">
+        <label class="sf-lw" for="sfp-gallery"><a class="strip-item reveal" href="#page-gallery" aria-label="View gallery — the Johari Bazaar boutique">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1a0f57d84361.webp" alt="Boutique interiors with warm gold lighting" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <span class="strip-cap">The Johari Bazaar Boutique</span>
+        </a></label>
+        <label class="sf-lw" for="sfp-gallery"><a class="strip-item reveal d1" href="#page-gallery" aria-label="View gallery — the karigar bench">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4de6f2253d55.jpg" alt="Karigar bench with tools and gold work in progress" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <span class="strip-cap">The Karigar Bench</span>
+        </a></label>
+        <label class="sf-lw" for="sfp-gallery"><a class="strip-item reveal d2" href="#page-gallery" aria-label="View gallery — gemstone trays">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e7b229269cd2.jpg" alt="Gemstone trays arranged for selection" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <span class="strip-cap">Gemstone Trays</span>
+        </a></label>
+      </div>
+      <p class="gallery-follow reveal">See the full <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label></p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <!-- ================= BACK TO TOP ================= -->
+  <button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-collection">
+<!-- ================= HEADER ================= -->
+  
+
+  <div class="nav-backdrop"></div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label>
+    <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+    <label class="sf-lw" for="sfp-collection"><a href="#page-collection" class="active">Collection</a></label>
+    <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+    <a href="tel:+919829045678">Call +91 98290 45678</a>
+  </nav>
+
+  <!-- ================= PAGE HERO ================= -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker reveal">SINCE 1987 · JAIPUR</p>
+      <h1 class="reveal d1">The Collection</h1>
+      <p class="lead reveal d2">Eight pieces from the bench this season — kundan, solitaires, polki and planetary gems, every one hallmarked.</p>
+    </div>
+  </section>
+
+  <!-- ================= FILTER + PRODUCTS ================= -->
+  <section class="section" id="products">
+    <div class="container">
+
+      <div class="filters" role="group" aria-label="Filter products">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="gold">Gold</button>
+        <button class="filter-btn" data-filter="diamond">Diamond</button>
+        <button class="filter-btn" data-filter="gemstone">Gemstone</button>
+        <button class="filter-btn" data-filter="polki">Polki</button>
+      </div>
+
+      <div class="product-grid">
+
+        <article class="product-card card reveal" data-category="gold">
+          <span class="badge">Bestseller</span>
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d1792716224c.webp" alt="Kundan bridal necklace with uncut stones and gold foil work" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="cat-tag">Gold · Kundan</p>
+            <h3 class="product-name">Kundan Bridal Necklace</h3>
+            <p class="product-spec">22K · 42.6 g</p>
+            <p class="price">₹2,45,000</p>
+            <label class="sf-lw" for="sfp-contact"><a class="enquire-link view-link" href="#page-contact">Enquire →</a></label>
+          </div>
+        </article>
+
+        <article class="product-card card reveal d1" data-category="diamond">
+          <span class="badge">New</span>
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bc21dca8f69b.jpg" alt="Diamond solitaire ring displayed in a case" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="cat-tag">Diamond · IGI</p>
+            <h3 class="product-name">Diamond Solitaire Ring</h3>
+            <p class="product-spec">18K · 0.72 ct · IGI Certified</p>
+            <p class="price">₹86,500</p>
+            <label class="sf-lw" for="sfp-contact"><a class="enquire-link view-link" href="#page-contact">Enquire →</a></label>
+          </div>
+        </article>
+
+        <article class="product-card card reveal d2" data-category="gemstone">
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3f6086162db5.jpeg" alt="Emerald jhumka earrings with green enamel work" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="cat-tag">Gemstone</p>
+            <h3 class="product-name">Emerald Jhumka Earrings</h3>
+            <p class="product-spec">22K · 14.2 g</p>
+            <p class="price">₹58,000</p>
+            <label class="sf-lw" for="sfp-contact"><a class="enquire-link view-link" href="#page-contact">Enquire →</a></label>
+          </div>
+        </article>
+
+        <article class="product-card card reveal" data-category="gold">
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/53767dc0ada8.png" alt="Pair of 22K gold bangles with hand-engraved pattern" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="cat-tag">Gold</p>
+            <h3 class="product-name">Gold Bangles (Pair)</h3>
+            <p class="product-spec">22K · 38 g</p>
+            <p class="price">₹1,12,000</p>
+            <label class="sf-lw" for="sfp-contact"><a class="enquire-link view-link" href="#page-contact">Enquire →</a></label>
+          </div>
+        </article>
+
+        <article class="product-card card reveal d1" data-category="polki">
+          <span class="badge">Heritage</span>
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d8f0a8c51219.jpg" alt="Polki pendant set with uncut diamonds" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="cat-tag">Polki · Heritage</p>
+            <h3 class="product-name">Polki Pendant Set</h3>
+            <p class="product-spec">Heritage · Uncut Diamond</p>
+            <p class="price">₹34,500</p>
+            <label class="sf-lw" for="sfp-contact"><a class="enquire-link view-link" href="#page-contact">Enquire →</a></label>
+          </div>
+        </article>
+
+        <article class="product-card card reveal d2" data-category="gemstone">
+          <span class="badge">Gemstone</span>
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c47b6f323bec.jpg" alt="Navratna bracelet with nine astrological gemstones" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="cat-tag">Gemstone · Navratna</p>
+            <h3 class="product-name">Navratana Bracelet</h3>
+            <p class="product-spec">22K · Nine Planetary Gems</p>
+            <p class="price">₹67,000</p>
+            <label class="sf-lw" for="sfp-contact"><a class="enquire-link view-link" href="#page-contact">Enquire →</a></label>
+          </div>
+        </article>
+
+        <article class="product-card card reveal" data-category="gemstone">
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/86549d4a2ff6.jpeg" alt="South Sea pearl choker necklace" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="cat-tag">Gemstone · Moti</p>
+            <h3 class="product-name">South Sea Pearl Choker</h3>
+            <p class="product-spec">South Sea Pearls · 22K Clasp</p>
+            <p class="price">₹23,000</p>
+            <label class="sf-lw" for="sfp-contact"><a class="enquire-link view-link" href="#page-contact">Enquire →</a></label>
+          </div>
+        </article>
+
+        <article class="product-card card reveal d1" data-category="polki">
+          <span class="badge">Heritage</span>
+          <div class="card-img">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bf4b8a5ddb64.jpg" alt="Antique maang tikka head ornament with pearl drops" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="card-body">
+            <p class="cat-tag">Polki · Heritage</p>
+            <h3 class="product-name">Antique Maang Tikka</h3>
+            <p class="product-spec">Antique Finish · Pearl Drops</p>
+            <p class="price">₹19,500</p>
+            <label class="sf-lw" for="sfp-contact"><a class="enquire-link view-link" href="#page-contact">Enquire →</a></label>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="footnote">Prices indicative, gold rate as on Dec 2026 · making charges extra · BIS hallmark included.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <!-- ================= BACK TO TOP ================= -->
+  <button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-contact">
+<!-- ================= HEADER ================= -->
+  
+
+  <div class="nav-backdrop"></div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label>
+    <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+    <label class="sf-lw" for="sfp-collection"><a href="#page-collection">Collection</a></label>
+    <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="active">Contact</a></label>
+    <a href="tel:+919829045678">Call +91 98290 45678</a>
+  </nav>
+
+  <!-- ================= PAGE HERO ================= -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker reveal">WE ANSWER WITHIN 24 HOURS</p>
+      <h1 class="reveal d1">Contact &amp; Consultation</h1>
+      <p class="lead reveal d2">Write to us about a piece, a viewing, or a gemstone consultation — or simply walk into Johari Bazaar.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SPLIT ================= -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-split">
+
+        <!-- ---------- FORM ---------- -->
+        <div class="contact-form reveal">
+          <h2 style="font-size: 1.6rem; margin-bottom: 6px;">Send an Enquiry</h2>
+          <p class="lead" style="margin-bottom: 26px; font-size: 0.9rem;">Fields marked with an asterisk are required.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="cfName">Name *</label>
+                <input type="text" id="cfName" name="name" autocomplete="name" placeholder="Your full name">
+                <p class="error-msg">Please enter your name (at least 2 characters).</p>
+              </div>
+              <div class="field">
+                <label for="cfPhone">Phone *</label>
+                <input type="tel" id="cfPhone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number">
+                <p class="error-msg">Please enter a valid 10-digit phone number.</p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="cfEmail">Email *</label>
+                <input type="email" id="cfEmail" name="email" autocomplete="email" placeholder="you@example.com">
+                <p class="error-msg">Please enter a valid email address.</p>
+              </div>
+              <div class="field">
+                <label for="cfCity">City *</label>
+                <input type="text" id="cfCity" name="city" autocomplete="address-level2" placeholder="e.g. Jaipur">
+                <p class="error-msg">Please enter your city.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cfInterest">Interest *</label>
+              <select id="cfInterest" name="interest">
+                <option value="" selected disabled>Select an interest</option>
+                <option value="bridal">Bridal</option>
+                <option value="diamond">Diamond</option>
+                <option value="gemstones">Gemstones</option>
+                <option value="custom-order">Custom Order</option>
+                <option value="repair-polish">Repair &amp; Polish</option>
+              </select>
+              <p class="error-msg">Please select an interest.</p>
+            </div>
+
+            <div class="field">
+              <label for="cfMessage">Message *</label>
+              <textarea id="cfMessage" name="message" rows="5" placeholder="Tell us about the piece, occasion, or consultation you have in mind (min. 10 characters)."></textarea>
+              <p class="error-msg">Please write a short message (at least 10 characters).</p>
+            </div>
+
+            <button type="submit" class="btn btn-gold">Send Enquiry</button>
+            <div class="success-msg" id="formSuccess" role="status">Thank you! Our boutique team will call you within 24 hours.</div>
+          </form>
+        </div>
+
+        <!-- ---------- SIDE PANEL ---------- -->
+        <aside class="side-panel">
+
+          <div class="boutique reveal d1">
+            <span class="boutique-flag">Flagship</span>
+            <h3>Johari Bazaar</h3>
+            <ul>
+              <li><i class="fa-solid fa-location-dot"></i> 42, Johari Bazaar, Jaipur 302003</li>
+              <li><i class="fa-regular fa-clock"></i> Mon – Sat · 11:00 – 20:00</li>
+              <li><i class="fa-solid fa-phone"></i> +91 98290 45678</li>
+              <li><i class="fa-solid fa-envelope"></i> info@ratnavalijewels.in</li>
+            </ul>
+          </div>
+
+          <div class="boutique reveal d2">
+            <h3>Malviya Nagar</h3>
+            <ul>
+              <li><i class="fa-solid fa-location-dot"></i> 21, Malviya Nagar, Jaipur 302017</li>
+              <li><i class="fa-regular fa-clock"></i> Mon – Sat · 11:00 – 20:00</li>
+              <li><i class="fa-solid fa-phone"></i> +91 98290 45678</li>
+            </ul>
+          </div>
+
+          <div class="boutique reveal d3">
+            <h3>Vaishali Nagar</h3>
+            <ul>
+              <li><i class="fa-solid fa-location-dot"></i> 8, Vaishali Nagar, Jaipur 302021</li>
+              <li><i class="fa-regular fa-clock"></i> Mon – Sat · 11:00 – 20:00</li>
+              <li><i class="fa-solid fa-phone"></i> +91 98290 45678</li>
+            </ul>
+          </div>
+
+          <div class="consult-note reveal d4">
+            <p class="kicker">GEMSTONE &amp; ASTROLOGY CONSULTATION</p>
+            <h3>Read Your Chart Before You Buy</h3>
+            <p class="price">₹1,100</p>
+            <ul>
+              <li><i class="fa-solid fa-sun"></i> Birth-chart based recommendation</li>
+              <li><i class="fa-regular fa-clock"></i> 45 minutes, one-on-one</li>
+              <li><i class="fa-regular fa-calendar-check"></i> By appointment only</li>
+              <li><i class="fa-solid fa-user-tie"></i> With Pt. Shivendra Sharma, 20+ years of jyotish practice</li>
+            </ul>
+          </div>
+
+          <div class="map-frame reveal d5">
+            <iframe
+              src="https://www.google.com/maps?q=Johari+Bazaar+Jaipur&output=embed"
+              title="Map of Johari Bazaar, Jaipur"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <!-- ================= BACK TO TOP ================= -->
+  <button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-gallery">
+<!-- ================= HEADER ================= -->
+  
+
+  <div class="nav-backdrop"></div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label>
+    <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+    <label class="sf-lw" for="sfp-collection"><a href="#page-collection">Collection</a></label>
+    <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="active">Gallery</a></label>
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+    <a href="tel:+919829045678">Call +91 98290 45678</a>
+  </nav>
+
+  <!-- ================= PAGE HERO ================= -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker reveal">JOHARI BAZAAR · JAIPUR</p>
+      <h1 class="reveal d1">Gallery</h1>
+      <p class="lead reveal d2">The pieces and the hands behind them — jewellery, atelier and boutique, photographed in Jaipur.</p>
+    </div>
+  </section>
+
+  <!-- ================= MASONRY ================= -->
+  <section class="section" id="masonry-section">
+    <div class="container">
+      <div class="masonry">
+
+        <figure class="m-item reveal" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d1792716224c.webp" data-lb-alt="Bridal Kundan, Jaipur atelier">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d1792716224c.webp" alt="Bridal Kundan necklace with uncut stones" width="600" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Bridal Kundan, Jaipur atelier</figcaption>
+        </figure>
+
+        <figure class="m-item reveal d1" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bc21dca8f69b.jpg" data-lb-alt="Diamond solitaire, display case">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bc21dca8f69b.jpg" alt="Diamond solitaire ring in a velvet case" width="600" height="480" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Diamond Solitaire, display case</figcaption>
+        </figure>
+
+        <figure class="m-item reveal d2" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0f6ac9d32879.jpg" data-lb-alt="Flagship boutique, Johari Bazaar">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0f6ac9d32879.jpg" alt="Interior of the flagship boutique" width="600" height="520" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Flagship Boutique, Johari Bazaar</figcaption>
+        </figure>
+
+        <figure class="m-item reveal" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3f6086162db5.jpeg" data-lb-alt="Polki heritage pendant, hand-plated">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3f6086162db5.jpeg" alt="Polki heritage pendant with enamel reverse" width="600" height="560" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Polki Heritage Pendant, hand-plated</figcaption>
+        </figure>
+
+        <figure class="m-item reveal d1" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ecb033fc48e7.jpg" data-lb-alt="Consultation at the counter">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ecb033fc48e7.jpg" alt="Jeweller consulting a patron at the counter" width="600" height="470" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Consultation at the counter</figcaption>
+        </figure>
+
+        <figure class="m-item reveal d2" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/53767dc0ada8.png" data-lb-alt="Navratna bracelet, nine gems">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/53767dc0ada8.png" alt="Navratna bracelet with nine planetary gems" width="600" height="540" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Navratna Bracelet, nine gems</figcaption>
+        </figure>
+
+        <figure class="m-item reveal" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4de6f2253d55.jpg" data-lb-alt="Karigar bench, work in progress">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4de6f2253d55.jpg" alt="Karigar bench with tools and gold work" width="600" height="580" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Karigar Bench, work in progress</figcaption>
+        </figure>
+
+        <figure class="m-item reveal d1" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/86549d4a2ff6.jpeg" data-lb-alt="South Sea pearl choker">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/86549d4a2ff6.jpeg" alt="South Sea pearl choker necklace" width="600" height="500" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">South Sea Pearl Choker</figcaption>
+        </figure>
+
+        <figure class="m-item reveal d2" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e7b229269cd2.jpg" data-lb-alt="Gemstone trays, selection table">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e7b229269cd2.jpg" alt="Gemstone trays arranged for selection" width="600" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Gemstone Trays, selection table</figcaption>
+        </figure>
+
+        <figure class="m-item reveal" data-lb-src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bf4b8a5ddb64.jpg" data-lb-alt="Antique maang tikka, pearl drops">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bf4b8a5ddb64.jpg" alt="Antique maang tikka with pearl drops" width="600" height="520" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23141210'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23141210'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23141210'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23141210'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23141210'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="m-cap">Antique Maang Tikka, pearl drops</figcaption>
+        </figure>
+
+      </div>
+      <p class="gallery-follow reveal">Follow <a href="https://www.instagram.com/" rel="noopener">@ratnavalijewels</a></p>
+    </div>
+  </section>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <figure class="lb-figure">
+      <img class="lb-img" src="" alt="">
+      <figcaption class="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lb-btn lb-next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+    <button class="lb-close" aria-label="Close viewer"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <!-- ================= BACK TO TOP ================= -->
+  <button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section>
+<footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p class="footer-brand">RATNAVALI</p>
+        <p style="margin-top: 12px;">Gems, jewelry &amp; astrology from the heart of Jaipur's jewellers' quarter — hand-crafted by four generations of karigars since 1987.
+          <span class="footer-sep">✦</span>Purity you can trust
+          <span class="footer-sep">✦</span>Craft you can see.
+        </p>
+        <div class="socials">
+          <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.x.com/" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Quick Links</h4>
+        <ul>
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label></li>
+          <li><label class="sf-lw" for="sfp-about"><a href="#page-about">About Us</a></label></li>
+          <li><label class="sf-lw" for="sfp-collection"><a href="#page-collection">The Collection</a></label></li>
+          <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label></li>
+          <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact &amp; Consultation</a></label></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Contact</h4>
+        <ul>
+          <li>42, Johari Bazaar, Jaipur 302003</li>
+          <li>21, Malviya Nagar, Jaipur 302017</li>
+          <li>8, Vaishali Nagar, Jaipur 302021</li>
+          <li><i class="fa-solid fa-phone"></i> <a href="tel:+919829045678">+91 98290 45678</a></li>
+          <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@ratnavalijewels.in">info@ratnavalijewels.in</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Boutique Hours</h4>
+        <ul>
+          <li><i class="fa-regular fa-clock"></i> Mon – Sat · 11:00 – 20:00</li>
+          <li><i class="fa-solid fa-gem"></i> Private viewings by appointment</li>
+          <li><i class="fa-solid fa-star"></i> Gemstone consultations with Pt. Shivendra Sharma</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Ratnavali Jewels. All rights reserved.</p>
+    </div>
+  </footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+/* ==========================================================================
+   Ratnavali Jewels — main.js
+   Vanilla JS: nav, header shadow, reveal, counters, lightbox, form, top btn
+   ========================================================================== */
+
+(function () {
+  try{document.documentElement.classList.add('js')}catch(e){}
+
+  "use strict";
+
+  /* ---------- Footer year ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Mobile nav toggle ---------- */
+  var navToggle = document.querySelector(".nav-toggle");
+  var mobileNav = document.getElementById("mobileNav");
+  var navClose = document.querySelector(".mobile-nav-close");
+  var navBackdrop = document.getElementById("navBackdrop");
+
+  function closeMobileNav() {
+    if (!mobileNav) return;
+    mobileNav.classList.remove("open");
+    if (navBackdrop) navBackdrop.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener("click", function () {
+      mobileNav.classList.add("open");
+      if (navBackdrop) navBackdrop.classList.add("show");
+      document.body.style.overflow = "hidden";
+    });
+    if (navClose) navClose.addEventListener("click", closeMobileNav);
+    if (navBackdrop) navBackdrop.addEventListener("click", closeMobileNav);
+    // Close on link click
+    mobileNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMobileNav);
+    });
+  }
+
+  /* ---------- Sticky header shadow ---------- */
+  var header = document.querySelector(".site-header");
+  var topBtn = document.querySelector(".back-to-top");
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle("scrolled", y > 8);
+    if (topBtn) topBtn.classList.toggle("show", y > 420);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (topBtn) {
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- IntersectionObserver reveal ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ---------- Animated counters ---------- */
+  var counters = document.querySelectorAll("[data-count]");
+
+  function runCounter(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    var suffix = el.getAttribute("data-suffix") || "";
+    var duration = 1800;
+    var start = null;
+
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString("en-IN") + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if ("IntersectionObserver" in window && counters.length) {
+    var cio = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCounter(entry.target);
+            cio.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(function (el) {
+      el.textContent =
+        (parseInt(el.getAttribute("data-count"), 10) || 0).toLocaleString("en-IN") +
+        (el.getAttribute("data-suffix") || "");
+    });
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = lightbox ? lightbox.querySelector(".lb-img") : null;
+  var lbCap = lightbox ? lightbox.querySelector(".lb-caption") : null;
+  var lbItems = Array.prototype.slice.call(document.querySelectorAll("[data-lb-src]"));
+
+  function openLightbox(index) {
+    if (!lightbox) return;
+    var item = lbItems[index];
+    if (!item) return;
+    lbImg.src = item.getAttribute("data-lb-src");
+    lbImg.alt = item.getAttribute("data-lb-alt") || "";
+    if (lbCap) lbCap.textContent = item.getAttribute("data-lb-alt") || "";
+    lightbox.dataset.index = String(index);
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function stepLightbox(dir) {
+    if (!lightbox || !lbItems.length) return;
+    var i = parseInt(lightbox.dataset.index, 10) || 0;
+    var next = (i + dir + lbItems.length) % lbItems.length;
+    openLightbox(next);
+  }
+
+  if (lightbox) {
+    lbItems.forEach(function (item, i) {
+      item.addEventListener("click", function (e) {
+        e.preventDefault();
+        openLightbox(i);
+      });
+    });
+
+    var prevBtn = lightbox.querySelector(".lb-prev");
+    var nextBtn = lightbox.querySelector(".lb-next");
+    var closeBtn = lightbox.querySelector(".lb-close");
+
+    if (prevBtn) prevBtn.addEventListener("click", function () { stepLightbox(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { stepLightbox(1); });
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+  }
+
+  /* ---------- Collection filter ---------- */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var productCards = document.querySelectorAll(".product-card");
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var cat = btn.getAttribute("data-filter");
+      productCards.forEach(function (card) {
+        var show = cat === "all" || card.getAttribute("data-category") === cat;
+        card.classList.toggle("hide", !show);
+      });
+    });
+  });
+
+  /* ---------- Contact form validation ---------- */
+  var form = document.getElementById("contactForm");
+
+  function setInvalid(input, invalid) {
+    var field = input.closest(".field");
+    if (field) field.classList.toggle("invalid", invalid);
+  }
+
+  if (form) {
+    var nameInput = form.querySelector("#cfName");
+    var phoneInput = form.querySelector("#cfPhone");
+    var emailInput = form.querySelector("#cfEmail");
+    var cityInput = form.querySelector("#cfCity");
+    var interestSelect = form.querySelector("#cfInterest");
+    var msgInput = form.querySelector("#cfMessage");
+    var successBox = document.getElementById("formSuccess");
+
+    form.setAttribute("novalidate", "");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var valid = true;
+
+      // Name: required, at least 2 chars
+      var nameOk = nameInput.value.trim().length >= 2;
+      setInvalid(nameInput, !nameOk);
+      if (!nameOk) valid = false;
+
+      // Phone: required, 10 digits
+      var phoneDigits = phoneInput.value.replace(/\D/g, "");
+      var phoneOk = phoneDigits.length === 10 && /^\d{10}$/.test(phoneInput.value.trim());
+      setInvalid(phoneInput, !phoneOk);
+      if (!phoneOk) valid = false;
+
+      // Email: required, valid format
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+      setInvalid(emailInput, !emailOk);
+      if (!emailOk) valid = false;
+
+      // City: required
+      var cityOk = cityInput.value.trim().length >= 2;
+      setInvalid(cityInput, !cityOk);
+      if (!cityOk) valid = false;
+
+      // Interest: required
+      var interestOk = interestSelect.value !== "";
+      setInvalid(interestSelect, !interestOk);
+      if (!interestOk) valid = false;
+
+      // Message: required
+      var msgOk = msgInput.value.trim().length >= 10;
+      setInvalid(msgInput, !msgOk);
+      if (!msgOk) valid = false;
+
+      if (valid) {
+        if (successBox) successBox.classList.add("show");
+        form.reset();
+        // Remove any invalid styling left from earlier attempts
+        form.querySelectorAll(".field").forEach(function (f) {
+          f.classList.remove("invalid");
+        });
+      } else if (successBox) {
+        successBox.classList.remove("show");
+      }
+    });
+
+    // Clear inline error as user types
+    form.querySelectorAll("input, select, textarea").forEach(function (input) {
+      input.addEventListener("input", function () { setInvalid(input, false); });
+      input.addEventListener("change", function () { setInvalid(input, false); });
+    });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>

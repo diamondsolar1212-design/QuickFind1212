@@ -649,6 +649,83 @@ export function siteTextOverrides(business: BusinessData): Record<string, string
   return out
 }
 
+// Premium template overrides stored next to the copy:
+//   images:   { "<dom path>": "<image url>" }
+//   theme:    { "--css-var": "#hex" }
+//   products: { "<index>:<field>": "value" }
+const PREMIUM_IMAGE_LIMIT = 200
+const PREMIUM_THEME_LIMIT = 40
+const PREMIUM_PRODUCT_LIMIT = 200
+const PREMIUM_IMAGE_KEY_RE = /^[a-z][a-z0-9]*\.\d+(>[a-z][a-z0-9]*\.\d+)*$/i
+const PREMIUM_THEME_KEY_RE = /^--[a-z0-9-]+$/i
+const PREMIUM_THEME_VALUE_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i
+const PREMIUM_PRODUCT_KEY_RE = /^(\d{1,2}):(name|price|details|image)$/i
+
+function sanitizeImageOverrides(raw: unknown): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+  let count = 0
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (count >= PREMIUM_IMAGE_LIMIT) break
+    if (key.length > 300 || !PREMIUM_IMAGE_KEY_RE.test(key)) continue
+    const url = safeUrl(value)
+    if (!url) continue
+    out[key] = url
+    count += 1
+  }
+  return out
+}
+
+function sanitizeThemeOverrides(raw: unknown): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+  let count = 0
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (count >= PREMIUM_THEME_LIMIT) break
+    if (!PREMIUM_THEME_KEY_RE.test(key) || key.length > 40) continue
+    const color = String(value ?? '').trim()
+    if (!PREMIUM_THEME_VALUE_RE.test(color)) continue
+    out[key] = color
+    count += 1
+  }
+  return out
+}
+
+function sanitizeProductOverrides(raw: unknown): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+  let count = 0
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (count >= PREMIUM_PRODUCT_LIMIT) break
+    const match = PREMIUM_PRODUCT_KEY_RE.exec(key)
+    if (!match) continue
+    const field = match[2].toLowerCase()
+    if (field === 'image') {
+      const url = safeUrl(value)
+      if (!url) continue
+      out[`${Number(match[1])}:image`] = url
+    } else {
+      const text = String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, field === 'details' ? 240 : 120)
+      if (!text) continue
+      out[`${Number(match[1])}:${field}`] = text
+    }
+    count += 1
+  }
+  return out
+}
+
+export function siteImageOverrides(business: BusinessData): Record<string, string> {
+  return sanitizeImageOverrides(parseContentRecord(business.siteContent).images)
+}
+
+export function siteThemeOverrides(business: BusinessData): Record<string, string> {
+  return sanitizeThemeOverrides(parseContentRecord(business.siteContent).theme)
+}
+
+export function siteProductOverrides(business: BusinessData): Record<string, string> {
+  return sanitizeProductOverrides(parseContentRecord(business.siteContent).products)
+}
+
 /** Validates and re-serialises siteContent before it is stored. */
 export function sanitizeSiteContent(raw: unknown): string {
   const record = parseContentRecord(raw)
@@ -671,6 +748,12 @@ export function sanitizeSiteContent(raw: unknown): string {
     }
   }
   if (Object.keys(texts).length > 0) out.texts = texts
+  const images = sanitizeImageOverrides(record.images)
+  if (Object.keys(images).length > 0) out.images = images
+  const theme = sanitizeThemeOverrides(record.theme)
+  if (Object.keys(theme).length > 0) out.theme = theme
+  const products = sanitizeProductOverrides(record.products)
+  if (Object.keys(products).length > 0) out.products = products
   const studio = sanitizeStudio(record.studio)
   if (Object.keys(studio).length > 0) out.studio = studio
   const stockCredits = String(record.stockCredits ?? '').replace(/\s+/g, ' ').trim().slice(0, STOCK_CREDIT_LIMIT)
@@ -1336,11 +1419,15 @@ const PREVIEW_EDITOR_SCRIPT = `<script>(function(){
 /** Injects the click-to-edit layer into a preview iframe document. */
 export function withPreviewEditor(html: string): string {
   if (html.includes('id="site-editor-css"')) return html
+  // Premium templates already ship their own runtime + editor layer.
+  if (html.includes('id="premium-site-runtime"')) return html
   return html.replace('</body>', `${PREVIEW_EDITOR_STYLES}${PREVIEW_EDITOR_SCRIPT}</body>`)
 }
 
 /** Applies provider copy overrides and the four-page navigation to generated HTML. */
 export function applySiteExperience(html: string, business: BusinessData): string {
+  // Premium templates manage their own copy, pages and overrides in the runtime.
+  if (html.includes('id="premium-site-runtime"')) return html
   let out = html
   const copy = siteCopy(business)
   if (Object.keys(copy).length > 0) {

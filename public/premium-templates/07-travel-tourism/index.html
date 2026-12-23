@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyara Travels | Journeys You'll Remember Forever — Goa Tour Operator — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* ============================================================
+   Voyara Travels — wanderlust sky/sunset design system
+   bg #f5fafe | hero gradient #0ea5e9→#8b5cf6→#f59e0b
+   ocean #0284c7 | coral #f97316 | navy #12345c | muted #5b7186
+   ============================================================ */
+:root{
+  --bg:#f5fafe;
+  --ocean:#0284c7;
+  --ocean-soft:rgba(2,132,199,.1);
+  --coral:#f97316;
+  --coral-dark:#ea580c;
+  --navy:#12345c;
+  --muted:#5b7186;
+  --card:#ffffff;
+  --sky:#0ea5e9;
+  --violet:#8b5cf6;
+  --amber:#f59e0b;
+  --grad:linear-gradient(120deg,#0ea5e9 0%,#8b5cf6 55%,#f59e0b 130%);
+  --grad-soft:linear-gradient(120deg,rgba(14,165,233,.14),rgba(139,92,246,.14),rgba(245,158,11,.14));
+  --shadow-sm:0 4px 14px rgba(18,52,92,.08);
+  --shadow-md:0 10px 30px rgba(2,132,199,.14);
+  --shadow-lg:0 18px 44px rgba(18,52,92,.18);
+  --radius:20px;
+  --radius-sm:14px;
+  --container:1180px;
+  --header-h:76px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--navy);
+  line-height:1.65;
+  font-size:16px;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto;object-fit:cover}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif;line-height:1.22;font-weight:700;color:var(--navy)}
+section{scroll-margin-top:calc(var(--header-h) + 14px)}
+[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
+
+.container{width:min(var(--container),92%);margin-inline:auto}
+.section{padding:clamp(56px,9vw,96px) 0}
+.section--tint{background:linear-gradient(180deg,#ffffff 0%,#eef7fe 100%)}
+
+/* ---------- section headers ---------- */
+.sec-head{max-width:640px;margin:0 auto clamp(28px,5vw,52px);text-align:center}
+.sec-head .sec-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ocean);margin-bottom:10px;
+}
+.sec-kicker i{color:var(--amber)}
+.sec-head h2{font-size:clamp(1.65rem,3.6vw,2.5rem)}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:1.02rem}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:.95rem;
+  padding:.85rem 1.7rem;border-radius:999px;transition:all .3s ease;white-space:nowrap;
+}
+.btn--coral{background:var(--coral);color:#fff;box-shadow:0 8px 22px rgba(249,115,22,.32)}
+.btn--coral:hover{background:var(--coral-dark);transform:translateY(-3px);box-shadow:0 14px 30px rgba(249,115,22,.4)}
+.btn--ghost{
+  background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.65);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.btn--ghost:hover{background:rgba(255,255,255,.3);transform:translateY(-3px)}
+.btn--ocean{background:var(--ocean);color:#fff;box-shadow:0 8px 22px rgba(2,132,199,.3)}
+.btn--ocean:hover{background:#0369a1;transform:translateY(-3px)}
+.btn--outline{border:1.5px solid var(--ocean);color:var(--ocean);background:transparent}
+.btn--outline:hover{background:var(--ocean);color:#fff}
+.btn--sm{padding:.6rem 1.25rem;font-size:.85rem}
+.btn--block{width:100%}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.08s}
+.reveal[data-delay="2"]{transition-delay:.16s}
+.reveal[data-delay="3"]{transition-delay:.24s}
+.reveal[data-delay="4"]{transition-delay:.32s}
+.reveal[data-delay="5"]{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============================================================
+   HEADER (identical on all pages)
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:1000;width:100%;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(18,52,92,.08);
+  transition:box-shadow .3s ease,padding .3s ease;
+}
+.site-header.scrolled{box-shadow:0 6px 24px rgba(18,52,92,.1)}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  height:var(--header-h);
+}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand__mark{
+  width:44px;height:44px;border-radius:13px;background:var(--grad);
+  display:grid;place-items:center;color:#fff;font-size:1.15rem;
+  box-shadow:0 6px 16px rgba(139,92,246,.35);
+}
+.brand__name{font-family:'Outfit',sans-serif;font-size:1.28rem;font-weight:700;color:var(--navy)}
+.brand__name span{color:var(--ocean)}
+.brand__tag{display:block;font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.main-nav{display:flex;align-items:center;gap:6px}
+.main-nav a{
+  position:relative;font-family:'Outfit',sans-serif;font-weight:600;font-size:.95rem;
+  color:var(--muted);padding:10px 14px;border-radius:10px;transition:color .25s;
+}
+.main-nav a:hover{color:var(--ocean)}
+.main-nav a.active{color:var(--ocean)}
+.main-nav a.active::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;
+  border-radius:3px;background:var(--ocean);
+}
+.header-cta{flex-shrink:0}
+
+.nav-toggle{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:46px;height:46px;border-radius:12px;background:var(--ocean-soft);
+}
+.nav-toggle span{width:22px;height:2.5px;border-radius:2px;background:var(--navy);margin-inline:auto;transition:transform .3s,opacity .3s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ============================================================
+   HERO (index)
+   ============================================================ */
+.hero{
+  position:relative;min-height:min(92vh,760px);display:flex;align-items:center;
+  padding:110px 0 90px;overflow:hidden;color:#fff;
+}
+.hero__bg{position:absolute;inset:0;z-index:-2}
+.hero__bg img{width:100%;height:100%;object-fit:cover}
+.hero__overlay{
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(115deg,rgba(2,132,199,.78) 0%,rgba(139,92,246,.66) 50%,rgba(245,158,11,.55) 100%),
+             var(--grad);
+  background-blend-mode:overlay;
+}
+.hero__content{max-width:660px;text-align:left;color:#fff}
+.hero__kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:999px;padding:8px 18px;
+  font-size:.76rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+}
+.hero__kicker i{color:var(--amber)}
+.hero h1{
+  color:#fff;font-size:clamp(2.35rem,6vw,4.3rem);font-weight:800;
+  margin:20px 0 16px;letter-spacing:-.5px;
+}
+.hero__sub{font-size:clamp(1rem,2vw,1.18rem);max-width:560px;color:rgba(255,255,255,.92)}
+.hero__sub strong{color:#fff}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero__stats{
+  display:flex;flex-wrap:wrap;gap:12px;margin-top:42px;
+}
+.hero__chip{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:var(--radius-sm);padding:10px 18px;
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:.98rem;
+  display:flex;align-items:center;gap:8px;
+}
+.hero__chip i{color:var(--amber)}
+.hero__chip small{font-family:'Inter',sans-serif;font-weight:500;font-size:.72rem;opacity:.85;display:block;letter-spacing:.06em}
+/* floating icons */
+.hero__float{position:absolute;z-index:0;opacity:.5;color:#fff;animation:floaty 7s ease-in-out infinite;pointer-events:none}
+.hero__float--plane{top:18%;right:8%;font-size:2.6rem;animation-delay:0s;transform:rotate(-15deg)}
+.hero__float--cloud1{top:12%;right:26%;font-size:1.7rem;animation-delay:1.4s}
+.hero__float--cloud2{bottom:22%;right:14%;font-size:2rem;animation-delay:2.8s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* inner-page hero strip */
+.page-hero{
+  background:var(--grad);color:#fff;text-align:center;
+  padding:clamp(64px,10vw,110px) 0;position:relative;overflow:hidden;
+}
+.page-hero__icon{font-size:2rem;color:var(--amber);margin-bottom:14px;display:inline-block}
+.page-hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.5px}
+.page-hero p{max-width:560px;margin:14px auto 0;color:rgba(255,255,255,.9)}
+.page-hero .hero__kicker{margin-bottom:16px}
+.page-hero__float{position:absolute;opacity:.35;color:#fff;pointer-events:none;animation:floaty 7s ease-in-out infinite}
+
+/* ============================================================
+   PACKAGE CARDS
+   ============================================================ */
+.package-grid{
+  display:grid;gap:clamp(18px,3vw,28px);
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+}
+.package-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.package-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+.package-card__media{position:relative;overflow:hidden;aspect-ratio:16/10}
+.package-card__media img{width:100%;height:100%;transition:transform .6s ease}
+.package-card:hover .package-card__media img{transform:scale(1.09)}
+.package-card__chips{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+.chip{
+  background:rgba(255,255,255,.94);color:var(--navy);
+  border-radius:999px;padding:5px 12px;font-size:.72rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(18,52,92,.2);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.chip i{color:var(--ocean)}
+.chip--cat{background:var(--grad);color:#fff}
+.chip--cat i{color:#fff}
+.package-card__rating{
+  position:absolute;top:12px;right:12px;z-index:2;
+  background:rgba(255,255,255,.94);border-radius:999px;padding:5px 11px;
+  font-size:.74rem;font-weight:700;color:var(--navy);box-shadow:0 4px 12px rgba(18,52,92,.2);
+}
+.package-card__rating i{color:var(--amber);font-size:.72rem}
+.package-card__body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px;gap:12px}
+.package-card__name{font-size:1.14rem;font-weight:700}
+.package-card__name small{display:block;font-family:'Inter',sans-serif;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:2px}
+.package-card__meta{display:flex;align-items:center;gap:14px;font-size:.82rem;color:var(--muted)}
+.package-card__meta span{display:inline-flex;align-items:center;gap:6px}
+.package-card__meta i{color:var(--ocean)}
+.inclusions{
+  display:flex;flex-wrap:wrap;gap:7px;margin-top:2px;
+}
+.inclusions span{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--ocean-soft);border-radius:8px;padding:5px 10px;
+  font-size:.7rem;font-weight:600;color:var(--ocean);
+}
+.inclusions i{font-size:.75rem}
+.package-card__foot{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding-top:14px;border-top:1px dashed rgba(18,52,92,.14);
+}
+.price{font-family:'Outfit',sans-serif}
+.price small{display:block;font-size:.66rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.price strong{font-size:1.42rem;font-weight:800;color:var(--navy)}
+.price strong sup{font-size:.8rem;font-weight:700}
+
+/* ============================================================
+   WHY / FEATURE CARDS
+   ============================================================ */
+.feature-grid{display:grid;gap:clamp(18px,3vw,26px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.feature-card{
+  background:var(--card);border-radius:var(--radius);padding:30px 26px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.feature-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md)}
+.feature-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);
+  opacity:0;transition:opacity .35s;
+}
+.feature-card:hover::before{opacity:1}
+.feature-card__icon{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+  background:var(--ocean-soft);color:var(--ocean);font-size:1.35rem;margin-bottom:16px;
+}
+.feature-card h3{font-size:1.1rem;margin-bottom:8px}
+.feature-card p{color:var(--muted);font-size:.92rem}
+
+/* ============================================================
+   STEPS
+   ============================================================ */
+.steps{display:grid;gap:clamp(16px,3vw,24px);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:step}
+.step{
+  background:var(--card);border-radius:var(--radius);padding:26px 24px;
+  box-shadow:var(--shadow-sm);position:relative;transition:transform .35s ease,box-shadow .35s ease;
+}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.step__num{
+  width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;
+  display:grid;place-items:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:1.05rem;
+  margin-bottom:14px;box-shadow:0 6px 16px rgba(139,92,246,.35);
+}
+.step h3{font-size:1.05rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.9rem}
+
+/* ============================================================
+   DESTINATION MARQUEE
+   ============================================================ */
+.marquee-band{
+  background:var(--grad);padding:22px 0;overflow:hidden;position:relative;
+}
+.marquee{display:flex;gap:14px;width:max-content;animation:scrollx 36s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__track{display:flex;gap:14px}
+.marquee__chip{
+  display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;padding:9px 22px;color:#fff;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:.95rem;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.marquee__chip i{color:#fff;font-size:.85rem}
+@keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testi-grid{display:grid;gap:clamp(18px,3vw,26px);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.testi-card{
+  background:var(--card);border-radius:var(--radius);padding:28px 26px;
+  box-shadow:var(--shadow-sm);position:relative;transition:transform .35s,box-shadow .35s;
+}
+.testi-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.testi-card__quote{position:absolute;top:20px;right:24px;font-size:2.2rem;color:var(--ocean-soft);color:rgba(2,132,199,.18)}
+.testi-card__stars{color:var(--amber);font-size:.85rem;letter-spacing:3px;margin-bottom:12px}
+.testi-card p{color:var(--navy);font-size:.95rem;font-style:italic}
+.testi-card__who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.testi-card__avatar{
+  width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;
+  display:grid;place-items:center;font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;
+}
+.testi-card__who strong{display:block;font-family:'Outfit',sans-serif;font-size:.95rem}
+.testi-card__who small{color:var(--muted);font-size:.8rem}
+
+/* ============================================================
+   CTA BAND
+   ============================================================ */
+.cta-band{
+  background:var(--grad);border-radius:var(--radius);color:#fff;
+  padding:clamp(36px,6vw,64px) clamp(24px,5vw,64px);text-align:center;
+  position:relative;overflow:hidden;box-shadow:var(--shadow-md);
+}
+.cta-band::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.25),transparent 55%);
+  pointer-events:none;
+}
+.cta-band h2{color:#fff;font-size:clamp(1.5rem,3.6vw,2.4rem);position:relative;z-index:1}
+.cta-band p{color:rgba(255,255,255,.92);margin-top:10px;position:relative;z-index:1}
+.cta-band .btn{margin-top:24px;position:relative;z-index:1}
+.cta-band__float{position:absolute;color:rgba(255,255,255,.35);font-size:2rem;pointer-events:none}
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+.story-grid{display:grid;gap:clamp(30px,5vw,60px);grid-template-columns:1.05fr 1fr;align-items:center}
+.story-media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md)}
+.story-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.story-media__badge{
+  position:absolute;bottom:16px;left:16px;
+  background:rgba(255,255,255,.94);border-radius:var(--radius-sm);
+  padding:10px 18px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;
+  box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:10px;
+}
+.story-media__badge i{color:var(--coral)}
+.story-copy h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:14px}
+.story-copy p{color:var(--muted);margin-bottom:14px}
+.story-copy .dropcap::first-letter{font-family:'Outfit',sans-serif;font-size:3.2em;font-weight:800;color:var(--ocean);float:left;line-height:.82;margin:6px 10px 0 0}
+.founder-note{
+  background:var(--ocean-soft);border-left:4px solid var(--ocean);
+  border-radius:var(--radius-sm);padding:16px 20px;margin-top:8px;
+}
+.founder-note strong{color:var(--ocean)}
+.founder-note p{margin:0;font-size:.92rem}
+
+.stats-band{background:var(--grad);border-radius:var(--radius);padding:clamp(30px,5vw,54px);color:#fff}
+.stats-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center}
+.stat__icon{font-size:1.6rem;color:var(--amber);margin-bottom:8px}
+.stat__num{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;line-height:1}
+.stat__label{font-size:.82rem;opacity:.92;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-top:6px}
+
+.team-grid{display:grid;gap:clamp(18px,3vw,26px);grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.team-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .35s,box-shadow .35s;text-align:center}
+.team-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md)}
+.team-card__media{overflow:hidden;aspect-ratio:1/1}
+.team-card__media img{width:100%;height:100%;transition:transform .6s ease}
+.team-card:hover .team-card__media img{transform:scale(1.08)}
+.team-card__body{padding:18px 16px 22px}
+.team-card__body h3{font-size:1.05rem}
+.team-card__body p{color:var(--ocean);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 8px}
+.team-card__body small{color:var(--muted);font-size:.82rem}
+
+.badge-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.press-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--card);border:1.5px solid rgba(2,132,199,.22);
+  border-radius:999px;padding:12px 22px;font-family:'Outfit',sans-serif;
+  font-weight:600;font-size:.9rem;color:var(--navy);box-shadow:var(--shadow-sm);
+}
+.press-badge i{color:var(--amber)}
+.press-badge small{display:block;font-family:'Inter',sans-serif;font-weight:500;color:var(--muted);font-size:.7rem}
+
+.gallery-strip{display:grid;gap:clamp(14px,2.5vw,22px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.gallery-strip figure{border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm);position:relative}
+.gallery-strip img{width:100%;aspect-ratio:16/10;transition:transform .6s ease}
+.gallery-strip figure:hover img{transform:scale(1.08)}
+.gallery-strip figcaption{
+  position:absolute;inset:auto 0 0 0;padding:26px 14px 10px;
+  background:linear-gradient(transparent,rgba(18,52,92,.72));color:#fff;font-size:.8rem;font-weight:600;
+}
+
+/* ============================================================
+   PACKAGES PAGE
+   ============================================================ */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:38px}
+.filter-btn{
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;
+  padding:.62rem 1.35rem;border-radius:999px;color:var(--muted);
+  background:var(--card);border:1.5px solid rgba(18,52,92,.14);transition:all .3s;
+}
+.filter-btn:hover{border-color:var(--ocean);color:var(--ocean)}
+.filter-btn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(139,92,246,.32)}
+.package-card.hide{display:none}
+.footnote{
+  max-width:720px;margin:34px auto 0;text-align:center;color:var(--muted);
+  font-size:.86rem;background:var(--card);border-radius:var(--radius-sm);
+  padding:14px 22px;box-shadow:var(--shadow-sm);
+}
+.footnote i{color:var(--ocean);margin-right:6px}
+
+/* ============================================================
+   GALLERY PAGE + LIGHTBOX
+   ============================================================ */
+.gallery-grid{display:grid;gap:clamp(14px,2.5vw,22px);grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.gallery-item{
+  position:relative;border-radius:var(--radius-sm);overflow:hidden;
+  box-shadow:var(--shadow-sm);cursor:zoom-in;aspect-ratio:16/10;
+}
+.gallery-item img{width:100%;height:100%;transition:transform .6s ease}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item__cap{
+  position:absolute;inset:auto 0 0 0;padding:30px 16px 12px;
+  background:linear-gradient(transparent,rgba(18,52,92,.78));color:#fff;
+  font-size:.84rem;font-weight:600;display:flex;align-items:center;gap:8px;
+}
+.gallery-item__cap i{color:var(--amber);font-size:.75rem}
+.gallery-item__zoom{
+  position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.9);color:var(--navy);display:grid;place-items:center;
+  font-size:.8rem;opacity:0;transition:opacity .3s;
+}
+.gallery-item:hover .gallery-item__zoom{opacity:1}
+.gallery-handle{display:inline-flex;align-items:center;gap:8px;font-family:'Outfit',sans-serif;color:var(--ocean);font-weight:600}
+
+.lightbox{
+  position:fixed;inset:0;z-index:3000;display:none;
+  background:rgba(12,32,58,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:24px;
+}
+.lightbox.open{display:flex}
+.lightbox__img{max-width:min(920px,92vw);max-height:76vh;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg)}
+.lightbox__cap{color:#fff;text-align:center;margin-top:14px;font-size:.95rem}
+.lightbox__btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.4);color:#fff;font-size:1.15rem;
+  display:grid;place-items:center;transition:background .3s;
+}
+.lightbox__btn:hover{background:rgba(255,255,255,.3)}
+.lightbox__btn--prev{left:18px}
+.lightbox__btn--next{right:18px}
+.lightbox__close{
+  position:absolute;top:20px;right:22px;width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;
+  font-size:1.05rem;display:grid;place-items:center;transition:background .3s;
+}
+.lightbox__close:hover{background:rgba(255,255,255,.3)}
+.lightbox__counter{position:absolute;top:28px;left:26px;color:rgba(255,255,255,.85);font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-grid{display:grid;gap:clamp(24px,4vw,44px);grid-template-columns:1.15fr .85fr;align-items:start}
+.form-card{background:var(--card);border-radius:var(--radius);padding:clamp(24px,4vw,44px);box-shadow:var(--shadow-sm)}
+.form-card h2{font-size:1.4rem;margin-bottom:6px}
+.form-card>p{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.form-row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.f-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.f-group label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.88rem}
+.f-group label .opt{color:var(--muted);font-weight:500;font-size:.75rem}
+.f-group input,.f-group select,.f-group textarea{
+  font-family:'Inter',sans-serif;font-size:.95rem;color:var(--navy);
+  background:#fbfdff;border:1.5px solid rgba(18,52,92,.16);border-radius:12px;
+  padding:12px 15px;width:100%;transition:border-color .25s,box-shadow .25s;
+}
+.f-group textarea{resize:vertical;min-height:110px}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{
+  outline:none;border-color:var(--ocean);box-shadow:0 0 0 4px rgba(2,132,199,.12);
+}
+.f-group .err{color:#dc2626;font-size:.78rem;font-weight:600;display:none}
+.f-group.invalid input,.f-group.invalid select{border-color:#dc2626}
+.f-group.invalid .err{display:block}
+.form-success{
+  display:none;align-items:flex-start;gap:12px;
+  background:rgba(16,185,129,.1);border:1.5px solid rgba(16,185,129,.4);
+  border-radius:var(--radius-sm);padding:16px 18px;margin-top:18px;
+}
+.form-success.show{display:flex;animation:pop .35s ease}
+.form-success i{color:#059669;font-size:1.3rem;margin-top:2px}
+.form-success p{color:#065f46;font-weight:600;font-size:.94rem}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.office-card{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);margin-bottom:22px}
+.office-card h3{display:flex;align-items:center;gap:10px;font-size:1.1rem;margin-bottom:16px}
+.office-card h3 i{color:var(--coral)}
+.office-list li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(18,52,92,.12);font-size:.92rem;color:var(--muted);align-items:flex-start}
+.office-list li:last-child{border-bottom:none}
+.office-list i{color:var(--ocean);width:18px;text-align:center;margin-top:3px}
+.office-list strong{color:var(--navy)}
+.consult-note{
+  background:var(--grad-soft);border:1.5px solid rgba(139,92,246,.25);
+  border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:22px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.consult-note i{color:var(--violet);font-size:1.2rem;margin-top:3px}
+.consult-note p{font-size:.9rem;color:var(--navy);font-weight:600}
+.consult-note p small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.wa-pill{
+  display:flex;align-items:center;gap:10px;background:#16a34a;color:#fff;
+  border-radius:999px;padding:12px 22px;font-family:'Outfit',sans-serif;
+  font-weight:600;font-size:.92rem;box-shadow:0 8px 22px rgba(22,163,74,.3);
+  transition:transform .3s,box-shadow .3s;margin-bottom:22px;
+}
+.wa-pill:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,163,74,.4)}
+.map-frame{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);border:1.5px solid rgba(2,132,199,.2)}
+.map-frame iframe{display:block;width:100%;height:300px;border:0}
+
+/* ============================================================
+   FOOTER (identical all pages)
+   ============================================================ */
+.site-footer{background:var(--navy);color:rgba(255,255,255,.78);margin-top:0}
+.footer-top{
+  background:var(--grad);color:#fff;padding:clamp(36px,6vw,64px) 0;position:relative;
+}
+.footer-cta{display:grid;gap:22px;grid-template-columns:1.2fr auto;align-items:center}
+.footer-cta h2{color:#fff;font-size:clamp(1.4rem,3.2vw,2.1rem)}
+.footer-cta p{color:rgba(255,255,255,.92);margin-top:8px}
+.footer-cta .btn{justify-self:start}
+.footer-main{padding:clamp(44px,6vw,72px) 0 clamp(24px,4vw,40px)}
+.footer-grid{display:grid;gap:clamp(28px,4vw,48px);grid-template-columns:1.3fr 1fr 1.3fr 1.1fr}
+.footer-col h4{color:#fff;font-family:'Outfit',sans-serif;font-size:.98rem;margin-bottom:16px;letter-spacing:.06em}
+.footer-col p{font-size:.9rem;color:rgba(255,255,255,.72)}
+.footer-links li{margin-bottom:9px}
+.footer-links a{font-size:.9rem;color:rgba(255,255,255,.72);transition:color .25s,padding-left .25s}
+.footer-links a:hover{color:#7dd3fc;padding-left:5px}
+.footer-links a i{color:var(--amber);font-size:.7rem;margin-right:8px}
+.footer-contact li{display:flex;gap:10px;margin-bottom:12px;font-size:.88rem;align-items:flex-start}
+.footer-contact i{color:#7dd3fc;width:16px;margin-top:4px}
+.footer-contact a{color:rgba(255,255,255,.72)}
+.footer-contact a:hover{color:#7dd3fc}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.footer-brand .brand__mark{box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.footer-brand .brand__name{color:#fff}
+.footer-brand .brand__name span{color:#7dd3fc}
+.footer-social{display:flex;gap:10px;margin-top:18px}
+.footer-social a{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;
+  transition:background .3s,transform .3s;font-size:.95rem;
+}
+.footer-social a:hover{background:var(--ocean);transform:translateY(-4px)}
+.footer-hours{margin-top:14px;font-size:.78rem;color:rgba(255,255,255,.6)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:20px 0;text-align:center;font-size:.85rem}
+.footer-bottom p{color:rgba(255,255,255,.65)}
+.footer-bottom i{color:var(--coral)}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.to-top{
+  position:fixed;right:20px;bottom:20px;z-index:1500;
+  width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;
+  display:grid;place-items:center;font-size:1rem;box-shadow:var(--shadow-md);
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:all .35s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{transform:translateY(-4px)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:960px){
+  .contact-grid{grid-template-columns:1fr}
+  .footer-cta{grid-template-columns:1fr;text-align:center}
+  .footer-cta .btn{justify-self:center}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .main-nav{
+    position:fixed;top:var(--header-h);left:0;right:0;z-index:999;
+    background:#fff;flex-direction:column;align-items:stretch;gap:2px;
+    padding:14px 20px 22px;border-bottom:1px solid rgba(18,52,92,.1);
+    box-shadow:0 18px 30px rgba(18,52,92,.12);
+    transform:translateY(-12px);opacity:0;visibility:hidden;transition:all .3s ease;
+  }
+  .main-nav.open{transform:none;opacity:1;visibility:visible}
+  .main-nav a{padding:13px 14px;border-radius:10px}
+  .main-nav a.active::after{bottom:10px}
+  .main-nav a:hover{background:var(--ocean-soft)}
+  .header-cta{display:none}
+  .story-grid{grid-template-columns:1fr}
+  .hero__stats{gap:9px}
+  .hero__chip{padding:8px 14px;font-size:.9rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .form-row{grid-template-columns:1fr}
+  .package-grid{grid-template-columns:1fr}
+  .hero__cta .btn{width:100%}
+  .footer-grid{gap:26px}
+}
+@media (max-width:380px){
+  .container{width:94%}
+  .hero__chip{font-size:.82rem;padding:7px 11px}
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+/* ==== no-JS guard (added by QA) ==== */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.js .reveal{opacity:0!important;transform:translateY(26px)!important;transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible,.js .reveal.is-visible{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-contact:checked ~ #page-contact,
+#sfp-gallery:checked ~ #page-gallery,
+#sfp-packages:checked ~ #page-packages { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target),
+#sf-body:has(.sf-page:target) #page-packages:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<input type="radio" name="sfp" id="sfp-packages" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label> · <label class="sf-lw" for="sfp-packages">Packages</label></nav></noscript>
+<header class="site-header">
+  <div class="container header-inner">
+    <label class="sf-lw" for="sfp-home"><a class="brand" href="#page-home" aria-label="Voyara Travels home">
+      <span class="brand__mark"><i class="fa-solid fa-plane"></i></span>
+      <span>
+        <span class="brand__name">Voyara <span>Travels</span></span>
+        <span class="brand__tag">Calangute · Goa · Est. 2011</span>
+      </span>
+    </a></label>
+    <nav class="main-nav" aria-label="Primary">
+      <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+      <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+      <label class="sf-lw" for="sfp-packages"><a href="#page-packages">Packages</a></label>
+      <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+    </nav>
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--coral btn--sm header-cta"><i class="fa-solid fa-suitcase-rolling"></i> Plan My Trip</a></label>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<!-- ================= HEADER ================= -->
+
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero__bg">
+    <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fc8a09ed8b20.jpg" alt="Golden sunset over a tropical coastline with calm waters" fetchpriority="high" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+  </div>
+  <div class="hero__overlay"></div>
+  <i class="fa-solid fa-plane hero__float hero__float--plane" aria-hidden="true"></i>
+  <i class="fa-solid fa-cloud hero__float hero__float--cloud1" aria-hidden="true"></i>
+  <i class="fa-solid fa-cloud hero__float hero__float--cloud2" aria-hidden="true"></i>
+  <div class="container">
+    <div class="hero__content reveal visible">
+      <span class="hero__kicker"><i class="fa-solid fa-location-dot"></i> Goa · Est. 2011</span>
+      <h1>Journeys You'll<br>Remember Forever</h1>
+      <p class="hero__sub">We craft holidays, not itineraries. <strong>5,000+ trips planned</strong> across India and abroad — every one hand-built by a trip designer who has walked the route first.</p>
+      <div class="hero__cta">
+        <label class="sf-lw" for="sfp-packages"><a href="#page-packages" class="btn btn--coral"><i class="fa-solid fa-earth-asia"></i> Explore Packages</a></label>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost"><i class="fa-solid fa-phone"></i> Free Trip Consultation</a></label>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__chip"><span><i class="fa-solid fa-award"></i> 15 Years</span></div>
+        <div class="hero__chip"><span><i class="fa-solid fa-users"></i> 5,200+ Happy Travellers</span></div>
+        <div class="hero__chip"><span><i class="fa-solid fa-map-marked-alt"></i> 40+ Destinations</span></div>
+        <div class="hero__chip"><span><i class="fa-solid fa-star"></i> 4.9★ Rated</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRENDING PACKAGES ================= -->
+<section class="section" id="packages">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-compass"></i> Trending Now</span>
+      <h2>Trending Packages</h2>
+      <p>Our six most-booked escapes this season — priced per person, twin-sharing, fully customisable.</p>
+    </div>
+    <div class="package-grid">
+
+      <article class="package-card reveal" data-delay="1">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/11f7422a8004.jpg" alt="Kerala backwaters houseboat gliding through palm-lined canals" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 4N / 5D</span><span class="chip chip--cat"><i class="fa-solid fa-water"></i> Domestic</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Kerala Backwaters <small>Alleppey · Munnar · Kochi</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 12 pax</span><span><i class="fa-solid fa-leaf"></i> Eco stays</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹24,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="2">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d5223449c711.jpg" alt="Bali rice terrace with tropical green landscape" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 5N / 6D</span><span class="chip chip--cat"><i class="fa-solid fa-globe"></i> International</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.8</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Bali Escape <small>Ubud · Seminyak · Nusa Penida</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 10 pax</span><span><i class="fa-solid fa-passport"></i> Visa assist</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹58,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="3">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/61856efab966.jpg" alt="Rajasthan palace silhouette at dusk with lake in foreground" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 6N / 7D</span><span class="chip chip--cat"><i class="fa-solid fa-landmark"></i> Domestic</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Rajasthan Royals <small>Jaipur · Udaipur · Jaisalmer</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 14 pax</span><span><i class="fa-solid fa-crown"></i> Heritage suites</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹32,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="1">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a9e081e68898.jpg" alt="Maldives overwater villas on a turquoise lagoon" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 4N / 5D</span><span class="chip chip--cat"><i class="fa-solid fa-heart"></i> Honeymoon</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Maldives Honeymoon <small>Water villa · All-inclusive</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Couples</span><span><i class="fa-solid fa-ring"></i> 2 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹74,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="2">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6a01cf91d1f0.jpg" alt="Andaman island beach with white sand and clear blue water" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 5N / 6D</span><span class="chip chip--cat"><i class="fa-solid fa-umbrella-beach"></i> Domestic</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.7</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Andaman Islands <small>Port Blair · Havelock · Neil</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 12 pax</span><span><i class="fa-solid fa-fish"></i> Snorkelling</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹38,499</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="3">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d79eb3dfc274.jpg" alt="Ladakh mountain road winding through high-altitude Himalayan terrain" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 6N / 7D</span><span class="chip chip--cat"><i class="fa-solid fa-mountain"></i> Adventure</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.8</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Ladakh Road Trip <small>Leh · Nubra · Pangong</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 8 pax</span><span><i class="fa-solid fa-road"></i> SUV convoy</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹29,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p style="text-align:center;margin-top:34px" class="reveal"><label class="sf-lw" for="sfp-packages"><a href="#page-packages" class="btn btn--outline"><i class="fa-solid fa-list-check"></i> View All 8 Packages</a></label></p>
+  </div>
+</section>
+
+<!-- ================= WHY VOYARA ================= -->
+<section class="section section--tint" id="why">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-heart"></i> The Voyara Way</span>
+      <h2>Why Travellers Pick Voyara</h2>
+      <p>Fifteen years, one promise: the holiday you were shown is the holiday you get.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal" data-delay="1">
+        <div class="feature-card__icon"><i class="fa-solid fa-hotel"></i></div>
+        <h3>Handpicked Stays</h3>
+        <p>Every hotel, houseboat and homestay is personally inspected by our team before it enters a package. No surprises on arrival, ever.</p>
+      </div>
+      <div class="feature-card reveal" data-delay="2">
+        <div class="feature-card__icon"><i class="fa-solid fa-receipt"></i></div>
+        <h3>Transparent Pricing</h3>
+        <p>One written quote, line by line. No hidden costs, no last-minute add-ons — what we quote is what you pay.</p>
+      </div>
+      <div class="feature-card reveal" data-delay="3">
+        <div class="feature-card__icon"><i class="fa-solid fa-headset"></i></div>
+        <h3>24×7 On-trip Support</h3>
+        <p>A real trip manager on WhatsApp through your journey. Flight delayed at 2 am? We're awake and already rebooking.</p>
+      </div>
+      <div class="feature-card reveal" data-delay="4">
+        <div class="feature-card__icon"><i class="fa-solid fa-credit-card"></i></div>
+        <h3>Easy EMI</h3>
+        <p>Split any package into 3, 6 or 9-month zero-EMI plans with our banking partners. Book now, breathe later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW WE PLAN ================= -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-route"></i> Four Simple Steps</span>
+      <h2>How We Plan Your Trip</h2>
+      <p>From first message to boarding pass in under 48 hours.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" data-delay="1">
+        <div class="step__num">1</div>
+        <h3>Share Your Dates</h3>
+        <p>Tell us when you want to travel, your budget and who's coming — a two-minute form or one WhatsApp message.</p>
+      </div>
+      <div class="step reveal" data-delay="2">
+        <div class="step__num">2</div>
+        <h3>Get 3 Itineraries</h3>
+        <p>Within 48 hours you receive three hand-built options at different price points, each with real photos and stays.</p>
+      </div>
+      <div class="step reveal" data-delay="3">
+        <div class="step__num">3</div>
+        <h3>Customise Freely</h3>
+        <p>Swap hotels, add a day, change the route — unlimited revisions until the plan feels unmistakably yours.</p>
+      </div>
+      <div class="step reveal" data-delay="4">
+        <div class="step__num">4</div>
+        <h3>Travel Worry-free</h3>
+        <p>Fly out with documents, stays and transfers locked in, and a trip manager reachable around the clock.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTINATION MARQUEE ================= -->
+<div class="marquee-band" aria-label="Destinations we cover">
+  <div class="marquee">
+    <div class="marquee__track" id="mq1">
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Goa</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Kerala</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Rajasthan</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Bali</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Maldives</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Andaman</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Ladakh</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Dubai</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Vietnam</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Switzerland</span>
+    </div>
+    <div class="marquee__track" aria-hidden="true">
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Goa</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Kerala</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Rajasthan</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Bali</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Maldives</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Andaman</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Ladakh</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Dubai</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Vietnam</span>
+      <span class="marquee__chip"><i class="fa-solid fa-map-marker-alt"></i> Switzerland</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-comment-dots"></i> Postcards Back</span>
+      <h2>What Our Travellers Say</h2>
+      <p>Unedited words from people who booked with us this year.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal" data-delay="1">
+        <i class="fa-solid fa-quote-right testi-card__quote" aria-hidden="true"></i>
+        <div class="testi-card__stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"The Kerala houseboat they picked was straight off a postcard, and the driver knew every good stop between Kochi and Munnar. Zero haggling, zero stress — we just showed up and enjoyed."</p>
+        <div class="testi-card__who">
+          <span class="testi-card__avatar">PR</span>
+          <span><strong>Priya &amp; Rohan M.</strong><small>Mumbai · Kerala Backwaters</small></span>
+        </div>
+      </div>
+      <div class="testi-card reveal" data-delay="2">
+        <i class="fa-solid fa-quote-right testi-card__quote" aria-hidden="true"></i>
+        <div class="testi-card__stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"Our Ladakh convoy of four SUVs was managed to the minute — permits, oxygen, even a backup plan when a pass closed. Fifteen years of experience shows on roads like that."</p>
+        <div class="testi-card__who">
+          <span class="testi-card__avatar">AK</span>
+          <span><strong>Anjali K.</strong><small>Bengaluru · Ladakh Road Trip</small></span>
+        </div>
+      </div>
+      <div class="testi-card reveal" data-delay="3">
+        <i class="fa-solid fa-quote-right testi-card__quote" aria-hidden="true"></i>
+        <div class="testi-card__stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+        <p>"Honeymoon in the Maldives, planned entirely over WhatsApp while we were both working full-time. The water villa upgrade they fought for was the highlight of the trip."</p>
+        <div class="testi-card__who">
+          <span class="testi-card__avatar">S&amp;N</span>
+          <span><strong>Shreya &amp; Nikhil D.</strong><small>Delhi · Maldives Honeymoon</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section class="section" id="book-early">
+  <div class="container">
+    <div class="cta-band reveal">
+      <i class="fa-solid fa-sun cta-band__float" style="top:22px;left:26px" aria-hidden="true"></i>
+      <i class="fa-solid fa-plane cta-band__float" style="bottom:22px;right:34px;transform:rotate(-15deg)" aria-hidden="true"></i>
+      <h2>Summer slots fill fast</h2>
+      <p>Book 60 days early &amp; save 15% on all summer-departure packages.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--coral"><i class="fa-solid fa-bolt"></i> Claim My Early-bird Discount</a></label>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+
+<a href="#top" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+</section><section class="sf-page" id="page-about">
+<section class="page-hero">
+  <i class="fa-solid fa-cloud page-hero__float" style="top:12%;left:8%;font-size:2.4rem" aria-hidden="true"></i>
+  <i class="fa-solid fa-plane page-hero__float" style="bottom:14%;right:10%;font-size:2.2rem;transform:rotate(-15deg)" aria-hidden="true"></i>
+  <div class="container">
+    <span class="hero__kicker"><i class="fa-solid fa-location-dot"></i> GOA · EST. 2011</span>
+    <i class="fa-solid fa-heart page-hero__icon" aria-hidden="true"></i>
+    <h1>Built by Travellers,<br>for Travellers</h1>
+    <p>One Goan couple, one desk in Calangute, and a stubborn belief that holidays should feel like holidays.</p>
+  </div>
+</section>
+
+
+<!-- ================= STORY ================= -->
+<section class="section" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-media reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ee350e7050c7.jpg" alt="Founders reviewing travel maps and itineraries at the original Calangute desk" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="story-media__badge"><i class="fa-solid fa-map-pin"></i> Calangute, Goa — since 2011</span>
+      </div>
+      <div class="story-copy reveal" data-delay="2">
+        <span class="sec-kicker" style="display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ocean);margin-bottom:10px"><i class="fa-solid fa-book-open" style="color:var(--amber)"></i> Our Story</span>
+        <h2>It started with one desk and a secondhand scooter</h2>
+        <p class="dropcap">In 2011, <strong>Rita and Savio D'Souza</strong> — a Goan couple who had spent their honeymoon savings backpacking through south India — opened a single office in Calangute with a folding table, a landline and a scooter for airport pickups. The first ten clients were neighbours; the next fifty were their relatives.</p>
+        <p>Word travelled faster than the scooter. Fifteen years later, that one desk has grown into a team of trip designers who have personally walked, eaten and slept at every route we sell — <strong>40+ destinations</strong> across India, Southeast Asia and the Indian Ocean, all planned from the same little office by the Calangute circle.</p>
+        <div class="founder-note">
+          <p><strong>Our promise hasn't changed:</strong> we only sell a holiday we would take ourselves. If a hotel isn't good enough for our family, it isn't good enough for yours. — Rita &amp; Savio D'Souza, Founders</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION + COUNTERS ================= -->
+<section class="section" id="mission">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-bullseye"></i> Our Mission</span>
+      <h2>Holidays measured in memories, not miles</h2>
+      <p>To make a well-crafted journey as easy to book as a movie ticket — honest prices, small groups and local expertise at every turn.</p>
+    </div>
+    <div class="stats-band reveal">
+      <div class="stats-grid">
+        <div class="stat"><div class="stat__icon"><i class="fa-solid fa-calendar-check"></i></div><div class="stat__num" data-count="15">15</div><div class="stat__label">Years of Craft</div></div>
+        <div class="stat"><div class="stat__icon"><i class="fa-solid fa-users"></i></div><div class="stat__num" data-count="5200" data-suffix="+">5,200</div><div class="stat__label">Happy Travellers</div></div>
+        <div class="stat"><div class="stat__icon"><i class="fa-solid fa-earth-asia"></i></div><div class="stat__num" data-count="40" data-suffix="+">40</div><div class="stat__label">Destinations</div></div>
+        <div class="stat"><div class="stat__icon"><i class="fa-solid fa-face-smile"></i></div><div class="stat__num" data-count="4.9" data-decimals="1" data-suffix="★">4.9</div><div class="stat__label">Average Rating</div></div>
+        <div class="stat"><div class="stat__icon"><i class="fa-solid fa-suitcase-rolling"></i></div><div class="stat__num" data-count="5000" data-suffix="+">5,000</div><div class="stat__label">Trips Planned</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VALUES ================= -->
+<section class="section section--tint" id="values">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-compass"></i> What We Stand For</span>
+      <h2>Three values, zero exceptions</h2>
+      <p>Every itinerary that leaves our office passes these three tests first.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal" data-delay="1">
+        <div class="feature-card__icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+        <h3>Local Expertise</h3>
+        <p>Our designers are from the places they plan — Goan beach routes, Kerala backwater villages, Ladakhi passes. You get the aunty's-best-shack advice, not a search engine's.</p>
+      </div>
+      <div class="feature-card reveal" data-delay="2">
+        <div class="feature-card__icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h3>Honest Pricing</h3>
+        <p>One written quote with every line item visible. We'd rather lose a booking to a cheaper operator than win one with a hidden cost that surfaces on day three.</p>
+      </div>
+      <div class="feature-card reveal" data-delay="3">
+        <div class="feature-card__icon"><i class="fa-solid fa-user-group"></i></div>
+        <h3>Small Groups</h3>
+        <p>Departures cap at 8–14 travellers. Small enough to know everyone's coffee order by day two, big enough to keep costs fair and friendships real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-user-tie"></i> Meet The Trip Designers</span>
+      <h2>The people who'll plan yours</h2>
+      <p>Four designers, four home turfs — each one has walked their routes personally.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal" data-delay="1">
+        <div class="team-card__media"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/83dc4a89d429.jpg" alt="Rita D'Souza, co-founder and lead trip designer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+        <div class="team-card__body"><h3>Rita D'Souza</h3><p>Co-founder · South India</p><small>Backwater-route specialist; has logged 40+ houseboat nights on Vembanad Lake.</small></div>
+      </div>
+      <div class="team-card reveal" data-delay="2">
+        <div class="team-card__media"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/16e0bc962945.jpg" alt="Savio D'Souza, co-founder and operations lead" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+        <div class="team-card__body"><h3>Savio D'Souza</h3><p>Co-founder · Operations</p><small>Runs the 24×7 on-trip desk; his phone has answered at 3 am for 15 years straight.</small></div>
+      </div>
+      <div class="team-card reveal" data-delay="3">
+        <div class="team-card__media"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/45c1a8c77f66.jpg" alt="Melissa Fernandes, trip designer for international routes" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+        <div class="team-card__body"><h3>Melissa Fernandes</h3><p>Trip Designer · International</p><small>Bali, Vietnam and Maldives routes; personally re-inspects every villa each monsoon.</small></div>
+      </div>
+      <div class="team-card reveal" data-delay="4">
+        <div class="team-card__media"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/de41d0248808.jpg" alt="Arjun Rane, trip designer for adventure routes" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+        <div class="team-card__body"><h3>Arjun Rane</h3><p>Trip Designer · Adventure</p><small>Ladakh and Meghalaya convoy lead; certified first-responder on high-altitude drives.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AWARDS / PRESS ================= -->
+<section class="section section--tint" id="awards">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-trophy"></i> Recognition</span>
+      <h2>Badges we're proud of</h2>
+      <p>Print may fade; the standards behind them don't.</p>
+    </div>
+    <div class="badge-grid reveal">
+      <span class="press-badge"><i class="fa-solid fa-award"></i><span>Goa Tourism Partner 2023<small>Recognised tour operator</small></span></span>
+      <span class="press-badge"><i class="fa-solid fa-certificate"></i><span>IATA-affiliated Partner Agents<small>Ticketing &amp; freight standards</small></span></span>
+      <span class="press-badge"><i class="fa-solid fa-newspaper"></i><span>Featured in "Herald Goa"<small>2019 · Small-operator spotlight</small></span></span>
+      <span class="press-badge"><i class="fa-solid fa-star"></i><span>4.9★ Google Rating<small>5,200+ travellers surveyed</small></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY STRIP ================= -->
+<section class="section" id="moments">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-images"></i> Moments From Our Trips</span>
+      <h2>Three frames we keep coming back to</h2>
+      <p>A longer album lives in our gallery — these are the favourites.</p>
+    </div>
+    <div class="gallery-strip">
+      <figure class="reveal" data-delay="1"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/11f7422a8004.jpg" alt="Kerala houseboat drifting through Alleppey canals" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><figcaption>Kerala houseboat, Alleppey</figcaption></figure>
+      <figure class="reveal" data-delay="2"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/61856efab966.jpg" alt="Udaipur city palace glowing at dusk" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><figcaption>Udaipur at dusk</figcaption></figure>
+      <figure class="reveal" data-delay="3"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6a01cf91d1f0.jpg" alt="Andaman beach with white sand and turquoise shallows" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><figcaption>Radhanagar Beach, Andaman</figcaption></figure>
+    </div>
+    <p style="text-align:center;margin-top:34px" class="reveal"><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="btn btn--outline"><i class="fa-solid fa-images"></i> Open Full Gallery</a></label></p>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Meet us in Calangute</h2>
+      <p>Drop by for a chai and a chat — or let a trip designer call you back within 2 hours.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--coral"><i class="fa-solid fa-phone"></i> Book a Free Consultation</a></label>
+    </div>
+  </div>
+</section>
+
+
+
+<a href="#top" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+</section><section class="sf-page" id="page-contact">
+<section class="page-hero">
+  <i class="fa-solid fa-cloud page-hero__float" style="top:12%;left:8%;font-size:2.4rem" aria-hidden="true"></i>
+  <i class="fa-solid fa-plane page-hero__float" style="bottom:14%;right:10%;font-size:2.2rem;transform:rotate(-15deg)" aria-hidden="true"></i>
+  <div class="container">
+    <span class="hero__kicker"><i class="fa-solid fa-location-dot"></i> GOA · EST. 2011</span>
+    <i class="fa-solid fa-envelope-open-text page-hero__icon" aria-hidden="true"></i>
+    <h1>Let&#39;s Plan Your Trip</h1>
+    <p>Two minutes of your details buys you a call from a trip designer — within 2 hours, office hours permitting.</p>
+  </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="enquiry">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-paper-plane"></i> Trip Enquiry</span>
+      <h2>Tell us where your heart is set</h2>
+      <p>Fill what you know, leave what you don't — a designer will fill the gaps on the call.</p>
+    </div>
+    <div class="contact-grid">
+
+      <!-- FORM -->
+      <div class="form-card reveal">
+        <h2>Trip Enquiry Form</h2>
+        <p>Fields marked * are required. Email is optional if you prefer a call.</p>
+        <form id="enquiry-form" novalidate>
+          <div class="form-row">
+            <div class="f-group">
+              <label for="f-name">Full Name *</label>
+              <input type="text" id="f-name" name="name" placeholder="e.g. Alisha D'Souza" autocomplete="name">
+              <span class="err">Please enter your name (min 2 letters).</span>
+            </div>
+            <div class="f-group">
+              <label for="f-phone">Phone (10-digit) *</label>
+              <input type="tel" id="f-phone" name="phone" placeholder="e.g. 98110 88776" autocomplete="tel" maxlength="12">
+              <span class="err">Enter a valid 10-digit Indian mobile number.</span>
+            </div>
+          </div>
+          <div class="f-group">
+            <label for="f-email">Email <span class="opt">(optional)</span></label>
+            <input type="email" id="f-email" name="email" placeholder="you@example.com" autocomplete="email">
+            <span class="err">That email doesn't look right — check the spelling.</span>
+          </div>
+          <div class="form-row">
+            <div class="f-group">
+              <label for="f-dest">Destination *</label>
+              <select id="f-dest" name="destination">
+                <option value="">— Choose a destination —</option>
+                <option>Goa</option>
+                <option>Kerala</option>
+                <option>Rajasthan</option>
+                <option>Bali</option>
+                <option>Maldives</option>
+                <option>Andaman</option>
+                <option>Ladakh</option>
+                <option>Dubai</option>
+                <option>Vietnam</option>
+                <option>Switzerland</option>
+                <option>Somewhere new — suggest me</option>
+              </select>
+              <span class="err">Pick a destination (or "Somewhere new").</span>
+            </div>
+            <div class="f-group">
+              <label for="f-month">Travel Month *</label>
+              <select id="f-month" name="month">
+                <option value="">— Select a month —</option>
+                <option>January 2027</option><option>February 2027</option><option>March 2027</option>
+                <option>April 2027</option><option>May 2027</option><option>June 2027</option>
+                <option>July 2027</option><option>August 2027</option><option>September 2027</option>
+                <option>October 2027</option><option>November 2027</option><option>December 2027</option>
+              </select>
+              <span class="err">When are you planning to travel?</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="f-group">
+              <label for="f-trav">Travellers (1–30) *</label>
+              <input type="number" id="f-trav" name="travellers" min="1" max="30" placeholder="e.g. 4">
+              <span class="err">Enter a number between 1 and 30.</span>
+            </div>
+            <div class="f-group">
+              <label for="f-budget">Budget Band</label>
+              <select id="f-budget" name="budget">
+                <option value="">— Choose a budget —</option>
+                <option>Under ₹25,000 per person</option>
+                <option>₹25,000 – ₹50,000 per person</option>
+                <option>₹50,000 – ₹1,00,000 per person</option>
+                <option>₹1,00,000+ per person</option>
+              </select>
+              <span class="err">Pick a budget band (or skip it).</span>
+            </div>
+          </div>
+          <div class="f-group">
+            <label for="f-msg">Message <span class="opt">(optional)</span></label>
+            <textarea id="f-msg" name="message" placeholder="Anything we should know — kids in the group, honeymoon surprise, vegetarian meals, fear of boats..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--coral btn--block"><i class="fa-solid fa-paper-plane"></i> Send Enquiry</button>
+          <div class="form-success" role="status">
+            <i class="fa-solid fa-circle-check"></i>
+            <p>Enquiry received! A trip designer will call you within 2 hours.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- SIDE -->
+      <aside>
+        <div class="office-card reveal" data-delay="1">
+          <h3><i class="fa-solid fa-store"></i> Our Calangute Office</h3>
+          <ul class="office-list">
+            <li><i class="fa-solid fa-location-dot"></i><span><strong>Holiday Lane, Calangute,<br>Goa 403516</strong></span></li>
+            <li><i class="fa-solid fa-phone"></i><span><a href="tel:+919011088776" style="color:var(--ocean)">+91 90110 88776</a></span></li>
+            <li><i class="fa-solid fa-envelope"></i><span><a href="mailto:hello@voyara.in" style="color:var(--ocean)">hello@voyara.in</a></span></li>
+            <li><i class="fa-regular fa-clock"></i><span>Mon–Sat · 9:00–19:00</span></li>
+            <li><i class="fa-solid fa-certificate"></i><span>IATA-affiliated partner agents</span></li>
+          </ul>
+        </div>
+        <div class="consult-note reveal" data-delay="2">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <p>Free 30-min trip consultation · custom itinerary in 48 hrs
+            <small>No fee, no obligation — three itinerary options before you commit to anything.</small>
+          </p>
+        </div>
+        <a class="wa-pill reveal" data-delay="3" href="https://wa.me/919011088776?text=Hi%20Voyara%2C%20I%27d%20like%20to%20plan%20a%20trip" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp" style="font-size:1.3rem"></i> WhatsApp us — usually replies in minutes
+        </a>
+        <div class="map-frame reveal" data-delay="4">
+          <iframe title="Map of Calangute, Goa — Voyara Travels office" src="https://www.google.com/maps?q=Calangute+Goa&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+
+
+<a href="#top" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+</section><section class="sf-page" id="page-gallery">
+<section class="page-hero">
+  <i class="fa-solid fa-cloud page-hero__float" style="top:12%;left:8%;font-size:2.4rem" aria-hidden="true"></i>
+  <i class="fa-solid fa-plane page-hero__float" style="bottom:14%;right:10%;font-size:2.2rem;transform:rotate(-15deg)" aria-hidden="true"></i>
+  <div class="container">
+    <span class="hero__kicker"><i class="fa-solid fa-location-dot"></i> GOA · EST. 2011</span>
+    <i class="fa-solid fa-camera-retro page-hero__icon" aria-hidden="true"></i>
+    <h1>Every photo, a story</h1>
+    <p>Real frames from real Voyara trips — tap one to open it full-size.</p>
+  </div>
+</section>
+
+
+<!-- ================= GALLERY ================= -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-images"></i> @voyara.travels</span>
+      <h2>Moments from our trips</h2>
+      <p>Ten destinations, zero filters. Follow the handle for the daily feed.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gallery-item reveal" data-delay="1">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/11f7422a8004.jpg" alt="Kerala backwaters houseboat gliding through palm-lined canals" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Kerala houseboat, Alleppey</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="2">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/61856efab966.jpg" alt="Rajasthan palace silhouette at dusk with lake in foreground" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Udaipur at dusk</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="3">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a9e081e68898.jpg" alt="Maldives overwater villas on a turquoise lagoon" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Overwater villas, Maldives</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="4">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d5223449c711.jpg" alt="Bali rice terrace with tropical green landscape" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Rice terraces, Ubud</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="1">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6a01cf91d1f0.jpg" alt="Andaman island beach with white sand and clear blue water" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Radhanagar Beach, Andaman</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="2">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d79eb3dfc274.jpg" alt="Ladakh mountain road winding through high-altitude Himalayan terrain" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Pangong route, Ladakh</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="3">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d340c9cbde93.jpg" alt="Vietnam lantern-lit riverside street at dusk" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Lantern street, Hoi An</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="4">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fc8a09ed8b20.jpg" alt="Golden sunset over a tropical coastline with calm waters" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Goa monsoon evening</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="1">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dc54e366248b.jpg" alt="Misty green hills and valleys of Meghalaya" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Cloud country, Meghalaya</figcaption>
+      </figure>
+      <figure class="gallery-item reveal" data-delay="2">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bd9191eb2b08.jpg" alt="Serene lake with mountains reflecting in still water" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <span class="gallery-item__zoom"><i class="fa-solid fa-expand"></i></span>
+        <figcaption class="gallery-item__cap"><i class="fa-solid fa-location-dot"></i> Lake district of the south</figcaption>
+      </figure>
+    </div>
+    <p style="text-align:center;margin-top:38px" class="reveal">
+      <label class="sf-lw" for="sfp-contact"><a class="gallery-handle" href="#page-contact" style="margin-right:24px"><i class="fa-solid fa-paper-plane"></i> Been somewhere like this? Enquire</a></label>
+      <label class="sf-lw" for="sfp-packages"><a class="gallery-handle" href="#page-packages"><i class="fa-solid fa-suitcase-rolling"></i> Browse packages</a></label>
+    </p>
+  </div>
+</section>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+  <span class="lightbox__counter">1 / 10</span>
+  <button class="lightbox__close" aria-label="Close lightbox"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lightbox__btn lightbox__btn--prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+  <img class="lightbox__img" src="" alt="">
+  <p class="lightbox__cap"></p>
+  <button class="lightbox__btn lightbox__btn--next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+
+
+<a href="#top" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+</section><section class="sf-page" id="page-packages">
+<!-- ================= HEADER ================= -->
+
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <i class="fa-solid fa-cloud page-hero__float" style="top:12%;left:8%;font-size:2.4rem" aria-hidden="true"></i>
+  <i class="fa-solid fa-plane page-hero__float" style="bottom:14%;right:10%;font-size:2.2rem;transform:rotate(-15deg)" aria-hidden="true"></i>
+  <div class="container">
+    <span class="hero__kicker"><i class="fa-solid fa-location-dot"></i> GOA · EST. 2011</span>
+    <i class="fa-solid fa-suitcase-rolling page-hero__icon" aria-hidden="true"></i>
+    <h1>Pick Your Next Story</h1>
+    <p>Eight hand-built journeys, filterable by mood — every price includes hotels, meals, cabs and sightseeing.</p>
+  </div>
+</section>
+
+<!-- ================= PACKAGES + FILTER ================= -->
+<section class="section" id="list">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker"><i class="fa-solid fa-compass"></i> All Packages</span>
+      <h2>Filter by your mood</h2>
+      <p>Click a filter to jump between domestic classics, far-away escapes, honeymoons and adrenaline.</p>
+    </div>
+    <div class="filter-bar reveal" role="tablist" aria-label="Package filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="domestic">Domestic</button>
+      <button class="filter-btn" data-filter="international">International</button>
+      <button class="filter-btn" data-filter="honeymoon">Honeymoon</button>
+      <button class="filter-btn" data-filter="adventure">Adventure</button>
+    </div>
+    <div class="package-grid">
+      <article class="package-card reveal" data-delay="1" data-category="domestic">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/11f7422a8004.jpg" alt="Kerala backwaters houseboat gliding through palm-lined canals" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 4N / 5D</span><span class="chip chip--cat"><i class="fa-solid fa-water"></i> Domestic</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Kerala Backwaters <small>Alleppey · Munnar · Kochi</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 12 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹24,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="2" data-category="international">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d5223449c711.jpg" alt="Bali rice terrace with tropical green landscape" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 5N / 6D</span><span class="chip chip--cat"><i class="fa-solid fa-globe"></i> International</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.8</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Bali Escape <small>Ubud · Seminyak · Nusa Penida</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 10 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹58,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="3" data-category="domestic">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/61856efab966.jpg" alt="Rajasthan palace silhouette at dusk with lake in foreground" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 6N / 7D</span><span class="chip chip--cat"><i class="fa-solid fa-landmark"></i> Domestic</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Rajasthan Royals <small>Jaipur · Udaipur · Jaisalmer</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 14 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹32,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="1" data-category="honeymoon">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a9e081e68898.jpg" alt="Maldives overwater villas on a turquoise lagoon" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 4N / 5D</span><span class="chip chip--cat"><i class="fa-solid fa-heart"></i> Honeymoon</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Maldives Honeymoon <small>Water villa · All-inclusive</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Couples · 2 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹74,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="2" data-category="domestic">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6a01cf91d1f0.jpg" alt="Andaman island beach with white sand and clear blue water" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 5N / 6D</span><span class="chip chip--cat"><i class="fa-solid fa-umbrella-beach"></i> Domestic</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.7</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Andaman Islands <small>Port Blair · Havelock · Neil</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 12 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹38,499</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="3" data-category="adventure domestic">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d79eb3dfc274.jpg" alt="Ladakh mountain road winding through high-altitude Himalayan terrain" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 6N / 7D</span><span class="chip chip--cat"><i class="fa-solid fa-mountain"></i> Adventure</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.8</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Ladakh Road Trip <small>Leh · Nubra · Pangong</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 8 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹29,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="1" data-category="domestic">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dc54e366248b.jpg" alt="Suspended living root bridges over Meghalaya streams" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 5N / 6D</span><span class="chip chip--cat"><i class="fa-solid fa-tree"></i> Domestic</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.8</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Meghalaya Living Roots <small>Shillong · Cherrapunji · Dawki</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 10 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹27,499</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="package-card reveal" data-delay="2" data-category="international">
+        <div class="package-card__media">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d340c9cbde93.jpg" alt="Vietnam lantern-lit riverside street at dusk" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f5fafe'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f5fafe'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f5fafe'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f5fafe'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f5fafe'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <div class="package-card__chips"><span class="chip"><i class="fa-regular fa-clock"></i> 6N / 7D</span><span class="chip chip--cat"><i class="fa-solid fa-globe"></i> International</span></div>
+          <span class="package-card__rating"><i class="fa-solid fa-star"></i> 4.8</span>
+        </div>
+        <div class="package-card__body">
+          <h3 class="package-card__name">Vietnam Discovery <small>Hanoi · Ha Long · Hoi An</small></h3>
+          <div class="package-card__meta"><span><i class="fa-solid fa-user-group"></i> Max 12 pax</span></div>
+          <div class="inclusions">
+            <span><i class="fa-solid fa-hotel"></i> Hotel</span><span><i class="fa-solid fa-utensils"></i> Meals</span><span><i class="fa-solid fa-taxi"></i> Cab</span><span><i class="fa-solid fa-camera-retro"></i> Sightseeing</span>
+          </div>
+          <div class="package-card__foot">
+            <div class="price"><small>Per person</small><strong>₹62,999</strong></div>
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ocean btn--sm">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="footnote reveal"><i class="fa-solid fa-circle-info"></i>Prices per person on twin-sharing · visa/flight options at checkout · customisation free.</p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+
+<a href="#top" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+</section>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container footer-cta">
+      <div>
+        <h2>Ready when you are</h2>
+        <p>Tell us your dates — a trip designer will call you back within 2 hours.</p>
+      </div>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--coral"><i class="fa-solid fa-paper-plane"></i> Start Planning</a></label>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="brand__mark"><i class="fa-solid fa-plane"></i></span>
+          <span><span class="brand__name" style="color:#fff">Voyara <span>Travels</span></span><span class="brand__tag">Calangute · Goa · Est. 2011</span></span>
+        </div>
+        <p>A Goa-born tour operator crafting journeys across 40+ destinations since 2011 — handpicked stays, honest pricing and support that answers at midnight.</p>
+        <div class="footer-social">
+          <label class="sf-lw" for="sfp-home"><a href="#page-home" aria-label="Voyara Travels on Facebook"><i class="fa-brands fa-facebook-f"></i></a></label>
+          <label class="sf-lw" for="sfp-home"><a href="#page-home" aria-label="Voyara Travels on Instagram"><i class="fa-brands fa-instagram"></i></a></label>
+          <label class="sf-lw" for="sfp-home"><a href="#page-home" aria-label="Voyara Travels on X"><i class="fa-brands fa-x-twitter"></i></a></label>
+          <label class="sf-lw" for="sfp-home"><a href="#page-home" aria-label="Voyara Travels on YouTube"><i class="fa-brands fa-youtube"></i></a></label>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-chevron-right"></i>Home</a></label></li>
+          <li><label class="sf-lw" for="sfp-about"><a href="#page-about"><i class="fa-solid fa-chevron-right"></i>About Us</a></label></li>
+          <li><label class="sf-lw" for="sfp-packages"><a href="#page-packages"><i class="fa-solid fa-chevron-right"></i>Packages</a></label></li>
+          <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery"><i class="fa-solid fa-chevron-right"></i>Gallery</a></label></li>
+          <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact"><i class="fa-solid fa-chevron-right"></i>Contact</a></label></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i><span>Holiday Lane, Calangute,<br>Goa 403516</span></li>
+          <li><i class="fa-solid fa-phone"></i><a href="tel:+919011088776">+91 90110 88776</a></li>
+          <li><i class="fa-solid fa-envelope"></i><a href="mailto:hello@voyara.in">hello@voyara.in</a></li>
+          <li><i class="fa-regular fa-clock"></i><span>Mon–Sat · 9:00–19:00</span></li>
+          <li><i class="fa-solid fa-certificate"></i><span>IATA-affiliated partner agents</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Destinations</h4>
+        <ul class="footer-links">
+          <li><label class="sf-lw" for="sfp-packages"><a href="#page-packages"><i class="fa-solid fa-map-marker-alt"></i>Kerala Backwaters</a></label></li>
+          <li><label class="sf-lw" for="sfp-packages"><a href="#page-packages"><i class="fa-solid fa-map-marker-alt"></i>Bali Escape</a></label></li>
+          <li><label class="sf-lw" for="sfp-packages"><a href="#page-packages"><i class="fa-solid fa-map-marker-alt"></i>Maldives Honeymoon</a></label></li>
+          <li><label class="sf-lw" for="sfp-packages"><a href="#page-packages"><i class="fa-solid fa-map-marker-alt"></i>Ladakh Road Trip</a></label></li>
+          <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery"><i class="fa-solid fa-map-marker-alt"></i>Andaman Islands</a></label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p><i class="fa-solid fa-plane"></i> © <span id="year"></span> Voyara Travels Pvt Ltd. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+/* ============================================================
+   Voyara Travels — main.js
+   nav toggle | header scroll | reveal stagger | counters |
+   package filter | lightbox | enquiry form | back-to-top | year
+   ============================================================ */
+(function () {
+  try{document.documentElement.classList.add('js')}catch(e){}
+
+  'use strict';
+
+  /* ---------- year ---------- */
+  document.querySelectorAll('#year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- mobile nav ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); toggle.classList.remove('open'); });
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target) && !toggle.contains(e.target) && nav.classList.contains('open')) {
+        nav.classList.remove('open'); toggle.classList.remove('open');
+      }
+    });
+  }
+
+  /* ---------- header on scroll + back-to-top ---------- */
+  var header = document.querySelector('.site-header');
+  var toTop = document.querySelector('.to-top');
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle('scrolled', y > 12);
+    if (toTop) toTop.classList.toggle('show', y > 420);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---------- reveal stagger ---------- */
+  var revEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+    revEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* ---------- animated counters ---------- */
+  function animate(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var dec = el.getAttribute('data-decimals') ? parseInt(el.getAttribute('data-decimals'), 10) : 0;
+    var dur = 1600, t0 = null;
+    function tick(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      el.textContent = dec ? val.toFixed(dec) : Math.round(val).toLocaleString('en-IN');
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = dec ? target.toFixed(dec) : target.toLocaleString('en-IN');
+    }
+    requestAnimationFrame(tick);
+    el.dataset.done = '1';
+    if (suffix) {
+      /* append suffix via sibling if provided in markup as <span> */
+    }
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && counters.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !en.target.dataset.done) { animate(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(function (el) {
+      var t = parseFloat(el.getAttribute('data-count'));
+      var d = el.getAttribute('data-decimals');
+      el.textContent = d ? t.toFixed(parseInt(d, 10)) : t.toLocaleString('en-IN');
+    });
+  }
+
+  /* ---------- package filter (packages.html) ---------- */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var pkgCards = document.querySelectorAll('.package-card[data-category]');
+  if (filterBtns.length && pkgCards.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var cat = btn.getAttribute('data-filter');
+        pkgCards.forEach(function (card) {
+          var match = (cat === 'all') || card.getAttribute('data-category').indexOf(cat) !== -1;
+          card.classList.toggle('hide', !match);
+          if (match) {
+            card.classList.remove('visible');
+            void card.offsetWidth; /* restart reveal transition */
+            requestAnimationFrame(function () { card.classList.add('visible'); });
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- lightbox (gallery.html) ---------- */
+  var lb = document.querySelector('.lightbox');
+  if (lb) {
+    var lbImg = lb.querySelector('.lightbox__img');
+    var lbCap = lb.querySelector('.lightbox__cap');
+    var lbCount = lb.querySelector('.lightbox__counter');
+    var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+    var cur = 0;
+
+    function show(i) {
+      if (!items.length) return;
+      cur = (i + items.length) % items.length;
+      var it = items[cur];
+      var img = it.querySelector('img');
+      var cap = it.querySelector('.gallery-item__cap');
+      lbImg.src = img.getAttribute('src');
+      lbImg.alt = img.alt || '';
+      lbCap.textContent = cap ? cap.textContent.trim() : (img.alt || '');
+      lbCount.textContent = (cur + 1) + ' / ' + items.length;
+    }
+    function openLb(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+
+    items.forEach(function (it, idx) {
+      it.addEventListener('click', function () { openLb(idx); });
+      it.addEventListener('keydown', function (e) { if (e.key === 'Enter') openLb(idx); });
+      it.setAttribute('tabindex', '0');
+      it.setAttribute('role', 'button');
+      it.setAttribute('aria-label', 'Open image: ' + ((it.querySelector('img') || {}).alt || ''));
+    });
+    var prevBtn = lb.querySelector('.lightbox__btn--prev');
+    var nextBtn = lb.querySelector('.lightbox__btn--next');
+    var closeBtn = lb.querySelector('.lightbox__close');
+    if (prevBtn) prevBtn.addEventListener('click', function () { show(cur - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { show(cur + 1); });
+    if (closeBtn) closeBtn.addEventListener('click', closeLb);
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+  }
+
+  /* ---------- enquiry form validation (contact.html) ---------- */
+  var form = document.getElementById('enquiry-form');
+  if (form) {
+    var success = form.querySelector('.form-success');
+    function setErr(group, on) {
+      if (group) group.classList.toggle('invalid', on);
+    }
+    function groupOf(input) { return input.closest('.f-group'); }
+    function validatePhone(v) { return /^[6-9]\d{9}$/.test(v.replace(/\s/g, '')); }
+    function validateEmail(v) { return v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+
+      var name = form.querySelector('#f-name');
+      if (name && name.value.trim().length < 2) { setErr(groupOf(name), true); ok = false; }
+      else setErr(groupOf(name), false);
+
+      var phone = form.querySelector('#f-phone');
+      if (phone && !validatePhone(phone.value)) { setErr(groupOf(phone), true); ok = false; }
+      else setErr(groupOf(phone), false);
+
+      var email = form.querySelector('#f-email');
+      if (email && !validateEmail(email.value.trim())) { setErr(groupOf(email), true); ok = false; }
+      else setErr(groupOf(email), false);
+
+      var dest = form.querySelector('#f-dest');
+      if (dest && !dest.value) { setErr(groupOf(dest), true); ok = false; }
+      else setErr(groupOf(dest), false);
+
+      var month = form.querySelector('#f-month');
+      if (month && !month.value) { setErr(groupOf(month), true); ok = false; }
+      else setErr(groupOf(month), false);
+
+      var trav = form.querySelector('#f-trav');
+      var tv = parseInt(trav && trav.value, 10);
+      if (!trav || isNaN(tv) || tv < 1 || tv > 30) { setErr(groupOf(trav), true); ok = false; }
+      else setErr(groupOf(trav), false);
+
+      if (!ok) {
+        if (success) success.classList.remove('show');
+        var firstBad = form.querySelector('.f-group.invalid input, .f-group.invalid select');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+      if (success) success.classList.add('show');
+      form.reset();
+      if (success) success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    /* live-clear errors while typing */
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      el.addEventListener('input', function () { setErr(groupOf(el), false); });
+      el.addEventListener('change', function () { setErr(groupOf(el), false); });
+    });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>

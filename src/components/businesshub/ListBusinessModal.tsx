@@ -21,6 +21,8 @@ import {
 import { useApp } from '@/store/app'
 import { useI18n } from '@/store/i18n'
 import { generateBusinessWebsite, withPreviewEditor, MIN_IMAGES, type BusinessData } from '@/lib/template-engine'
+import { isPremiumTemplate, pickPremiumTemplate, premiumTemplatePages } from '@/lib/premium-templates/meta'
+import { usePremiumTemplateHtml } from '@/lib/premium-templates/client'
 import { profileFor } from '@/lib/site-engine/categories'
 import { directBusinessWebsite } from '@/lib/site-engine/ai-director'
 import { DEFAULT_HERO_IMAGES, defaultHeroImages } from '@/lib/templates/samples'
@@ -156,7 +158,10 @@ function siteContentJson(
   copy: SiteCopyFields,
   texts: Record<string, string> = {},
   stockCredits = '',
-  studio: SiteStudio = {}
+  studio: SiteStudio = {},
+  images: Record<string, string> = {},
+  theme: Record<string, string> = {},
+  products: Record<string, string> = {}
 ): string {
   const out: Record<string, unknown> = {}
   for (const [key, value] of Object.entries(copy)) {
@@ -169,6 +174,28 @@ function siteContentJson(
     if (trimmed) cleanedTexts[key] = trimmed
   }
   if (Object.keys(cleanedTexts).length > 0) out.texts = cleanedTexts
+  const cleanedImages: Record<string, string> = {}
+  for (const [key, value] of Object.entries(images)) {
+    const url = String(value ?? '').trim()
+    if (/^(https?:\/\/|data:image\/|\/)/i.test(url) && /^[a-z][a-z0-9]*\.\d+(>[a-z][a-z0-9]*\.\d+)*$/i.test(key)) {
+      cleanedImages[key] = url
+    }
+  }
+  if (Object.keys(cleanedImages).length > 0) out.images = cleanedImages
+  const cleanedTheme: Record<string, string> = {}
+  for (const [key, value] of Object.entries(theme)) {
+    const color = String(value ?? '').trim()
+    if (/^--[a-z0-9-]+$/i.test(key) && /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color)) {
+      cleanedTheme[key] = color
+    }
+  }
+  if (Object.keys(cleanedTheme).length > 0) out.theme = cleanedTheme
+  const cleanedProducts: Record<string, string> = {}
+  for (const [key, value] of Object.entries(products)) {
+    const text = String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 240)
+    if (/^\d{1,2}:(name|price|details|image)$/i.test(key) && text) cleanedProducts[key] = text
+  }
+  if (Object.keys(cleanedProducts).length > 0) out.products = cleanedProducts
   const cleanedStudio = sanitizeStudio(studio)
   if (Object.keys(cleanedStudio).length > 0) out.studio = cleanedStudio
   const credits = String(stockCredits ?? '').replace(/\s+/g, ' ').trim().slice(0, 420)
@@ -309,6 +336,10 @@ export function ListBusinessModal({ open, onClose }: Props) {
   // AI Design Director trade blocks (trust points, process, FAQs, announcement)
   // stored in siteContent.studio and rendered by the site engine.
   const [siteStudio, setSiteStudio] = useState<SiteStudio>({})
+  // Premium template overrides: replaced images, theme colors and product card fields.
+  const [siteImages, setSiteImages] = useState<Record<string, string>>({})
+  const [siteTheme, setSiteTheme] = useState<Record<string, string>>({})
+  const [siteProductOverrides, setSiteProductOverrides] = useState<Record<string, string>>({})
   // Products catalog (image + name + price + details)
   const [catalogProducts, setCatalogProducts] = useState<Array<{
     id: string
@@ -321,7 +352,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
   const [aiStep, setAiStep] = useState(-1)
 
   const [form, setForm] = useState({
-    template: 'blush-atelier',
+    template: '59-housewares',
     name: '', description: '', category: 'Grocery & Essentials', subcategory: '', tags: '',
     phone: '', whatsapp: '', email: '', website: '',
     address: '', city: '', state: 'Maharashtra', pincode: '',
@@ -372,23 +403,35 @@ export function ListBusinessModal({ open, onClose }: Props) {
     [form.name, form.category, form.subcategory, form.tags, form.description, form.city, form.state]
   )
 
-  // The director's strongest match drives the recommended family as soon as
+  // The best-matching premium template drives the recommendation as soon as
   // the details are known. A manual choice still wins. Adopting it during render
   // means the template grid never paints the previous recommendation first.
-  const recommendedTemplate = direction.family
+  const recommendedTemplate = pickPremiumTemplate({
+    name: form.name,
+    category: form.category,
+    subcategory: form.subcategory,
+    tags: form.tags,
+    description: form.description
+  })
   if (!templatePicked && form.template !== recommendedTemplate) {
     setForm((f) => (f.template === recommendedTemplate ? f : { ...f, template: recommendedTemplate }))
   }
 
-  // The director's ranking first (best match, then alternates), the rest keep
-  // the curated order so all five designs stay reachable.
+  // The recommended premium template first, then the director's engine
+  // families, then the remaining premium templates in curated order.
   const templateChoices = useMemo(() => {
-    const rank = (id: string) => {
+    const familyRank = (id: string) => {
       const index = direction.families.indexOf(id as (typeof direction.families)[number])
       return index === -1 ? direction.families.length : index
     }
-    return [...SITE_TEMPLATES].sort((a, b) => rank(a.id) - rank(b.id))
-  }, [direction.families])
+    return [...SITE_TEMPLATES].sort((a, b) => {
+      if (a.id === recommendedTemplate) return -1
+      if (b.id === recommendedTemplate) return 1
+      if (a.engine !== b.engine) return a.engine ? -1 : 1
+      if (a.engine && b.engine) return familyRank(a.id) - familyRank(b.id)
+      return 0
+    })
+  }, [direction.families, recommendedTemplate])
 
   const uploadedImageCount = (profileImage ? 1 : 0) + galleryImages.length
   const stockUrls = useMemo(() => stockPhotos.map((photo) => photo.url).filter(Boolean), [stockPhotos])
@@ -442,7 +485,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     heroImages: heroSelected.join(','),
     heroAutoScroll,
     siteMode,
-    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : '', siteStudio),
+    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : '', siteStudio, siteImages, siteTheme, siteProductOverrides),
     fontChoice,
     layoutStyle,
     showGallery,
@@ -457,6 +500,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     profileImage, galleryImages, catalogProducts, themeColor,
     ctaLabel, ctaUrl, cta2Label, cta2Url, siteLinks,
     heroImages, heroAutoScroll, siteMode, siteCopy, siteTexts, siteStudio,
+    siteImages, siteTheme, siteProductOverrides,
     fontChoice, layoutStyle, showGallery, showHours, showReviews, showMap, showProducts,
     effectiveProfileImage, effectiveGalleryUrls, usingStock, stockCredits
   ])
@@ -494,8 +538,10 @@ export function ListBusinessModal({ open, onClose }: Props) {
   const buildAutoDesign = useCallback((stockPhotoUrls: string[], stockCreditsText: string): DesignSnapshot => {
     const profile = profileFor(form.category)
     const family = direction.family
-    // A template picked by hand keeps its own palette and type pairing.
-    const selectedFamily = templatePicked ? form.template : family
+    // A template picked by hand keeps its own palette and type pairing; otherwise
+    // the AI-recommended premium template (synced into form.template) is used.
+    const selectedFamily = form.template || family
+    const selectedIsPremium = isPremiumTemplate(selectedFamily)
     const tpl = templateById(selectedFamily)
     const hasUploads = allImages.length > 0
     const defaults = defaultHeroImages(direction.heroCategory)
@@ -533,7 +579,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     const autoLinks = manualLinks.length > 0 ? manualLinks : autoContent.links
     return {
       template: selectedFamily,
-      themeColor: themeColor !== '#0d9488' ? themeColor : (tpl?.color || direction.themeColor || '#0d9488'),
+      themeColor: themeColor !== '#0d9488' ? themeColor : (selectedIsPremium ? '#0d9488' : (tpl?.color || direction.themeColor || '#0d9488')),
       fontChoice: fontChoice !== 'sans'
         ? fontChoice
         : (templatePicked ? fontForFamily(selectedFamily) : (direction.fontChoice || fontForFamily(family))),
@@ -559,7 +605,10 @@ export function ListBusinessModal({ open, onClose }: Props) {
         autoCopy,
         siteTexts,
         !hasUploads && stock.length > 0 ? stockCreditsText : '',
-        autoContent.studio
+        autoContent.studio,
+        siteImages,
+        siteTheme,
+        siteProductOverrides
       ),
       links: JSON.stringify(autoLinks),
       studio: autoContent.studio,
@@ -570,7 +619,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
     themeColor, fontChoice, layoutStyle, showGallery, showHours, showReviews,
     showMap, showProducts, allImages, profileImage, galleryImages, catalogProducts,
     autoSampleJson, ctaLabel, ctaUrl, cta2Label, cta2Url, direction, autoContent,
-    siteCopy, siteTexts, siteLinks, copyAuto, linksAuto
+    siteCopy, siteTexts, siteLinks, copyAuto, linksAuto, siteImages, siteTheme, siteProductOverrides
   ])
 
   const autoDesign = useMemo<DesignSnapshot>(
@@ -599,13 +648,14 @@ export function ListBusinessModal({ open, onClose }: Props) {
     imageUrls: effectiveGalleryUrls.join(','),
     profileImage: effectiveProfileImage,
     copy: siteCopy,
-    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : '', siteStudio),
+    siteContent: siteContentJson(siteCopy, siteTexts, usingStock ? stockCredits : '', siteStudio, siteImages, siteTheme, siteProductOverrides),
     links: JSON.stringify(siteLinks.filter((link) => link.label.trim() && link.url.trim())),
     studio: siteStudio
   }), [
     form.template, themeColor, fontChoice, layoutStyle, showGallery, showHours,
     showReviews, showMap, showProducts, catalogProducts, ctaLabel, ctaUrl,
     cta2Label, cta2Url, heroSelected, heroAutoScroll, siteCopy, siteTexts, siteStudio, siteLinks,
+    siteImages, siteTheme, siteProductOverrides,
     effectiveGalleryUrls, effectiveProfileImage, usingStock, stockCredits
   ])
 
@@ -737,12 +787,32 @@ export function ListBusinessModal({ open, onClose }: Props) {
     })
   }, [])
 
-  const handleSiteProductEdit = useCallback((index: number, field: string, value: string) => {    if (!Number.isInteger(index) || index < 0) return
-    if (field !== 'name' && field !== 'price') return
-    const text = value.replace(/\s+/g, ' ').trim().slice(0, 80)
-    setCatalogProducts((prev) =>
-      prev.map((product, i) => (i === index ? { ...product, [field]: text } : product))
-    )
+  const handleSiteProductEdit = useCallback((index: number, field: string, value: string) => {
+    if (!Number.isInteger(index) || index < 0) return
+    if (!['name', 'price', 'details', 'image'].includes(field)) return
+    const text = value.replace(/\s+/g, ' ').trim().slice(0, field === 'details' ? 240 : field === 'image' ? 500 : 80)
+    if (!text) return
+    if (index < catalogProducts.length) {
+      setCatalogProducts((prev) =>
+        prev.map((product, i) => (i === index ? { ...product, [field]: text } : product))
+      )
+    } else {
+      // Sample/demo cards have no catalogue row yet — keep the edit as a siteContent override.
+      setSiteProductOverrides((prev) => ({ ...prev, [`${index}:${field}`]: text }))
+    }
+  }, [catalogProducts.length])
+
+  const handleSiteImageEdit = useCallback((path: string, url: string) => {
+    if (typeof path !== 'string' || !path) return
+    const clean = String(url ?? '').trim()
+    if (!/^(https?:\/\/|data:image\/|\/)/i.test(clean)) return
+    setSiteImages((prev) => ({ ...prev, [path]: clean }))
+  }, [])
+
+  const handleSiteThemeEdit = useCallback((cssVar: string, value: string) => {
+    if (!/^--[a-z0-9-]+$/i.test(cssVar)) return
+    if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value)) return
+    setSiteTheme((prev) => ({ ...prev, [cssVar]: value }))
   }, [])
 
   // Image upload handler — one /api/upload request per picked file, so a
@@ -921,6 +991,10 @@ export function ListBusinessModal({ open, onClose }: Props) {
       setCopyAuto(true)
     }
     setSiteStudio(design.studio || {})
+    // A new template means the previous template's DOM paths/colors no longer apply.
+    setSiteImages({})
+    setSiteTheme({})
+    setSiteProductOverrides({})
     if (linksAuto || siteLinks.filter((link) => link.label.trim() && link.url.trim()).length === 0) {
       try {
         const parsed = JSON.parse(design.links || '[]')
@@ -1212,9 +1286,12 @@ export function ListBusinessModal({ open, onClose }: Props) {
     setSiteCopy({ ...EMPTY_SITE_COPY })
     setSiteStudio({})
     setSiteTexts({})
+    setSiteImages({})
+    setSiteTheme({})
+    setSiteProductOverrides({})
     stateTouched.current = false
     setForm({
-      template: 'blush-atelier', name: '', description: '', category: 'Grocery & Essentials',
+      template: '59-housewares', name: '', description: '', category: 'Grocery & Essentials',
       subcategory: '', tags: '', phone: '', whatsapp: '', email: '', website: '',
       address: '', city: '', state: 'Maharashtra', pincode: '',
       lat: 19.0760, lng: 72.8777, isB2B: false, isB2C: true
@@ -1313,7 +1390,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       <div>
                         <Label className="text-xs font-semibold uppercase tracking-wide mb-2 block">Choose Template</Label>
                         <p className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-2 py-1.5 mb-2">
-                          AI pick for <b>{direction.label}</b> ({Math.round(direction.confidence * 100)}% match): <b>{templateById(recommendedTemplate)?.name || recommendedTemplate}</b>. All 5 design families are <b>FREE</b> — each one lays out your products, photos and details differently, so try them and keep the one you like.
+                          AI pick for <b>{direction.label}</b> ({Math.round(direction.confidence * 100)}% match): <b>{templateById(recommendedTemplate)?.name || recommendedTemplate}</b>. All 61 premium websites + 5 design families are <b>FREE</b> — every one lays out your products, photos and details differently, and the full site stays editable, so try them and keep the one you like.
                         </p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                           {templateChoices.map((tpl) => {
@@ -1786,7 +1863,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                     </div>
 
                     {/* ===== RIGHT: LIVE PREVIEW (sticky, desktop-scaled) ===== */}
-                    <PreviewPane business={previewBusiness} onCopyEdit={handleSiteCopyEdit} onProductEdit={handleSiteProductEdit} onTextEdit={handleSiteTextEdit} />
+                    <PreviewPane business={previewBusiness} onCopyEdit={handleSiteCopyEdit} onProductEdit={handleSiteProductEdit} onTextEdit={handleSiteTextEdit} onImageEdit={handleSiteImageEdit} onThemeEdit={handleSiteThemeEdit} />
                   </div>
                 </div>
               )}
@@ -1996,7 +2073,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                     </div>
                   </div>
                   </div>
-                  <PreviewPane business={previewBusiness} onCopyEdit={handleSiteCopyEdit} onProductEdit={handleSiteProductEdit} onTextEdit={handleSiteTextEdit} />
+                  <PreviewPane business={previewBusiness} onCopyEdit={handleSiteCopyEdit} onProductEdit={handleSiteProductEdit} onTextEdit={handleSiteTextEdit} onImageEdit={handleSiteImageEdit} onThemeEdit={handleSiteThemeEdit} />
                 </div>
               )}
 
@@ -2341,7 +2418,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                     </label>
                   </div>
                   </div>
-                  <PreviewPane business={previewBusiness} onCopyEdit={handleSiteCopyEdit} onProductEdit={handleSiteProductEdit} onTextEdit={handleSiteTextEdit} />
+                  <PreviewPane business={previewBusiness} onCopyEdit={handleSiteCopyEdit} onProductEdit={handleSiteProductEdit} onTextEdit={handleSiteTextEdit} onImageEdit={handleSiteImageEdit} onThemeEdit={handleSiteThemeEdit} />
                 </div>
               )}
 
@@ -2388,7 +2465,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                     </div>
                   </div>
                   </div>
-                  <PreviewPane business={previewBusiness} onCopyEdit={handleSiteCopyEdit} onProductEdit={handleSiteProductEdit} onTextEdit={handleSiteTextEdit} />
+                  <PreviewPane business={previewBusiness} onCopyEdit={handleSiteCopyEdit} onProductEdit={handleSiteProductEdit} onTextEdit={handleSiteTextEdit} onImageEdit={handleSiteImageEdit} onThemeEdit={handleSiteThemeEdit} />
                 </div>
               )}
 
@@ -2401,6 +2478,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
                   onCopyEdit={handleSiteCopyEdit}
                   onProductEdit={handleSiteProductEdit}
                   onTextEdit={handleSiteTextEdit}
+                  onImageEdit={handleSiteImageEdit}
+                  onThemeEdit={handleSiteThemeEdit}
                 />
               </div>
 
@@ -2526,6 +2605,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
 type PreviewEditHandler = (key: string, value: string) => void
 type ProductEditHandler = (index: number, field: string, value: string) => void
 type TextEditHandler = (path: string, value: string) => void
+type ImageEditHandler = (path: string, url: string) => void
+type ThemeEditHandler = (cssVar: string, value: string) => void
 
 const PREVIEW_PAGES = [
   { id: 'home', label: 'Home' },
@@ -2541,7 +2622,9 @@ function WebsitePreview({
   desktop = true,
   onCopyEdit,
   onProductEdit,
-  onTextEdit
+  onTextEdit,
+  onImageEdit,
+  onThemeEdit
 }: {
   business: BusinessData
   height?: string
@@ -2550,8 +2633,24 @@ function WebsitePreview({
   onCopyEdit?: PreviewEditHandler
   onProductEdit?: ProductEditHandler
   onTextEdit?: TextEditHandler
+  onImageEdit?: ImageEditHandler
+  onThemeEdit?: ThemeEditHandler
 }) {
-  const html = useMemo(() => withPreviewEditor(generateBusinessWebsite(business)), [business])
+  const premium = isPremiumTemplate(business.template)
+  const premiumSource = usePremiumTemplateHtml(premium ? business.template : null)
+  const html = useMemo(() => {
+    if (premium) {
+      return premiumSource ? generateBusinessWebsite(business, { premiumHtml: premiumSource }) : ''
+    }
+    return withPreviewEditor(generateBusinessWebsite(business))
+  }, [business, premium, premiumSource])
+  const pageList = useMemo(
+    () =>
+      premium
+        ? premiumTemplatePages(business.template).map((page) => ({ id: page.id, label: page.label }))
+        : PREVIEW_PAGES,
+    [premium, business.template]
+  )
   const [shownHtml, setShownHtml] = useState(html)
   // The preview starts as a clean page; "Edit text" opens the full-screen editor.
   const [editing, setEditing] = useState(false)
@@ -2578,10 +2677,11 @@ function WebsitePreview({
     return () => clearTimeout(timer)
   }, [html])
 
+  const safePage = pageList.some((page) => page.id === currentPage) ? currentPage : 'home'
   const sendEditMode = useCallback(() => {
     frameRef.current?.contentWindow?.postMessage({ type: 'site-edit-mode', enabled: editing }, '*')
-    frameRef.current?.contentWindow?.postMessage({ type: 'site-page', page: currentPage }, '*')
-  }, [editing, currentPage])
+    frameRef.current?.contentWindow?.postMessage({ type: 'site-page', page: safePage }, '*')
+  }, [editing, safePage])
 
   // The iframe announces itself once its page script is running; answer with the
   // current page + edit mode so a reload never falls back to the home page.
@@ -2643,6 +2743,12 @@ function WebsitePreview({
       } else if (data.type === 'site-text-edit' && typeof data.path === 'string') {
         inlineEditsRef.current += 1
         onTextEdit?.(data.path, String(data.value ?? ''))
+      } else if (data.type === 'site-image-edit' && typeof data.path === 'string') {
+        inlineEditsRef.current += 1
+        onImageEdit?.(data.path, String(data.url ?? ''))
+      } else if (data.type === 'site-theme-edit' && typeof data.var === 'string') {
+        inlineEditsRef.current += 1
+        onThemeEdit?.(data.var, String(data.value ?? ''))
       } else if (data.type === 'site-page-change' && typeof data.page === 'string') {
         setCurrentPage(data.page)
       } else if (data.type === 'site-ready') {
@@ -2651,7 +2757,7 @@ function WebsitePreview({
     }
     window.addEventListener('message', handleMessage)
     return () => window.removeEventListener('message', handleMessage)
-  }, [onCopyEdit, onProductEdit, onTextEdit])
+  }, [onCopyEdit, onProductEdit, onTextEdit, onImageEdit, onThemeEdit])
 
   // The same markup renders inline and in the full-screen overlay; only the
   // outer classes and the frame height change, so nothing is lost on toggle.
@@ -2694,13 +2800,13 @@ function WebsitePreview({
       </div>
       <div className="flex flex-wrap items-center gap-1.5 px-3 py-1.5 border-b border-brand/20 bg-white/70">
         <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground mr-1">Pages</span>
-        {PREVIEW_PAGES.map((page) => (
+        {pageList.map((page) => (
           <button
             key={page.id}
             type="button"
             onClick={() => goPage(page.id)}
             className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border transition-colors ${
-              currentPage === page.id
+              safePage === page.id
                 ? 'bg-brand text-brand-foreground border-brand'
                 : 'bg-card text-muted-foreground border-border hover:border-brand/50 hover:text-brand'
             }`}
@@ -2721,7 +2827,11 @@ function WebsitePreview({
             : { height, overflow: 'hidden', position: 'relative', background: '#fff' }
         }
       >
-        {desktop ? (
+        {!shownHtml ? (
+          <div className="w-full h-full flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            <Loader2 className="w-4 h-4 animate-spin" /> Loading website template…
+          </div>
+        ) : desktop ? (
           <ScaledSiteFrame html={shownHtml} title={title} iframeRef={frameRef} onLoad={sendEditMode} />
         ) : (
           <iframe
@@ -2755,12 +2865,16 @@ function PreviewPane({
   business,
   onCopyEdit,
   onProductEdit,
-  onTextEdit
+  onTextEdit,
+  onImageEdit,
+  onThemeEdit
 }: {
   business: BusinessData
   onCopyEdit: PreviewEditHandler
   onProductEdit: ProductEditHandler
   onTextEdit: TextEditHandler
+  onImageEdit?: ImageEditHandler
+  onThemeEdit?: ThemeEditHandler
 }) {
   return (
     <div className="hidden lg:block min-w-0">
@@ -2771,6 +2885,8 @@ function PreviewPane({
           onCopyEdit={onCopyEdit}
           onProductEdit={onProductEdit}
           onTextEdit={onTextEdit}
+          onImageEdit={onImageEdit}
+          onThemeEdit={onThemeEdit}
         />
         <p className="text-[10px] text-muted-foreground text-center mt-2">
           Preview updates live · Use Edit text to change any heading, menu item or button

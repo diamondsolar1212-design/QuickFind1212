@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenHarvest Agro | Seeds, Fertilizers & Agri-Inputs Supplier, Nashik — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* GreenHarvest Agro — earthy green + wheat cream design system */
+:root{
+  --bg:#faf7ef;
+  --green-deep:#166534;
+  --green-leaf:#22a559;
+  --amber:#d97706;
+  --amber-soft:#f5e3c3;
+  --soil:#2f3b2f;
+  --muted:#6b7a6b;
+  --card:#ffffff;
+  --border:#e2e8d9;
+  --shadow:0 6px 18px rgba(22,101,52,.10);
+  --shadow-lift:0 14px 32px rgba(22,101,52,.18);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Karla',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--soil);
+  font-size:clamp(.95rem,.4vw + .9rem,1.05rem);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Rubik',Arial,sans-serif;color:var(--green-deep);line-height:1.25;font-weight:700}
+h1{font-size:clamp(1.9rem,4.5vw,3.4rem)}
+h2{font-size:clamp(1.5rem,3vw,2.3rem)}
+h3{font-size:clamp(1.05rem,1.8vw,1.3rem)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--green-leaf);text-decoration:none;transition:color .25s}
+a:hover{color:var(--green-deep)}
+ul{list-style:none}
+section{scroll-margin-top:86px}
+.container{width:min(1180px,92%);margin-inline:auto}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:var(--green-leaf);color:#fff;font-family:'Rubik',sans-serif;font-weight:600;
+  padding:.85rem 1.6rem;border-radius:999px;border:2px solid var(--green-leaf);
+  cursor:pointer;font-size:.95rem;transition:all .25s;
+}
+.btn:hover{background:var(--green-deep);border-color:var(--green-deep);color:#fff;transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.btn-outline{background:transparent;color:var(--green-deep);border-color:var(--green-leaf)}
+.btn-outline:hover{background:var(--green-leaf);color:#fff}
+.btn-amber{background:var(--amber);border-color:var(--amber)}
+.btn-amber:hover{background:#b45f05;border-color:#b45f05;color:#fff}
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(250,247,239,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s,padding .3s;
+}
+.site-header.scrolled{box-shadow:0 4px 18px rgba(22,101,52,.12)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand-mark{
+  width:46px;height:46px;border-radius:50%;background:var(--green-leaf);
+  display:grid;place-items:center;color:#fff;font-size:1.25rem;flex-shrink:0;
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.15);
+}
+.brand-name{font-family:'Rubik',sans-serif;font-weight:700;color:var(--green-deep);font-size:1.05rem;line-height:1.2}
+.brand-name small{display:block;font-family:'Karla',sans-serif;font-weight:400;color:var(--muted);font-size:.72rem}
+.main-nav ul{display:flex;gap:1.4rem;align-items:center}
+.main-nav a{
+  font-family:'Rubik',sans-serif;font-weight:500;color:var(--soil);
+  font-size:.92rem;padding:.35rem 0;position:relative;
+}
+.main-nav a::after{
+  content:"";position:absolute;left:0;bottom:-4px;height:3px;width:0;
+  background:var(--green-leaf);border-radius:2px;transition:width .3s;
+}
+.main-nav a:hover::after,.main-nav a.active::after{width:100%}
+.main-nav a.active{color:var(--green-deep);font-weight:700}
+.helpline-cta{
+  display:inline-flex;align-items:center;gap:.5rem;background:var(--green-deep);color:#fff;
+  font-family:'Rubik',sans-serif;font-weight:600;font-size:.85rem;
+  padding:.6rem 1.1rem;border-radius:999px;border:2px solid var(--green-deep);transition:all .25s;
+}
+.helpline-cta:hover{background:var(--green-leaf);border-color:var(--green-leaf);color:#fff;transform:translateY(-2px)}
+.nav-toggle{
+  display:none;background:none;border:1.5px solid var(--border);border-radius:10px;
+  width:44px;height:44px;font-size:1.2rem;color:var(--green-deep);cursor:pointer;
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--green-deep);border-radius:2px;transition:all .3s}
+.nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:clamp(440px,72vh,640px);
+  display:flex;align-items:center;color:#fff;
+}
+.hero-bg{position:absolute;inset:0;background:url("https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e4737856a6ca.jpg") center/cover no-repeat}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(250,247,239,.96) 0%,rgba(250,247,239,.85) 34%,rgba(22,101,52,.25) 70%,rgba(22,101,52,.05) 100%);
+}
+.hero-inner{position:relative;z-index:2;padding:3.2rem 0}
+.hero .kicker{
+  display:inline-block;background:var(--amber);color:#fff;font-family:'Rubik',sans-serif;
+  font-weight:600;font-size:.75rem;letter-spacing:.14em;padding:.4rem 1rem;border-radius:999px;
+}
+.hero h1{color:var(--green-deep);margin:1.1rem 0 .9rem;max-width:14ch}
+.hero p{color:var(--soil);max-width:52ch;margin-bottom:1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem}
+.trust-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.trust-chips span{
+  background:rgba(255,255,255,.9);border:1px solid var(--border);color:var(--green-deep);
+  font-family:'Rubik',sans-serif;font-weight:500;font-size:.8rem;
+  padding:.45rem .95rem;border-radius:999px;display:inline-flex;align-items:center;gap:.45rem;
+}
+.trust-chips i{color:var(--amber)}
+/* ---------- Sections ---------- */
+.section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-alt{background:#f2efe2;border-block:1px solid var(--border)}
+.section-head{text-align:center;max-width:640px;margin:0 auto 2.6rem}
+.section-head .eyebrow{
+  display:inline-block;font-family:'Rubik',sans-serif;font-weight:600;font-size:.72rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:.6rem;
+}
+.section-head p{color:var(--muted);margin-top:.7rem}
+/* ---------- Stats ---------- */
+.stats-band{background:var(--green-deep);color:#fff;padding:2.4rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem;text-align:center}
+.stat i{font-size:1.5rem;color:#a7e3c0;margin-bottom:.5rem}
+.stat .num{font-family:'Rubik',sans-serif;font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);color:#fff}
+.stat .num sup{font-size:.55em;color:#a7e3c0}
+.stat p{color:#cfe8da;font-size:.85rem;margin-top:.25rem}
+/* ---------- Cards ---------- */
+.grid{display:grid;gap:1.4rem}
+.grid-4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  border-top:4px solid var(--amber);padding:1.7rem 1.5rem;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift);border-color:var(--green-leaf)}
+.card i{font-size:1.7rem;color:var(--green-leaf);margin-bottom:.9rem}
+.card h3{margin-bottom:.55rem}
+.card p{color:var(--muted);font-size:.92rem}
+/* ---------- Product cards ---------- */
+.product-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.product-img{aspect-ratio:4/3;overflow:hidden;background:var(--amber-soft)}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.product-card:hover .product-img img{transform:scale(1.06)}
+.product-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.product-top{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.35rem;font-family:'Rubik',sans-serif;
+  font-weight:500;font-size:.72rem;padding:.28rem .7rem;border-radius:999px;
+}
+.chip-pack{background:var(--amber-soft);color:#9a5a10;border:1px solid #ecd9b5}
+.chip-season{background:#e3f3e8;color:var(--green-deep);border:1px solid #c9e6d2}
+.product-body h3{font-size:1.05rem}
+.product-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;flex-wrap:wrap}
+.price{font-family:'Rubik',sans-serif;font-weight:700;color:var(--amber);font-size:1.15rem}
+.price small{font-family:'Karla',sans-serif;font-weight:400;color:var(--muted);font-size:.72rem}
+.enquire-link{font-family:'Rubik',sans-serif;font-weight:600;font-size:.85rem;white-space:nowrap}
+.enquire-link i{transition:transform .25s}
+.enquire-link:hover i{transform:translateX(4px)}
+/* ---------- Filter pills ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:2rem}
+.filter-btn{
+  font-family:'Rubik',sans-serif;font-weight:600;font-size:.85rem;color:var(--soil);
+  background:var(--card);border:1.5px solid var(--border);border-radius:999px;
+  padding:.55rem 1.2rem;cursor:pointer;transition:all .25s;
+}
+.filter-btn:hover{border-color:var(--green-leaf);color:var(--green-deep)}
+.filter-btn.active{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.product-card.hidden{display:none}
+/* ---------- Helpline banner ---------- */
+.helpline-band{
+  background:linear-gradient(120deg,var(--green-deep),var(--green-leaf));
+  border-radius:var(--radius);color:#fff;padding:2.2rem clamp(1.2rem,4vw,2.6rem);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;
+}
+.helpline-band h3{color:#fff;margin-bottom:.4rem}
+.helpline-band p{color:#d8efdd;font-size:.92rem}
+.helpline-band .fa-phone-volume{font-size:2rem;color:#a7e3c0}
+/* ---------- Testimonials ---------- */
+.testi-card{position:relative}
+.testi-card .stars{color:var(--amber);margin-bottom:.7rem;font-size:.9rem;letter-spacing:.08em}
+.testi-card blockquote{color:var(--soil);font-size:.95rem;font-style:italic;margin-bottom:1rem}
+.testi-who{display:flex;align-items:center;gap:.8rem}
+.testi-who img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--green-leaf)}
+.testi-who strong{font-family:'Rubik',sans-serif;color:var(--green-deep);display:block;font-size:.92rem}
+.testi-who span{color:var(--muted);font-size:.8rem}
+/* ---------- CTA band ---------- */
+.cta-band{text-align:center;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--green-leaf);border-radius:var(--radius);padding:clamp(2rem,5vw,3.4rem)}
+.cta-band h2{margin-bottom:.8rem}
+.cta-band p{color:var(--muted);max-width:56ch;margin:0 auto 1.6rem}
+/* ---------- About page ---------- */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.4rem;align-items:center}
+.about-grid .text h2{margin-bottom:1rem}
+.about-grid .text p{margin-bottom:.9rem;color:var(--muted)}
+.about-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);aspect-ratio:4/3}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.tick-list li{margin-bottom:.55rem;display:flex;gap:.6rem;align-items:flex-start;color:var(--soil)}
+.tick-list i{color:var(--green-leaf);margin-top:.25rem}
+.price-note{color:var(--muted);font-size:.9rem}
+/* ---------- Gallery ---------- */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem}
+.gal-item{
+  position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;
+  border:1px solid var(--border);aspect-ratio:4/3;background:var(--amber-soft);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.gal-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift);border-color:var(--green-leaf)}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:1.6rem .9rem .8rem;
+  background:linear-gradient(transparent,rgba(22,101,52,.88));color:#fff;
+  font-family:'Rubik',sans-serif;font-weight:500;font-size:.85rem;
+}
+.gal-cap i{color:#a7e3c0;margin-right:.4rem}
+.gallery-handle{text-align:center;color:var(--muted);margin-top:2rem;font-family:'Rubik',sans-serif;font-weight:500}
+.gallery-handle i{color:var(--green-leaf)}
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;background:rgba(22,42,26,.92);z-index:2000;
+  display:none;align-items:center;justify-content:center;padding:1.2rem;flex-direction:column;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(900px,92vw);max-height:74vh;object-fit:contain;border-radius:10px;border:3px solid var(--border)}
+.lightbox-cap{color:#e6f2e8;margin-top:1rem;font-family:'Rubik',sans-serif;font-weight:500}
+.lightbox-close{position:absolute;top:18px;right:22px;background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff;font-size:1.3rem;width:46px;height:46px;border-radius:50%;cursor:pointer;transition:all .25s}
+.lightbox-close:hover{background:var(--green-leaf);border-color:var(--green-leaf)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:all .25s}
+.lightbox-prev{left:16px}.lightbox-next{right:16px}
+.lightbox-nav:hover{background:var(--green-leaf);border-color:var(--green-leaf)}
+/* ---------- Contact ---------- */
+.contact-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.8rem;align-items:start}
+.form-card,.side-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--amber);border-radius:var(--radius);padding:clamp(1.3rem,3vw,2rem)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+label{font-family:'Rubik',sans-serif;font-weight:500;font-size:.85rem;color:var(--green-deep)}
+label .opt{color:var(--muted);font-weight:400;font-size:.75rem}
+input,select,textarea{
+  font-family:'Karla',sans-serif;font-size:.95rem;color:var(--soil);
+  background:var(--bg);border:1.5px solid var(--border);border-radius:10px;
+  padding:.75rem .9rem;transition:border-color .25s,box-shadow .25s;width:100%;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-leaf);box-shadow:0 0 0 3px rgba(34,165,89,.15)}
+.field.error input,.field.error select,.field.error textarea{border-color:#c2410c}
+.error-msg{color:#c2410c;font-size:.78rem;display:none}
+.field.error .error-msg{display:block}
+.form-success{
+  display:none;background:#e3f3e8;border:1px solid #b9dec6;color:var(--green-deep);
+  border-radius:10px;padding:.9rem 1.1rem;font-family:'Rubik',sans-serif;font-weight:500;
+  margin-bottom:1rem;font-size:.92rem;
+}
+.form-success.show{display:flex;gap:.6rem;align-items:center}
+.side-card{border-top-color:var(--green-leaf)}
+.side-card h3{display:flex;align-items:center;gap:.55rem;margin-bottom:1rem}
+.side-card h3 i{color:var(--green-leaf)}
+.contact-line{display:flex;gap:.7rem;margin-bottom:.85rem;align-items:flex-start;font-size:.92rem;color:var(--soil)}
+.contact-line i{color:var(--amber);margin-top:.28rem;width:18px;text-align:center;flex-shrink:0}
+.contact-line strong{font-family:'Rubik',sans-serif;font-size:.85rem;color:var(--green-deep);display:block}
+.note-pill{
+  display:flex;gap:.7rem;background:var(--amber-soft);border:1px dashed #d9a04e;
+  border-radius:10px;padding:.9rem 1rem;margin-top:1rem;font-size:.88rem;color:var(--soil);
+}
+.note-pill i{color:var(--amber);margin-top:.22rem}
+.wa-pill{
+  display:inline-flex;align-items:center;gap:.6rem;background:#25d366;color:#fff;
+  font-family:'Rubik',sans-serif;font-weight:600;font-size:.9rem;
+  padding:.7rem 1.25rem;border-radius:999px;margin-top:1rem;transition:all .25s;
+}
+.wa-pill:hover{background:#1da851;color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.map-frame{border:2px solid var(--green-leaf);border-radius:var(--radius);overflow:hidden;margin-top:1.6rem}
+.map-frame iframe{display:block;width:100%;height:300px;border:0;filter:saturate(1.1)}
+/* ---------- Hero strips (sub pages) ---------- */
+.page-strip{
+  background:linear-gradient(rgba(22,101,52,.82),rgba(34,165,89,.6)),
+    url("https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d01c60571956.jpg") center/cover no-repeat;
+  color:#fff;text-align:center;padding:clamp(2.8rem,7vw,4.6rem) 0;
+}
+.page-strip h1{color:#fff;margin-bottom:.6rem}
+.page-strip p{color:#d8efdd;max-width:60ch;margin-inline:auto}
+.breadcrumb{font-size:.8rem;color:#a7e3c0;font-family:'Rubik',sans-serif;font-weight:500;margin-bottom:.9rem;display:block}
+.breadcrumb a{color:#a7e3c0}
+/* ---------- Team ---------- */
+.team-card{text-align:center}
+.team-card .photo{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 1rem;border:3px solid var(--green-leaf)}
+.team-card .role{color:var(--amber);font-family:'Rubik',sans-serif;font-weight:500;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+/* ---------- Footer ---------- */
+.site-footer{background:var(--green-deep);color:#cfe8da;margin-top:2rem;padding:3rem 0 0}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2rem;padding-bottom:2rem}
+.site-footer h4{color:#fff;font-family:'Rubik',sans-serif;font-size:1rem;margin-bottom:1rem}
+.site-footer p,.site-footer li{font-size:.88rem;color:#b9dcc7}
+.site-footer a{color:#cfe8da}
+.site-footer a:hover{color:#fff}
+.footer-links li{margin-bottom:.55rem}
+.footer-links i{width:16px;color:var(--amber)}
+.footer-contact li{display:flex;gap:.6rem;margin-bottom:.7rem;align-items:flex-start}
+.footer-contact i{color:var(--amber);margin-top:.28rem;width:16px;text-align:center}
+.socials{display:flex;gap:.7rem;margin-top:1rem}
+.socials a{
+  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);
+  display:grid;place-items:center;color:#fff;transition:all .25s;
+}
+.socials a:hover{background:var(--amber);color:#fff;transform:translateY(-3px)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.18);padding:1.2rem 0;text-align:center;
+  font-size:.82rem;color:#a7cbb9;
+}
+/* ---------- Back to top & reveal ---------- */
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--green-leaf);color:#fff;border:2px solid #fff;cursor:pointer;
+  font-size:1rem;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:all .3s;z-index:1500;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--green-deep)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .main-nav{
+    position:fixed;top:calc(64px + 0px);right:0;transform:translateX(100%);
+    width:min(300px,86vw);background:var(--bg);border-left:1px solid var(--border);
+    height:calc(100vh - 64px);transition:transform .35s ease;padding:1.4rem;z-index:999;
+    box-shadow:-8px 0 24px rgba(22,101,52,.1);
+  }
+  .main-nav.open{transform:translateX(0)}
+  .main-nav ul{flex-direction:column;align-items:flex-start;gap:.4rem;width:100%}
+  .main-nav li{width:100%}
+  .main-nav a{display:block;width:100%;padding:.7rem .4rem;border-bottom:1px solid var(--border)}
+  .main-nav a::after{display:none}
+  .main-nav a.active{color:var(--green-deep)}
+  .helpline-cta{margin-top:.6rem;width:100%;justify-content:center}
+  .nav-toggle{display:flex}
+  .header-inner{position:relative}
+  .main-nav .helpline-cta{display:inline-flex}
+}
+@media(max-width:640px){
+  .helpline-cta span.txt{display:none}
+  .helpline-cta{padding:.6rem .8rem}
+  .hero-inner{padding:2.2rem 0}
+  .stats-grid{gap:1rem}
+  .contact-split,.form-grid{gap:.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+/* ==== no-JS guard (added by QA) ==== */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.js .reveal{opacity:0!important;transform:translateY(26px)!important;transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible,.js .reveal.is-visible{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-contact:checked ~ #page-contact,
+#sfp-gallery:checked ~ #page-gallery,
+#sfp-products:checked ~ #page-products { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target),
+#sf-body:has(.sf-page:target) #page-products:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<input type="radio" name="sfp" id="sfp-products" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label> · <label class="sf-lw" for="sfp-products">Products</label></nav></noscript>
+<header class="site-header">
+  <div class="container header-inner">
+    <label class="sf-lw" for="sfp-home"><a class="brand" href="#page-home" aria-label="GreenHarvest Agro home">
+      <span class="brand-mark"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+      <span class="brand-name">GreenHarvest Agro <small>Agri-Inputs & Advisory · Nashik</small></span>
+    </a></label>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label></li>
+        <li><label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label></li>
+        <li><label class="sf-lw" for="sfp-products"><a href="#page-products">Products</a></label></li>
+        <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label></li>
+        <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label></li>
+        <li><label class="sf-lw" for="sfp-contact"><a class="helpline-cta" href="#page-contact"><i class="fa-solid fa-headset" aria-hidden="true"></i><span class="txt">Farmer Helpline: +91 80074 22005</span></a></label></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg" role="img" aria-label="Green farmland fields near Nashik at sunrise"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <span class="kicker">NASHIK · EST. 2008</span>
+      <h1>Better Inputs, Better Harvests</h1>
+      <p>Certified seeds, fertilizers, pesticides and farm tools from genuine brands — plus free agri-advisory, soil testing and crop planning for 18,000+ farmers across Nashik and six neighbouring districts.</p>
+      <div class="hero-cta">
+        <label class="sf-lw" for="sfp-products"><a class="btn" href="#page-products"><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i> Explore Products</a></label>
+        <label class="sf-lw" for="sfp-contact"><a class="btn btn-outline" href="#page-contact"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i> Free Soil Testing</a></label>
+      </div>
+      <div class="trust-chips">
+        <span><i class="fa-solid fa-users" aria-hidden="true"></i> 18,000+ Farmers</span>
+        <span><i class="fa-solid fa-store" aria-hidden="true"></i> 120+ Dealers</span>
+        <span><i class="fa-solid fa-certificate" aria-hidden="true"></i> Genuine Brands Only</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-band">
+    <div class="container stats-grid">
+      <div class="stat"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><div class="num" data-count="18">18</div><p>Years of Service</p></div>
+      <div class="stat"><i class="fa-solid fa-users" aria-hidden="true"></i><div class="num" data-count="18000">18,000</div><p>Farmers Served</p></div>
+      <div class="stat"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><div class="num" data-count="6">6</div><p>Districts Covered</p></div>
+      <div class="stat"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i><div class="num" data-count="2400">2,400</div><p>Soil Tests Done</p></div>
+    </div>
+  </section>
+
+  <!-- WHAT WE OFFER -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What We Offer</span>
+        <h2>Everything a Field Needs, Under One Roof</h2>
+        <p>From sowing to harvest, our shelves and our advisors cover every stage of the season.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card reveal">
+          <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+          <h3>Certified Seeds</h3>
+          <p>Kharif & Rabi hybrids of cotton, soybean, wheat, onion and sunflower from Rasi, Mahyco and other licensed producers, batch-verified before sale.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-vial-circle-check" aria-hidden="true"></i>
+          <h3>Fertilizers & Pesticides</h3>
+          <p>Urea, DAP, water-soluble NPK and crop-protection chemistry from IFFCO, Bayer and Mahadhan — with dosage guidance for every bag we sell.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+          <h3>Farm Tools & Equipment</h3>
+          <p>Sprayers, drip starter kits and small machinery for small and mid-size holdings, tested on our own demo plot before we stock them.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          <h3>Soil Testing & Advisory</h3>
+          <p>₹299 soil health analysis with a written dosage plan in 4 days, plus free crop planning in Marathi and Hindi on the farmer helpline.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEASON PICKS -->
+  <section class="section section-alt" id="season-picks">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Season Picks</span>
+        <h2>This Season on Our Shelves</h2>
+        <p>Fast-moving inputs our farmers are buying right now — pack sizes and prices as of Dec 2026.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card product-card reveal" data-category="seeds">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9a8f38615728.jpg" alt="Girija hybrid cotton seed pack" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 450g</span><span class="chip chip-season"><i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i> Kharif</span></div>
+            <h3>Girija Hybrid Cotton Seeds</h3>
+            <div class="product-row"><span class="price">₹340 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-category="seeds">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/87ac7b4b0060.png" alt="Ujjwal soybean seed bag" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 10kg</span><span class="chip chip-season"><i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i> Kharif</span></div>
+            <h3>Ujjwal Soybean Seeds</h3>
+            <div class="product-row"><span class="price">₹890 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-category="fert">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/55685ca3acb2.png" alt="19-19-19 water-soluble NPK fertilizer bag" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 5kg</span></div>
+            <h3>19-19-19 NPK Water-Soluble</h3>
+            <div class="product-row"><span class="price">₹620 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-category="fert">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/815619c69b01.jpg" alt="Urea fertilizer bag 50kg" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 50kg</span></div>
+            <h3>Urea (Neem-Coated)</h3>
+            <div class="product-row"><span class="price">₹266.50 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-category="fert">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8fc67bdd729b.jpeg" alt="Chlorpyriphos 25 percent EC insecticide bottle" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 1L</span></div>
+            <h3>Chlorpyriphos 25% EC</h3>
+            <div class="product-row"><span class="price">₹450 <small>/ L</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-category="tools">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5c579854056d.png" alt="Knapsack sprayer 16 litre" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 16L</span></div>
+            <h3>Knapsack Sprayer 16L</h3>
+            <div class="product-row"><span class="price">₹1,850 <small>/ unit</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELPLINE BANNER -->
+  <section class="section">
+    <div class="container">
+      <div class="helpline-band reveal">
+        <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+        <div>
+          <h3>Farmer Helpline — Free</h3>
+          <p>Free advisory in Marathi & Hindi · crop planning, dosage, subsidy guidance · Mon–Sat 8:00–19:00 on <strong>+91 80074 22005</strong>.</p>
+        </div>
+        <label class="sf-lw" for="sfp-contact"><a class="btn" href="#page-contact"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call the Helpline</a></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY TRUST -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Farmers Trust Us</span>
+        <h2>Earned One Season at a Time</h2>
+        <p>Eighteen years on Mumbai Agra Road, verified stock and honest pricing.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card reveal">
+          <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+          <h3>Genuine Brands</h3>
+          <p>We stock only licensed producers — Rasi, Bayer, IFFCO, Mahadhan and peers — with batch verification before every sale.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i>
+          <h3>Fair Prices</h3>
+          <p>MRP printed on every bag, GST bills with every purchase and advance notice before any price change in a season.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+          <h3>Same-Day Delivery in 30km</h3>
+          <p>Order before 3 pm and inputs reach your farm gate the same day anywhere within 30km of Nashik, free of charge.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+          <h3>Dealer Support</h3>
+          <p>120+ dealers get stock priority, margin protection and training camps so remote villages never run short mid-season.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Voices from the Field</span>
+        <h2>What Our Farmers Say</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The soil report changed my fertilizer bill. Their dosage plan cut two bags of urea and my grape yield still went up.”</blockquote>
+          <div class="testi-who">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e268c68cb929.png" alt="Portrait of farmer Vitthal Jadhav" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <div><strong>Vitthal Jadhav</strong><span>Graphite grapes · Pimpalgaon</span></div>
+          </div>
+        </article>
+        <article class="card testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Seeds are always genuine and the helpline answers in Marathi. Last Kharif, they replaced a batch the same day when germination fell short.”</blockquote>
+          <div class="testi-who">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9ff52355933a.jpg" alt="Portrait of farmer Sunita Deshmukh" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <div><strong>Sunita Deshmukh</strong><span>Soybean & onion · Dindori</span></div>
+          </div>
+        </article>
+        <article class="card testi-card reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“They guided my PM-Kisan paperwork and delivered urea to the farm gate the same evening. A shop that stands behind what it sells.”</blockquote>
+          <div class="testi-who">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f06350ef0877.jpg" alt="Portrait of farmer Ramesh Pawar" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <div><strong>Ramesh Pawar</strong><span>Wheat & tomato · Sinnar</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Ready for a Better Harvest?</h2>
+        <p>Walk in for genuine inputs, book a ₹299 soil test, or just call the helpline with a crop question — our agri-advisors reply within 24 hours.</p>
+        <label class="sf-lw" for="sfp-contact"><a class="btn" href="#page-contact"><i class="fa-solid fa-flask" aria-hidden="true"></i> Book Soil Testing</a></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+</section><section class="sf-page" id="page-about">
+<main>
+  <!-- PAGE STRIP -->
+  <section class="page-strip">
+    <div class="container">
+      <span class="breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label> / About</span>
+      <h1>A Farmer's Shop, Run for Farmers</h1>
+      <p>From one 2008 storefront on Mumbai Agra Road to three outlets and a 120+ dealer network — our roots are still in the soil.</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section">
+    <div class="container about-grid">
+      <div class="text reveal">
+        <span class="eyebrow" style="color:var(--amber);font-family:'Rubik',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase">Our Story · 2008</span>
+        <h2>Started by a Farmer Who Was Cheated by One</h2>
+        <p>In 2008, Suresh Pawar — a second-generation farmer from the outskirts of Nashik — bought an adulterated fertilizer batch that burnt half his standing crop. The nearest genuine dealer was 40km away. That season he decided no farmer around Nashik should face the same gamble.</p>
+        <p>He opened a single shop on Mumbai Agra Road with one rule: every bag sold carries a printed MRP, a licensed brand name and a GST bill. Word travelled field to field. Farmers began arriving with soil questions, subsidy paperwork and crop plans — so the shop grew into an advisory counter too.</p>
+        <p>Today GreenHarvest Agro runs three outlets and supplies 120+ dealers across six districts, still stocking only batch-verified inputs from licensed producers.</p>
+      </div>
+      <div class="about-img reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/db344c671d26.jpg" alt="Farmer inspecting a healthy green crop field in Nashik" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-band">
+    <div class="container stats-grid">
+      <div class="stat"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><div class="num" data-count="18">18</div><p>Years Since 2008</p></div>
+      <div class="stat"><i class="fa-solid fa-users" aria-hidden="true"></i><div class="num" data-count="18000">18,000</div><p>Farmers Served</p></div>
+      <div class="stat"><i class="fa-solid fa-store" aria-hidden="true"></i><div class="num" data-count="120">120</div><p>Dealers in Network</p></div>
+      <div class="stat"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i><div class="num" data-count="2400">2,400</div><p>Soil Tests Done</p></div>
+    </div>
+  </section>
+
+  <!-- SERVICES BEYOND THE SHOP -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Services Beyond the Shop</span>
+        <h2>More Than a Counter Selling Bags</h2>
+        <p>Every service below started because a farmer asked for it at the counter.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card reveal">
+          <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          <h3>Soil Testing</h3>
+          <p>₹299 per sample with report in 4 days. Each report comes with a written dosage plan — what to apply, how much, and when for the crop you actually grow.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+          <h3>Crop Planning</h3>
+          <p>Season-wise plans for grapes, onion, soybean, wheat and vegetables, matched to your soil report, water availability and market windows.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+          <h3>Subsidy Scheme Guidance</h3>
+          <p>Free help with PM-Kisan status, SMAM machinery applications and seed mini-kit paperwork — forms filled at the counter, not at four offices.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+          <h3>Farmer Training</h3>
+          <p>Monthly camps on dosage, IPM and water-saving, run with agronomists from our partner brands in Marathi and Hindi at our Dindori godown.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY PROMISE -->
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-img reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fc03da964994.jpg" alt="Stacked fertilizer bags in GreenHarvest warehouse" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </div>
+      <div class="text reveal">
+        <span style="color:var(--amber);font-family:'Rubik',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase">Quality Promise</span>
+        <h2>What "Genuine" Means Here</h2>
+        <ul class="tick-list">
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Only licensed brands</strong> — Rasi, Bayer, IFFCO, Mahadhan and other producers with a valid licence on record; no unbranded or repacked stock.</span></li>
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Batch verification</strong> — every seed and chemical lot is checked against the company register before it reaches a shelf.</span></li>
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>GST bills on every sale</strong> — printed MRP on the bag, tax invoice in your hand, useful for subsidy claims and FPO accounts.</span></li>
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Same-batch replacement promise</strong> — germination shortfalls on our seed batches are replaced the same day, no receipts argued over.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The Counter Team</span>
+        <h2>Farmers First, Sellers Second</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card team-card reveal">
+          <img class="photo" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e268c68cb929.png" alt="Portrait of Suresh Pawar, founder" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <h3>Suresh Pawar</h3>
+          <p class="role">Founder & Owner</p>
+          <p>Second-generation farmer who opened the first shop in 2008; still answers the trickiest grape and onion queries himself.</p>
+        </article>
+        <article class="card team-card reveal">
+          <img class="photo" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9ff52355933a.jpg" alt="Portrait of Kavita Salunkhe, agri-advisor" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <h3>Kavita Salunkhe</h3>
+          <p class="role">Agri-Advisor</p>
+          <p>Soil-report interpreter and dosage planner; runs the helpline and the free Marathi/Hindi advisory calls Mon–Sat.</p>
+        </article>
+        <article class="card team-card reveal">
+          <img class="photo" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f06350ef0877.jpg" alt="Portrait of Ganesh More, store and dealer manager" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <h3>Ganesh More</h3>
+          <p class="role">Store & Dealer Manager</p>
+          <p>Keeps all three outlets stocked and 120+ dealers supplied; handles FPO bulk orders and same-day farm-gate delivery.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">From Our Fields & Counter</span>
+        <h2>A Quick Look Around</h2>
+      </div>
+      <div class="grid grid-3">
+        <figure class="gal-item reveal" data-caption="Soil health camp, Dindori">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/601c033f3115.jpeg" alt="Soil health camp with farmers gathered in Dindori" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Rabi seed stock 2026">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9a8f38615728.jpg" alt="Rabi season seed stock arranged on shelves" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Advisory counter, Nashik">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/02efa2f77cee.jpg" alt="Agri advisory counter at Nashik store" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+      </div>
+      <p class="gallery-handle"><i class="fa-solid fa-camera" aria-hidden="true"></i> More on <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">our gallery</a></label> — @greenharvest.agro</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Come by the Counter</h2>
+        <p>Meet the team, get your soil tested for ₹299, or hand over your subsidy paperwork — Plot 14, Mumbai Agra Road, Nashik 422007.</p>
+        <label class="sf-lw" for="sfp-contact"><a class="btn" href="#page-contact"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Visit / Contact Us</a></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+</section><section class="sf-page" id="page-contact">
+<main>
+  <!-- PAGE STRIP -->
+  <section class="page-strip">
+    <div class="container">
+      <span class="breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label> / Contact</span>
+      <h1>Talk to an Advisor, Not a Call Centre</h1>
+      <p>Send an enquiry, call the helpline or walk in — every message gets a call back from a real agri-advisor within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SPLIT -->
+  <section class="section">
+    <div class="container contact-split">
+      <!-- FORM -->
+      <div class="form-card reveal">
+        <h2 style="margin-bottom:1.2rem">Send an Enquiry</h2>
+        <div class="form-success" role="status">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span>Received! Our agri-advisor will call within 24 hours.</span>
+        </div>
+        <form id="enquiry-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input type="text" id="f-name" name="name" placeholder="e.g. Vitthal Jadhav" required>
+              <small class="error-msg">Please enter your name (min 2 letters).</small>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input type="tel" id="f-phone" name="phone" placeholder="10-digit mobile" required>
+              <small class="error-msg">Enter a valid 10-digit mobile number.</small>
+            </div>
+            <div class="field">
+              <label for="f-village">Village / Town</label>
+              <input type="text" id="f-village" name="village" placeholder="e.g. Dindori, Nashik" required>
+              <small class="error-msg">Tell us your village or town.</small>
+            </div>
+            <div class="field">
+              <label for="f-interest">Product / Interest</label>
+              <select id="f-interest" name="interest" required>
+                <option value="" selected disabled>Choose one…</option>
+                <option value="seeds">Seeds</option>
+                <option value="fert">Fertilizers & Pesticides</option>
+                <option value="tools">Tools & Equipment</option>
+                <option value="soil">Soil Testing</option>
+                <option value="dealer">Dealership</option>
+              </select>
+              <small class="error-msg">Pick what you're enquiring about.</small>
+            </div>
+            <div class="field">
+              <label for="f-land">Land Size <span class="opt">(optional)</span></label>
+              <input type="text" id="f-land" name="land" placeholder="e.g. 4 acres / 2 hectare">
+            </div>
+            <div class="field full">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" rows="4" placeholder="Crop, quantity needed, soil question — anything helps." required></textarea>
+              <small class="error-msg">A short message (5+ characters) helps us prepare.</small>
+            </div>
+            <div class="field full">
+              <button class="btn" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Enquiry</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- SIDE -->
+      <div class="side-card reveal">
+        <h3><i class="fa-solid fa-store" aria-hidden="true"></i> Head Office & Outlet</h3>
+        <div class="contact-line"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Address</strong>Plot 14, Mumbai Agra Road, Nashik 422007</span></div>
+        <div class="contact-line"><i class="fa-solid fa-phone" aria-hidden="true"></i><span><strong>Farmer Helpline</strong>+91 80074 22005</span></div>
+        <div class="contact-line"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><strong>Email</strong>care@greenharvest.in</span></div>
+        <div class="contact-line"><i class="fa-solid fa-clock" aria-hidden="true"></i><span><strong>Hours</strong>Mon–Sat 8:00–19:00 · Sunday market days open</span></div>
+        <div class="note-pill">
+          <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          <span>Soil sample pickup free within 30km · report with dosage plan in 4 days.</span>
+        </div>
+        <a class="wa-pill" href="https://wa.me/918007422005" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us your crop query
+        </a>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=Nashik+Maharashtra&output=embed" title="Map of GreenHarvest Agro, Nashik" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Prefer Talking It Out?</h2>
+        <p>The farmer helpline answers in Marathi and Hindi, Mon–Sat 8:00–19:00 — crop planning, dosage and subsidy guidance, all free.</p>
+        <a class="btn" href="tel:+918007422005"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> +91 80074 22005</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+</section><section class="sf-page" id="page-gallery">
+<main>
+  <!-- PAGE STRIP -->
+  <section class="page-strip">
+    <div class="container">
+      <span class="breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label> / Gallery</span>
+      <h1>Fields, Camps & the Counter</h1>
+      <p>Ten frames from our eighteen seasons — camps, stock, training days and the farmers who make it all worth it.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section">
+    <div class="container">
+      <div class="gallery-grid">
+        <figure class="gal-item reveal" data-caption="Soil health camp, Dindori">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/601c033f3115.jpeg" alt="Farmers gathered at a soil health camp in Dindori" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Rabi seed stock 2026">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9a8f38615728.jpg" alt="Rabi season seed stock arranged at the outlet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Harvest-ready fields, Nashik belt">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d01c60571956.jpg" alt="Harvest-ready green fields in the Nashik belt" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Fertilizer godown, batch check">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/815619c69b01.jpg" alt="Fertilizer bags stacked in the godown for batch verification" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Crop-protection shelf">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8fc67bdd729b.jpeg" alt="Crop protection products on the shelf" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Water-soluble NPK stock">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/55685ca3acb2.png" alt="Water soluble NPK fertilizer stock on display" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Farm tools counter">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5c579854056d.png" alt="Sprayers and farm tools displayed at the counter" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Soybean seed bags, Kharif">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/87ac7b4b0060.png" alt="Soybean seed bags stored for the Kharif season" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Evening rounds, supplier farm">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/db344c671d26.jpg" alt="Farmer walking an evening round of a supplier farm" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+        <figure class="gal-item reveal" data-caption="Advisory counter, Nashik">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/02efa2f77cee.jpg" alt="Agri advisory counter at the Nashik outlet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </figure>
+      </div>
+      <p class="gallery-handle"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Follow the seasons with us — @greenharvest.agro</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Want Your Field on This Wall?</h2>
+        <p>Every photo above started with a visit to our counter. Come for inputs or a soil test, and tag us in your harvest — @greenharvest.agro.</p>
+        <label class="sf-lw" for="sfp-contact"><a class="btn" href="#page-contact"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i> Visit & Get Featured</a></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox-close" aria-label="Close image viewer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <button class="lightbox-nav lightbox-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <img class="lb-img" src="" alt="">
+  <button class="lightbox-nav lightbox-next" aria-label="Next image"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  <p class="lightbox-cap"></p>
+</div>
+
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+</section><section class="sf-page" id="page-products">
+<main>
+  <!-- PAGE STRIP -->
+  <section class="page-strip">
+    <div class="container">
+      <span class="breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label> / Products</span>
+      <h1>The Full Shelf</h1>
+      <p>Twelve fast-moving inputs across seeds, crop nutrition, crop protection and tools — every pack size, season and price listed up front.</p>
+    </div>
+  </section>
+
+  <!-- FILTER + PRODUCTS -->
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter products by category">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="seeds">Seeds</button>
+        <button class="filter-btn" data-filter="fert">Fertilizers & Pesticides</button>
+        <button class="filter-btn" data-filter="tools">Tools & Equipment</button>
+      </div>
+
+      <div class="grid grid-4" id="product-grid">
+        <!-- SEEDS (5) -->
+        <article class="card product-card reveal" data-category="seeds">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9a8f38615728.jpg" alt="Girija hybrid cotton seed pack 450g" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 450g</span><span class="chip chip-season"><i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i> Kharif</span></div>
+            <h3>Girija Hybrid Cotton Seeds</h3>
+            <div class="product-row"><span class="price">₹340 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="seeds">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/87ac7b4b0060.png" alt="Ujjwal soybean seed bag 10kg" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 10kg</span><span class="chip chip-season"><i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i> Kharif</span></div>
+            <h3>Ujjwal Soybean Seeds</h3>
+            <div class="product-row"><span class="price">₹890 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="seeds">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab4e91479065.jpg" alt="Rasi wheat seed bag HD-2967" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 40kg</span><span class="chip chip-season"><i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i> Rabi</span></div>
+            <h3>Rasi Wheat HD-2967</h3>
+            <div class="product-row"><span class="price">₹1,240 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="seeds">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/65e945651f41.png" alt="Suraj onion seed packet 1kg" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 1kg</span></div>
+            <h3>Suraj Onion Seeds</h3>
+            <div class="product-row"><span class="price">₹2,150 <small>/ kg</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="seeds">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/55685ca3acb2.png" alt="Sunflower hybrid seed bag 1kg" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 1kg</span><span class="chip chip-season"><i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i> Zaid</span></div>
+            <h3>Sunflower Hybrid Seeds</h3>
+            <div class="product-row"><span class="price">₹1,480 <small>/ kg</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <!-- FERTILIZERS & PESTICIDES (5) -->
+        <article class="card product-card reveal" data-category="fert">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/815619c69b01.jpg" alt="Neem coated urea bag 50kg" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 50kg</span></div>
+            <h3>Urea (Neem-Coated)</h3>
+            <div class="product-row"><span class="price">₹266.50 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="fert">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab4e91479065.jpg" alt="DAP fertilizer bag 50kg" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 50kg</span></div>
+            <h3>DAP (18-46-0)</h3>
+            <div class="product-row"><span class="price">₹1,350 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="fert">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/55685ca3acb2.png" alt="19-19-19 water-soluble NPK fertilizer pack 5kg" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 5kg</span></div>
+            <h3>19-19-19 NPK Water-Soluble</h3>
+            <div class="product-row"><span class="price">₹620 <small>/ bag</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="fert">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8fc67bdd729b.jpeg" alt="Chlorpyriphos 25 percent EC insecticide bottle 1L" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 1L</span></div>
+            <h3>Chlorpyriphos 25% EC</h3>
+            <div class="product-row"><span class="price">₹450 <small>/ L</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="fert">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8fc67bdd729b.jpeg" alt="Neem oil 100 percent bottle 1L" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 1L</span></div>
+            <h3>Neem Oil 100%</h3>
+            <div class="product-row"><span class="price">₹380 <small>/ L</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <!-- TOOLS & EQUIPMENT (2) -->
+        <article class="card product-card reveal" data-category="tools">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5c579854056d.png" alt="Knapsack sprayer 16 litre with pump" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> 16L</span></div>
+            <h3>Knapsack Sprayer 16L</h3>
+            <div class="product-row"><span class="price">₹1,850 <small>/ unit</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+
+        <article class="card product-card reveal" data-category="tools">
+          <div class="product-img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/65e945651f41.png" alt="Drip irrigation starter kit with pipes and emitters" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23faf7ef'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23faf7ef'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23faf7ef'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23faf7ef'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23faf7ef'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="product-body">
+            <div class="product-top"><span class="chip chip-pack"><i class="fa-solid fa-box" aria-hidden="true"></i> Kit</span></div>
+            <h3>Drip Irrigation Starter Kit</h3>
+            <div class="product-row"><span class="price">₹4,200 <small>/ kit</small></span><label class="sf-lw" for="sfp-contact"><a class="enquire-link" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></label></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="price-note" style="margin-top:1.8rem;text-align:center">
+        <i class="fa-solid fa-circle-info" aria-hidden="true" style="color:var(--amber)"></i>
+        Prices as of Dec 2026, MRP + GST · subsidy-linked products available · bulk orders for FPOs.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Not Sure Which Input Fits Your Plot?</h2>
+        <p>Send us your crop, soil test report and land size — our agri-advisor will call within 24 hours with a matched list and dosage plan, free of charge.</p>
+        <label class="sf-lw" for="sfp-contact"><a class="btn" href="#page-contact"><i class="fa-solid fa-comments" aria-hidden="true"></i> Ask Our Advisor</a></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>GreenHarvest Agro</h4>
+        <p>Seeds, fertilizers, pesticides, tools and honest advisory from Mumbai Agra Road, Nashik since 2008. Better Inputs, Better Harvests — for 18,000+ farmers across six districts.</p>
+        <div class="socials">
+          </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> <label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label></li>
+          <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> <label class="sf-lw" for="sfp-about"><a href="#page-about">About Us</a></label></li>
+          <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> <label class="sf-lw" for="sfp-products"><a href="#page-products">Products</a></label></li>
+          <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label></li>
+          <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Plot 14, Mumbai Agra Road, Nashik 422007</span></li>
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+91 80074 22005</span></li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>care@greenharvest.in</span></li>
+          <li><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Mon–Sat 8:00–19:00 · Sunday market days open</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Helpline</h4>
+        <p>Free advisory in Marathi & Hindi: crop planning, fertilizer dosage, subsidy guidance. Soil sample pickup free within 30km of Nashik.</p>
+        <label class="sf-lw" for="sfp-contact"><a class="helpline-cta" href="#page-contact"><i class="fa-solid fa-headset" aria-hidden="true"></i> Call Now</a></label>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> GreenHarvest Agro Supplies. All rights reserved.</div>
+  </div>
+</footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+/* GreenHarvest Agro — main.js */
+(function () {
+  try{document.documentElement.classList.add('js')}catch(e){}
+
+  "use strict";
+
+  /* ---------- Year ---------- */
+  document.querySelectorAll("#year").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- Mobile nav ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.querySelector(".main-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        nav.classList.remove("open");
+        toggle.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!nav.contains(e.target) && !toggle.contains(e.target) && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- Header on scroll ---------- */
+  var header = document.querySelector(".site-header");
+  function onScroll() {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 10);
+    if (toTop) toTop.classList.toggle("show", window.scrollY > 400);
+  }
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.querySelector(".to-top");
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Reveal on scroll (stagger) ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var siblings = Array.prototype.slice.call(
+            entry.target.parentElement.querySelectorAll(":scope > .reveal")
+          );
+          var idx = Math.max(0, siblings.indexOf(entry.target));
+          entry.target.style.transitionDelay = Math.min(idx * 90, 450) + "ms";
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ---------- Animated counters ---------- */
+  var counters = document.querySelectorAll("[data-count]");
+  function runCounter(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = (el.getAttribute("data-count").split(".")[1] || "").length;
+    var dur = 1800;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window && counters.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(function (el) {
+      el.textContent = parseFloat(el.getAttribute("data-count")).toFixed(
+        (el.getAttribute("data-count").split(".")[1] || "").length
+      );
+    });
+  }
+
+  /* ---------- Product filter (products.html) ---------- */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var productCards = document.querySelectorAll(".product-card[data-category]");
+  if (filterBtns.length && productCards.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        var cat = btn.getAttribute("data-filter");
+        productCards.forEach(function (card) {
+          var show = cat === "all" || card.getAttribute("data-category") === cat;
+          card.classList.toggle("hidden", !show);
+          if (show) {
+            card.classList.remove("visible");
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () { card.classList.add("visible"); });
+            });
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  var lightbox = document.querySelector(".lightbox");
+  if (lightbox) {
+    var lbImg = lightbox.querySelector(".lb-img");
+    var lbCap = lightbox.querySelector(".lightbox-cap");
+    var items = Array.prototype.slice.call(document.querySelectorAll(".gal-item"));
+    var current = 0;
+
+    function openLB(i) {
+      current = (i + items.length) % items.length;
+      var item = items[current];
+      var img = item.querySelector("img");
+      lbImg.src = img.getAttribute("data-full") || img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = item.getAttribute("data-caption") || "";
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLB() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    items.forEach(function (item, i) {
+      item.setAttribute("tabindex", "0");
+      item.addEventListener("click", function () { openLB(i); });
+      item.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLB(i); }
+      });
+    });
+    var btnClose = lightbox.querySelector(".lightbox-close");
+    var btnPrev = lightbox.querySelector(".lightbox-prev");
+    var btnNext = lightbox.querySelector(".lightbox-next");
+    if (btnClose) btnClose.addEventListener("click", closeLB);
+    if (btnPrev) btnPrev.addEventListener("click", function (e) { e.stopPropagation(); openLB(current - 1); });
+    if (btnNext) btnNext.addEventListener("click", function (e) { e.stopPropagation(); openLB(current + 1); });
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLB();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLB();
+      if (e.key === "ArrowLeft") openLB(current - 1);
+      if (e.key === "ArrowRight") openLB(current + 1);
+    });
+  }
+
+  /* ---------- Enquiry form validation (contact.html) ---------- */
+  var form = document.getElementById("enquiry-form");
+  if (form) {
+    var success = form.querySelector(".form-success");
+    function setError(input, on) {
+      var field = input.closest(".field");
+      if (field) field.classList.toggle("error", on);
+    }
+    function validate() {
+      var ok = true;
+      var name = form.elements["name"];
+      var phone = form.elements["phone"];
+      var village = form.elements["village"];
+      var interest = form.elements["interest"];
+      var message = form.elements["message"];
+
+      if (!name.value.trim() || name.value.trim().length < 2) { setError(name, true); ok = false; } else setError(name, false);
+      if (!/^[6-9]\d{9}$/.test(phone.value.replace(/\s|-/g, ""))) { setError(phone, true); ok = false; } else setError(phone, false);
+      if (!village.value.trim()) { setError(village, true); ok = false; } else setError(village, false);
+      if (!interest.value) { setError(interest, true); ok = false; } else setError(interest, false);
+      if (message.value.trim().length < 5) { setError(message, true); ok = false; } else setError(message, false);
+      return ok;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (success) success.classList.remove("show");
+      if (validate()) {
+        if (success) success.classList.add("show");
+        form.reset();
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        var firstErr = form.querySelector(".field.error input, .field.error select, .field.error textarea");
+        if (firstErr) firstErr.focus();
+      }
+    });
+    ["input", "change"].forEach(function (evt) {
+      form.addEventListener(evt, function (e) {
+        if (e.target.closest(".field.error")) {
+          var el = e.target;
+          var filled = el.value.trim().length > 0 && (el.type !== "tel" || /^[6-9]\d{9}$/.test(el.value.replace(/\s|-/g, "")));
+          if (filled) setError(el, false);
+        }
+      });
+    });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>

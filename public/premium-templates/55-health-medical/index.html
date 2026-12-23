@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeCare Medical | Supplies That Care — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* ============================================================
+   LifeCare Medical — custom design system (generated)
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f7fbf8; --panel:#ffffff; --text:#14251c; --muted:#5c7264;
+  --accent:#15803d; --accent2:#22c55e; --dark:#0b3a1e;
+  --border:rgba(21,128,61,.22); --tint:#e9f5ee;
+  --shadow-sm:0 6px 18px rgba(23,32,58,.08); --shadow-md:0 24px 48px rgba(23,32,58,.14);
+  --radius:14px;
+  --hf:'Epilogue',sans-serif; --bf:'Inter',sans-serif;
+  --header-h:74px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--bf);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+ul{list-style:none}
+section{scroll-margin-top:calc(var(--header-h) + 14px)}
+.container{width:min(1180px,92%);margin:0 auto}
+.section{padding:clamp(3.2rem,7vw,5.2rem) 0}
+.section--tint{background:var(--tint)}
+h1,h2,h3,h4{font-family:var(--hf);line-height:1.18;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+h3{font-size:1.12rem}
+p{color:var(--muted)}
+.kicker{font-family:var(--bf);font-size:.78rem;font-weight:700;letter-spacing:2.2px;color:var(--accent);text-transform:uppercase;margin-bottom:.6rem}
+.section-head{max-width:640px;margin:0 auto clamp(2rem,4vw,3rem);text-align:center}
+.section-head p{margin-top:.5rem}
+.center-link{text-align:center;margin-top:2.2rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--bf);font-weight:600;font-size:.95rem;
+  padding:.85rem 1.7rem;border-radius:calc(var(--radius) - 4px);border:2px solid transparent;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+.btn--primary{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);background:var(--accent2)}
+.btn--ghost{border-color:var(--border);color:var(--text);background:transparent}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn--outline-light{border-color:rgba(255,255,255,.55);color:#fff}
+.btn--outline-light:hover{background:#fff;color:var(--dark);transform:translateY(-2px)}
+.btn--sm{padding:.55rem 1.1rem;font-size:.85rem}
+.btn--full{width:100%;justify-content:center;margin-top:1.2rem}
+.req{color:#dc2626}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:90;background:var(--bg);border-bottom:1px solid var(--border);transition:box-shadow .2s}
+.site-header.scrolled{box-shadow:var(--shadow-sm)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand__mark{width:42px;height:42px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.05rem;flex-shrink:0}
+.brand__text{display:flex;flex-direction:column;line-height:1.2}
+.brand__name{font-family:var(--hf);font-weight:700;font-size:1.12rem;color:var(--text)}
+.brand__loc{font-size:.72rem;color:var(--muted);letter-spacing:.6px}
+.main-nav{display:flex;gap:1.5rem}
+.main-nav a{color:var(--text);font-weight:600;font-size:.93rem;padding:.35rem 0;border-bottom:2px solid transparent}
+.main-nav a:hover,.main-nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+.header-cta{display:flex;align-items:center;gap:.8rem}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+.nav-toggle span{width:24px;height:2.5px;background:var(--text);border-radius:2px;transition:.25s}
+body.nav-open .nav-toggle span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.nav-open .nav-toggle span:nth-child(2){opacity:0}
+body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.badge-strip{background:var(--accent);color:#fff;text-align:center;font-size:.82rem;font-weight:600;padding:.5rem 1rem;letter-spacing:.4px}
+.badge-strip a{color:#fff;text-decoration:underline}
+
+/* hero split */
+.hero--split{padding:clamp(3.4rem,7vw,5.6rem) 0}
+.hero__inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero__sub{font-size:1.05rem;max-width:52ch;margin-top:1rem}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
+.hero__chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.hero__chips li{font-size:.8rem;font-weight:600;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:.42rem .9rem;display:flex;align-items:center;gap:.4rem}
+.hero__chips i{color:var(--accent);font-size:.75rem}
+.hero__media{position:relative}
+.hero__media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow-md)}
+.hero__float{position:absolute;left:-12px;bottom:22px;display:flex;gap:.75rem;align-items:center;padding:.9rem 1.1rem;max-width:270px}
+.hero__float i{font-size:1.5rem;color:var(--accent)}
+.hero__float strong{display:block;font-family:var(--hf);font-size:.98rem;color:var(--text)}
+.hero__float span{font-size:.78rem;color:var(--muted)}
+
+/* hero fullbleed */
+.hero--full{position:relative;min-height:min(88vh,760px);display:grid;align-items:center;color:#fff;isolation:isolate}
+.hero__bg{position:absolute;inset:0;z-index:-2}
+.hero__bg img{width:100%;height:100%;object-fit:cover}
+.hero__overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--dark) 5%,color-mix(in srgb,var(--dark) 72%,transparent) 55%,color-mix(in srgb,var(--dark) 30%,transparent))}
+.hero--full .hero__inner{padding:clamp(4rem,9vw,6rem) 0}
+.hero--full h1{color:#fff}
+.hero--full .hero__sub{color:rgba(255,255,255,.82)}
+.hero--full .kicker{color:var(--accent2)}
+.hero--full .hero__chips li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(6px)}
+.hero--full .hero__chips i{color:#fff}
+
+/* stats band */
+.stats-band{background:var(--dark);padding:clamp(2.2rem,5vw,3.2rem) 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center}
+.stat__n{font-family:var(--hf);font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;color:#fff}
+.stat__l{color:rgba(255,255,255,.75);font-size:.86rem;margin-top:.2rem}
+
+/* cards & grids */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:1.7rem;box-shadow:var(--shadow-sm);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:1.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:1.5rem}
+
+.svc-card__icon,.why-card__icon{width:52px;height:52px;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);display:grid;place-items:center;font-size:1.25rem;margin-bottom:1rem}
+.svc-card h3,.why-card h3{margin-bottom:.5rem}
+.t-card__stars{color:#f59e0b;margin-bottom:.7rem;letter-spacing:2px;font-size:.85rem}
+.t-card p{font-style:italic}
+.t-card__who{display:flex;align-items:center;gap:.75rem;margin-top:1.1rem}
+.t-card__av{width:44px;height:44px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--hf);font-size:.9rem}
+.t-card__who strong{display:block;color:var(--text);font-size:.95rem}
+.t-card__who span{font-size:.8rem}
+
+/* product cards */
+.prod-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.prod-card__img{aspect-ratio:4/3;overflow:hidden}
+.prod-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.prod-card:hover .prod-card__img img{transform:scale(1.06)}
+.prod-card__body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.45rem}
+.chip{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);padding:.3rem .7rem;border-radius:999px}
+.prod-card h3{font-size:1.05rem}
+.prod-card__note{font-size:.86rem}
+.prod-card__price{font-family:var(--hf);font-size:1.3rem;font-weight:700;color:var(--accent)}
+.prod-card__price span{font-family:var(--bf);font-size:.78rem;font-weight:600;color:var(--muted)}
+.prod-card__cta{margin-top:auto;font-weight:700;font-size:.9rem}
+.prod-card__cta:hover i{transform:translateX(4px)}
+.prod-card__cta i{transition:transform .2s}
+
+/* filter + gallery */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.3rem}
+.filter-pill{font-family:var(--bf);font-weight:600;font-size:.86rem;padding:.55rem 1.25rem;border-radius:999px;border:1.5px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;transition:.2s}
+.filter-pill:hover{border-color:var(--accent);color:var(--accent)}
+.filter-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-cat].hidden{display:none}
+.gallery-grid{columns:3;column-gap:1.4rem}
+.gallery-item{break-inside:avoid;margin-bottom:1.4rem;position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow-sm)}
+.gallery-item img{width:100%;transition:transform .45s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item__cap{position:absolute;inset:auto 0 0;padding:2.2rem .9rem .8rem;background:linear-gradient(transparent,rgba(10,14,20,.82));color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:.84rem}
+.gallery-handle{text-align:center;margin-top:2rem;font-weight:600;color:var(--text)}
+.gallery-handle i{color:var(--accent);margin-right:.5rem}
+.gallery-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.gallery-strip__a{position:relative;border-radius:var(--radius);overflow:hidden;display:block;box-shadow:var(--shadow-sm)}
+.gallery-strip__a img{aspect-ratio:4/3;object-fit:cover;transition:transform .4s}
+.gallery-strip__a:hover img{transform:scale(1.05)}
+.gallery-strip__a span{position:absolute;inset:auto 0 0;padding:1.6rem 1rem .8rem;background:linear-gradient(transparent,rgba(10,14,20,.8));color:#fff;font-size:.85rem;font-weight:600;text-align:center}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(8,10,16,.92);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;padding:2.5rem}
+.lightbox.open{display:flex}
+.lightbox__img{max-width:min(92vw,940px);max-height:76vh;object-fit:contain;border-radius:10px}
+.lightbox__cap{color:#fff;margin-top:1rem;font-size:.95rem}
+.lightbox__close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.12);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.lightbox__nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.15rem;cursor:pointer}
+.lightbox__prev{left:16px}.lightbox__next{right:16px}
+
+/* page hero */
+.page-hero{background:var(--dark);color:#fff;padding:clamp(2.8rem,6vw,4.4rem) 0;text-align:center}
+.page-hero__crumb{font-size:.78rem;letter-spacing:2.4px;font-weight:700;color:var(--accent2);text-transform:uppercase;margin-bottom:.8rem}
+.page-hero h1{color:#fff}
+.page-hero p{color:rgba(255,255,255,.78);max-width:64ch;margin:1rem auto 0}
+
+/* bands */
+.hl-band{background:linear-gradient(95deg,var(--accent),var(--accent2));color:#fff;padding:clamp(2.4rem,5vw,3.4rem) 0}
+.hl-band__inner{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.hl-band__icon{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:1.7rem;flex-shrink:0}
+.hl-band__inner h2{color:#fff}
+.hl-band__inner p{color:rgba(255,255,255,.88);max-width:56ch}
+.hl-band__inner div{flex:1;min-width:240px}
+.cta-band{background:var(--dark);color:#fff;text-align:center;padding:clamp(2.8rem,6vw,4.4rem) 0}
+.cta-band h2{color:#fff}
+.cta-band p{color:rgba(255,255,255,.75);margin:1rem auto 1.8rem;max-width:56ch}
+.cta-band__phones{margin-top:1.4rem;color:rgba(255,255,255,.75)!important;font-size:.9rem}
+.cta-band__phones i{margin-right:.45rem}
+
+/* split + about */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.split__media{position:sticky;top:calc(var(--header-h) + 20px)}
+.split__media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow-md)}
+.split__text h2{margin-bottom:.8rem}
+.split__text>p{margin-bottom:.9rem}
+.check-list{margin-top:1.3rem;display:grid;gap:.7rem}
+.check-list li{display:flex;gap:.6rem;color:var(--text);font-weight:500;font-size:.95rem}
+.check-list i{color:var(--accent);margin-top:.22rem}
+.team-card{text-align:center}
+.team-card__av{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-family:var(--hf);font-size:1.4rem;font-weight:700;margin:0 auto 1rem}
+.team-card p{font-size:.88rem}
+.foot-note{text-align:center;margin-top:2.4rem;font-size:.86rem;color:var(--muted)}
+.foot-note i{color:var(--accent);margin-right:.4rem}
+
+/* contact */
+.contact-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.3rem,4vw,2.4rem);align-items:start}
+.form-card{padding:clamp(1.4rem,4vw,2.2rem)}
+.form-card h2{font-size:clamp(1.25rem,3vw,1.6rem);margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
+.form-card h2 i{color:var(--accent)}
+.form-card>p{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field--full{grid-column:1/-1}
+.field label{font-size:.84rem;font-weight:600;color:var(--text)}
+.field label span{color:#dc2626}
+.field label .opt{color:var(--muted);font-weight:500}
+.field input,.field select,.field textarea{font-family:var(--bf);font-size:.95rem;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:.78rem .9rem;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{resize:vertical;min-height:96px}
+.field .error-msg{font-size:.76rem;color:#dc2626;display:none}
+.field.is-invalid input,.field.is-invalid select{border-color:#f87171}
+.field.is-invalid .error-msg{display:block}
+.form-success{display:none;gap:.6rem;margin-top:1.2rem;background:color-mix(in srgb,#22c55e 12%,transparent);border:1px solid #22c55e;color:#15803d;padding:.95rem 1.1rem;border-radius:10px;font-size:.9rem}
+.form-success.is-visible{display:flex}
+.form-success i{font-size:1.1rem;margin-top:.12rem}
+.side-card{padding:1.5rem 1.4rem;margin-bottom:1.2rem}
+.side-card h3{font-size:1.05rem;margin-bottom:.9rem;display:flex;align-items:center;gap:.55rem}
+.side-card h3 i{color:var(--accent)}
+.side-list{display:grid;gap:.75rem}
+.side-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+.side-list i{color:var(--accent);width:1.15em;margin-top:.22rem;text-align:center;flex-shrink:0}
+.side-text{font-size:.9rem;color:var(--muted);margin-bottom:.9rem}
+.map-frame{border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.map-frame iframe{display:block;width:100%;height:300px;border:0}
+
+/* footer */
+.site-footer{background:var(--dark);color:rgba(255,255,255,.75);padding:clamp(3rem,6vw,4.4rem) 0 1.4rem;margin-top:auto}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:2rem}
+.footer-brand{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.footer-brand .brand__name{color:#fff}
+.footer-about p{font-size:.88rem}
+.footer-social{display:flex;gap:.7rem;margin-top:1.2rem}
+.footer-social a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;font-size:.9rem;transition:.2s}
+.footer-social a:hover{background:var(--accent);transform:translateY(-3px)}
+.footer-contact-line{font-size:.88rem;color:rgba(255,255,255,.8);margin-top:1rem}
+.footer-contact-line i{color:var(--accent2);margin-right:.15rem}
+.footer-col h4{color:#fff;font-size:.95rem;margin-bottom:1rem;font-family:var(--hf)}
+.footer-col ul{display:grid;gap:.65rem}
+.footer-col li{display:flex;gap:.6rem;font-size:.86rem;align-items:flex-start}
+.footer-col i{color:var(--accent2);width:1.15em;margin-top:.28rem;text-align:center;flex-shrink:0}
+.footer-col a{color:rgba(255,255,255,.75)}
+.footer-col a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;border-top:1px solid rgba(255,255,255,.12);margin-top:2.4rem;padding-top:1.4rem;font-size:.8rem}
+
+/* misc */
+.back-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow-md);z-index:120}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-4px);background:var(--accent2)}
+/* reveal: visible by default (no-JS safe); JS adds .reveal-hidden then animates */
+.reveal{opacity:1;transform:none}
+.js .reveal.reveal-hidden{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.reveal-hidden.visible,.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal.reveal-hidden{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* theme variants */
+body.t-luxury h1,body.t-luxury h2,body.t-luxury h3{font-weight:500;letter-spacing:.01em}
+body.t-luxury .kicker{letter-spacing:3.2px}
+body.t-luxury .card{border-color:rgba(212,175,55,.28)}
+body.t-luxury .prod-card__price{color:#d4af37}
+body.t-industrial h1,body.t-industrial h2,body.t-industrial h3{text-transform:uppercase;letter-spacing:.5px}
+body.t-industrial .card{border-left:4px solid var(--accent)}
+body.t-industrial .btn{border-radius:4px}
+body.t-industrial .chip{border-radius:3px}
+body.t-tech .card{background:rgba(255,255,255,.05);backdrop-filter:blur(10px)}
+body.t-editorial .kicker{letter-spacing:3px}
+body.t-editorial .card{box-shadow:none}
+body.t-pastel .btn{border-radius:999px}
+body.t-pastel .card{border-radius:20px;box-shadow:0 18px 40px rgba(214,51,108,.08)}
+body.t-clinical .section{padding:clamp(3.6rem,8vw,5.8rem) 0}
+body.t-clinical .card{border-radius:12px}
+
+/* responsive */
+@media (max-width:900px){
+  .hero__inner,.split,.contact-wrap{grid-template-columns:1fr}
+  .split__media{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{columns:2}
+}
+@media (max-width:768px){
+  .main-nav{position:fixed;top:0;right:-290px;width:280px;height:100vh;background:var(--panel);flex-direction:column;padding:90px 1.6rem 2rem;gap:1.1rem;box-shadow:var(--shadow-md);transition:right .3s ease;z-index:150;border-left:1px solid var(--border)}
+  .main-nav.open{right:0}
+  .main-nav a{font-size:1.02rem;border-bottom:none}
+  .nav-toggle{display:flex}
+  .header-cta .btn{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .gallery-grid{columns:1}
+  .footer-grid{grid-template-columns:1fr}
+  .gallery-strip{grid-template-columns:1fr 1fr}
+  .gallery-strip__a:last-child{display:none}
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-contact:checked ~ #page-contact,
+#sfp-gallery:checked ~ #page-gallery,
+#sfp-products:checked ~ #page-products { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target),
+#sf-body:has(.sf-page:target) #page-products:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<input type="radio" name="sfp" id="sfp-products" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label> · <label class="sf-lw" for="sfp-products">Products</label></nav></noscript>
+<header class="site-header">
+    <div class="container header-inner">
+      <label class="sf-lw" for="sfp-home"><a class="brand" href="#page-home" aria-label="LifeCare Medical home">
+        <span class="brand__mark"><i class="fa-solid fa-kit-medical"></i></span>
+        <span class="brand__text">
+          <span class="brand__name">LifeCare Medical</span>
+          <span class="brand__loc">Lucknow · Est. 2011</span>
+        </span>
+      </a></label>
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+        <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+        <label class="sf-lw" for="sfp-products"><a href="#page-products">Products</a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+      </nav>
+      <div class="header-cta">
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Get a Quote</a></label>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<div class="badge-strip">
+    <i class="fa-solid fa-truck-medical"></i>&nbsp; WINTER HEALTH SEASON — HOME-CARE BUNDLES AT 15% OFF ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Get a Quote</a></label>
+  </div>
+  <section class="hero hero--split">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="kicker">LUCKNOW · MEDICAL SUPPLIES PARTNER</p>
+        <h1>Supplies That Care</h1>
+        <p class="hero__sub">Medical equipment, consumables and home-care supplies for hospitals and homes — CDSCO-registered products with cold-chain delivery.</p>
+        <div class="hero__ctas">
+          <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary">Get a Quote</a></label>
+          <label class="sf-lw" for="sfp-products"><a href="#page-products" class="btn btn--ghost">Products</a></label>
+        </div>
+        <ul class="hero__chips">
+          <li><i class="fa-solid fa-check"></i>CDSCO-Registered Range</li>
+          <li><i class="fa-solid fa-check"></i>Cold-Chain Delivery</li>
+          <li><i class="fa-solid fa-check"></i>Hospital &amp; Home Supply</li>
+        </ul>
+      </div>
+      <div class="hero__media">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dbf6ac61b652.jpg" alt="LifeCare Medical — Health &amp; Medical Supplies" width="800" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        <div class="hero__float card">
+          <i class="fa-solid fa-truck-medical"></i>
+          <div><strong>Same-Day Critical Supply</strong><span>Same-Day Critical Supply — ask us how.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band">
+    <div class="container stats-grid">
+        <div class="stat"><p class="stat__n"><span class="stat__v" data-count="14" data-suffix="">14</span></p><p class="stat__l">Years supplying</p></div>
+        <div class="stat"><p class="stat__n"><span class="stat__v" data-count="1200" data-suffix="+">1,200+</span></p><p class="stat__l">SKUs stocked</p></div>
+        <div class="stat"><p class="stat__n"><span class="stat__v" data-count="85" data-suffix="+">85+</span></p><p class="stat__l">Hospital accounts</p></div>
+        <div class="stat"><p class="stat__n"><span class="stat__v" data-count="4" data-suffix="hr">4hr</span></p><p class="stat__l">Critical dispatch</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">WHAT WE DO</p>
+        <h2>What We Offer</h2>
+        <p>End-to-end health &amp; medical supplies support — one call handles it all.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card svc-card reveal">
+          <span class="svc-card__icon"><i class="fa-solid fa-hospital"></i></span>
+          <h3>Hospital Supplies</h3>
+          <p>Consumables &amp; equipment for facilities.</p>
+        </div>
+        <div class="card svc-card reveal">
+          <span class="svc-card__icon"><i class="fa-solid fa-house-medical"></i></span>
+          <h3>Home Care</h3>
+          <p>Beds, oxygen &amp; nursing supplies.</p>
+        </div>
+        <div class="card svc-card reveal">
+          <span class="svc-card__icon"><i class="fa-solid fa-scissors"></i></span>
+          <h3>Surgical Instruments</h3>
+          <p>German-steel, reuse-certified.</p>
+        </div>
+        <div class="card svc-card reveal">
+          <span class="svc-card__icon"><i class="fa-solid fa-snowflake"></i></span>
+          <h3>Cold-Chain Products</h3>
+          <p>Insulin &amp; vaccine-grade logistics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">WHAT WE DO</p>
+        <h2>Featured Products</h2>
+        <p>Indicative pricing — send an enquiry for today's best rate.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card prod-card reveal" data-cat="home-care">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3413b99c1917.jpg" alt="Digital BP Monitor (Upper Arm) — Home Care" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Home Care</span>
+            <h3>Digital BP Monitor (Upper Arm)</h3>
+            <p class="prod-card__note">With cuff kit</p>
+            <p class="prod-card__price">₹1,850 <span>/ unit</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="home-care">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bf5181a79e23.jpg" alt="Pulse Oximeter Fingertip — Home Care" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Home Care</span>
+            <h3>Pulse Oximeter Fingertip</h3>
+            <p class="prod-card__note">With lanyard</p>
+            <p class="prod-card__price">₹899 <span>/ unit</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="consumables">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4eccc89d3176.jpeg" alt="Surgical Face Mask (50) — Consumables" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Consumables</span>
+            <h3>Surgical Face Mask (50)</h3>
+            <p class="prod-card__note">3-ply</p>
+            <p class="prod-card__price">₹145 <span>/ box</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="consumables">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3639ce77814c.jpg" alt="Examination Gloves (100) — Consumables" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Consumables</span>
+            <h3>Examination Gloves (100)</h3>
+            <p class="prod-card__note">Latex &amp; nitrile</p>
+            <p class="prod-card__price">₹290 <span>/ box</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="mobility">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5185b5296217.jpg" alt="Wheelchair Folding — Mobility" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Mobility</span>
+            <h3>Wheelchair Folding</h3>
+            <p class="prod-card__note">With brakes</p>
+            <p class="prod-card__price">₹6,850 <span>/ unit</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="respiratory">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e208cb7960e9.png" alt="Oxygen Concentrator 5L — Respiratory" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Respiratory</span>
+            <h3>Oxygen Concentrator 5L</h3>
+            <p class="prod-card__note">With 1-yr warranty</p>
+            <p class="prod-card__price">₹32,000 <span>/ unit</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+      </div>
+      <p class="center-link"><label class="sf-lw" for="sfp-products"><a href="#page-products" class="btn btn--ghost">View all products <i class="fa-solid fa-arrow-right"></i></a></label></p>
+    </div>
+  </section>
+
+  <section class="hl-band">
+    <div class="container hl-band__inner">
+      <span class="hl-band__icon"><i class="fa-solid fa-truck-medical"></i></span>
+      <div>
+        <h2>Same-Day Critical Supply</h2>
+        <p>Hospitals: emergency consumables delivered within Lucknow same day — our dispatch never sleeps.</p>
+      </div>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--outline-light">Get a Quote</a></label>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">TRUSTED IN LUCKNOW</p>
+        <h2>Why Choose LifeCare Medical</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card why-card reveal">
+          <span class="why-card__icon"><i class="fa-solid fa-certificate"></i></span>
+          <h3>CDSCO-Registered</h3>
+          <p>Every regulated product carries valid registration.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="why-card__icon"><i class="fa-solid fa-snowflake"></i></span>
+          <h3>Cold-Chain Integrity</h3>
+          <p>Temperature-logged delivery for sensitive products.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="why-card__icon"><i class="fa-solid fa-bolt"></i></span>
+          <h3>4-Hour Critical SLA</h3>
+          <p>Emergency orders delivered within city limits.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="why-card__icon"><i class="fa-solid fa-house-chimney"></i></span>
+          <h3>Hospital-Grade Home</h3>
+          <p>Same equipment standards for home care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">CLIENT WORDS</p>
+        <h2>What Our Clients Say</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card t-card reveal">
+          <div class="t-card__stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>&ldquo;4-hour emergency supply is real — their dispatch saved our casualty one night.&rdquo;</p>
+          <div class="t-card__who"><span class="t-card__av">AA</span><div><strong>Dr. Ashfaq Ahmed</strong><span>Hospital administrator</span></div></div>
+        </div>
+        <div class="card t-card reveal">
+          <div class="t-card__stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>&ldquo;Oxygen concentrator with warranty papers — during a stressful time, that transparency mattered.&rdquo;</p>
+          <div class="t-card__who"><span class="t-card__av">SD</span><div><strong>Sunita Devi</strong><span>Home care family</span></div></div>
+        </div>
+        <div class="card t-card reveal">
+          <div class="t-card__stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>&ldquo;Cold-chain logs with insulin delivery — compliance made easy.&rdquo;</p>
+          <div class="t-card__who"><span class="t-card__av">NS</span><div><strong>Naveen Srivastava</strong><span>Nursing home owner</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <h2>Ready to Work with LifeCare Medical?</h2>
+      <p>Call +91 98765 43210 or send an enquiry — our team responds within one working day.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary">Get a Quote</a></label>
+      <p class="cta-band__phones"><i class="fa-solid fa-phone"></i>+91 98765 43210 · info@lifecaremedical.in</p>
+    </div>
+  </section>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-about">
+<div class="badge-strip">
+    <i class="fa-solid fa-truck-medical"></i>&nbsp; WINTER HEALTH SEASON — HOME-CARE BUNDLES AT 15% OFF ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Get a Quote</a></label>
+  </div>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="page-hero__crumb">About · @lifecaremedical</p>
+      <h1>The Story Behind LifeCare Medical</h1>
+      <p>How LifeCare Medical grew into a trusted health & medical supplies name in Lucknow — the people, the promise and the numbers.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__text reveal">
+        <p class="kicker">OUR STORY</p>
+        <h2>From a small start in Lucknow to a full-service health &amp; medical supplies player</h2>
+        <p>LifeCare Medical started in 2011 in Lucknow with a simple promise — honest work, fair prices and no shortcuts. Word spread, one client at a time: today we are a full-service health &amp; medical supplies team serving clients across Lucknow and beyond, still measuring ourselves by the same promise we began with.</p>
+        <ul class="check-list">
+          <li><i class="fa-solid fa-circle-check"></i>Hospital Supplies</li>
+          <li><i class="fa-solid fa-circle-check"></i>Home Care</li>
+          <li><i class="fa-solid fa-circle-check"></i>Surgical Instruments</li>
+          <li><i class="fa-solid fa-circle-check"></i>Cold-Chain Products</li>
+        </ul>
+      </div>
+      <div class="split__media reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8c239e246b9d.jpg" alt="LifeCare Medical at work" width="800" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band">
+    <div class="container stats-grid">
+        <div class="stat"><p class="stat__n"><span class="stat__v" data-count="14" data-suffix="">14</span></p><p class="stat__l">Years supplying</p></div>
+        <div class="stat"><p class="stat__n"><span class="stat__v" data-count="1200" data-suffix="+">1,200+</span></p><p class="stat__l">SKUs stocked</p></div>
+        <div class="stat"><p class="stat__n"><span class="stat__v" data-count="85" data-suffix="+">85+</span></p><p class="stat__l">Hospital accounts</p></div>
+        <div class="stat"><p class="stat__n"><span class="stat__v" data-count="4" data-suffix="hr">4hr</span></p><p class="stat__l">Critical dispatch</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">WHAT WE STAND FOR</p>
+        <h2>Our Values</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card why-card reveal">
+          <span class="why-card__icon"><i class="fa-solid fa-certificate"></i></span>
+          <h3>CDSCO-Registered</h3>
+          <p>Every regulated product carries valid registration.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="why-card__icon"><i class="fa-solid fa-snowflake"></i></span>
+          <h3>Cold-Chain Integrity</h3>
+          <p>Temperature-logged delivery for sensitive products.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="why-card__icon"><i class="fa-solid fa-bolt"></i></span>
+          <h3>4-Hour Critical SLA</h3>
+          <p>Emergency orders delivered within city limits.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="why-card__icon"><i class="fa-solid fa-house-chimney"></i></span>
+          <h3>Hospital-Grade Home</h3>
+          <p>Same equipment standards for home care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">THE PEOPLE</p>
+        <h2>Leadership Team</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card team-card reveal">
+          <span class="team-card__av">AD</span>
+          <h3>Amit Desai</h3>
+          <p>Managing Director</p>
+        </div>
+        <div class="card team-card reveal">
+          <span class="team-card__av">PI</span>
+          <h3>Priya Iyer</h3>
+          <p>Operations Head</p>
+        </div>
+        <div class="card team-card reveal">
+          <span class="team-card__av">AD</span>
+          <h3>Anita Desai</h3>
+          <p>Quality &amp; Compliance Lead</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-strip">
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="gallery-strip__a"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bf5181a79e23.jpg" alt="Gallery 1" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><span>View gallery</span></a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="gallery-strip__a"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4eccc89d3176.jpeg" alt="Gallery 2" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><span>View gallery</span></a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="gallery-strip__a"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3639ce77814c.jpg" alt="Gallery 3" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><span>View gallery</span></a></label>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-contact">
+<div class="badge-strip">
+    <i class="fa-solid fa-truck-medical"></i>&nbsp; WINTER HEALTH SEASON — HOME-CARE BUNDLES AT 15% OFF ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Get a Quote</a></label>
+  </div>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="page-hero__crumb">Contact · @lifecaremedical</p>
+      <h1>Let's Talk Business</h1>
+      <p>Fill the form and our team responds within one working day — or just call.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-wrap">
+
+      <form class="form-card card" id="biz-form" novalidate>
+        <h2><i class="fa-solid fa-pen-to-square"></i> Send an Enquiry</h2>
+        <p>Fields marked <span class="req">*</span> are required.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Your Name <span>*</span></label>
+            <input type="text" id="f-name" name="name" placeholder="Full name" autocomplete="name">
+            <small class="error-msg">Please enter your name (min 3 letters).</small>
+          </div>
+          <div class="field">
+            <label for="f-phone">Mobile <span>*</span></label>
+            <input type="tel" id="f-phone" name="phone" placeholder="10-digit mobile" inputmode="numeric" autocomplete="tel">
+            <small class="error-msg">Enter a valid 10-digit Indian mobile number.</small>
+          </div>
+          <div class="field">
+            <label for="f-email">Email <span class="opt">(optional)</span></label>
+            <input type="email" id="f-email" name="email" placeholder="you@company.com" autocomplete="email">
+            <small class="error-msg">Enter a valid email, or leave it blank.</small>
+          </div>
+          <div class="field">
+            <label for="f-interest">I'm interested in <span>*</span></label>
+            <select id="f-interest" name="interest">
+              <option value="">Select an option</option>
+          <option value="Home Care">Home Care</option>
+          <option value="Consumables">Consumables</option>
+          <option value="Mobility">Mobility</option>
+          <option value="Respiratory">Respiratory</option>
+          <option value="Hospital Supplies">Hospital Supplies</option>
+          <option value="Home Care">Home Care</option>
+          <option value="Surgical Instruments">Surgical Instruments</option>
+          <option value="Cold-Chain Products">Cold-Chain Products</option>
+            </select>
+            <small class="error-msg">Please choose an option.</small>
+          </div>
+          <div class="field field--full">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" placeholder="Quantities, specs, timelines — anything that helps us quote better."></textarea>
+            <small class="error-msg"></small>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full"><i class="fa-solid fa-paper-plane"></i> Send Enquiry</button>
+        <div class="form-success" role="status" aria-live="polite">
+          <i class="fa-solid fa-circle-check"></i>
+          <p><strong>Thank you!</strong> Our team will get back to you within one working day.</p>
+        </div>
+      </form>
+
+      <aside class="contact-side">
+        <div class="side-card card">
+          <h3><i class="fa-solid fa-location-dot"></i> Visit / Call Us</h3>
+          <ul class="side-list">
+            <li><i class="fa-solid fa-building"></i> Plot 21, Lucknow Industrial Area, Lucknow</li>
+            <li><i class="fa-solid fa-phone"></i> +91 98765 43210</li>
+            <li><i class="fa-solid fa-envelope"></i> info@lifecaremedical.in</li>
+            <li><i class="fa-solid fa-clock"></i> Mon–Sat: 9:30–18:30</li>
+          </ul>
+        </div>
+        <div class="side-card card">
+          <h3><i class="fa-solid fa-bolt"></i> Same-Day Critical Supply</h3>
+          <p class="side-text">Hospitals: emergency consumables delivered within Lucknow same day — our dispatch never sleeps.</p>
+          <ul class="side-list">
+            <li><i class="fa-solid fa-truck-fast"></i> Free consultation &amp; site visit within city limits.</li>
+            <li><i class="fa-solid fa-file-invoice"></i> GST invoice on every order · verified vendor process.</li>
+          </ul>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=Lucknow&output=embed" title="LifeCare Medical location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <h2>Ready to Work with LifeCare Medical?</h2>
+      <p>Call +91 98765 43210 or send an enquiry — our team responds within one working day.</p>
+      <a href="tel:919876543210" class="btn btn--primary"><i class="fa-solid fa-phone"></i> Call +91 98765 43210</a>
+    </div>
+  </section>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-gallery">
+<div class="badge-strip">
+    <i class="fa-solid fa-truck-medical"></i>&nbsp; WINTER HEALTH SEASON — HOME-CARE BUNDLES AT 15% OFF ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Get a Quote</a></label>
+  </div>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="page-hero__crumb">Gallery · @lifecaremedical</p>
+      <h1>A Look Inside Our Work</h1>
+      <p>Tap any photo to view it large — real work, real places, real people.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="LifeCare Medical — at work" aria-label="Open image: LifeCare Medical — at work">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dbf6ac61b652.jpg" alt="LifeCare Medical — at work" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>LifeCare Medical — at work</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="Inside our Lucknow facility" aria-label="Open image: Inside our Lucknow facility">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8c239e246b9d.jpg" alt="Inside our Lucknow facility" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Inside our Lucknow facility</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="Team in action" aria-label="Open image: Team in action">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3413b99c1917.jpg" alt="Team in action" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Team in action</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="Quality in detail" aria-label="Open image: Quality in detail">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bf5181a79e23.jpg" alt="Quality in detail" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Quality in detail</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="Client engagement" aria-label="Open image: Client engagement">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4eccc89d3176.jpeg" alt="Client engagement" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Client engagement</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="Work in progress" aria-label="Open image: Work in progress">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3639ce77814c.jpg" alt="Work in progress" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Work in progress</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="Finished output" aria-label="Open image: Finished output">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5185b5296217.jpg" alt="Finished output" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Finished output</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="On-site visit" aria-label="Open image: On-site visit">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e208cb7960e9.png" alt="On-site visit" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>On-site visit</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="Daily operations" aria-label="Open image: Daily operations">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/22773550c632.jpg" alt="Daily operations" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Daily operations</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" data-cap="Our people" aria-label="Open image: Our people">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2e604de73ae5.png" alt="Our people" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Our people</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+      </div>
+      <p class="gallery-handle"><i class="fa-solid fa-camera-retro"></i>All photos from our own work &amp; premises — <strong>tap any image to view it large</strong></p>
+    </div>
+  </section>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <img class="lightbox__img" src="" alt="">
+    <p class="lightbox__cap"></p>
+    <button class="lightbox__close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox__nav lightbox__prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lightbox__nav lightbox__next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-products">
+<div class="badge-strip">
+    <i class="fa-solid fa-truck-medical"></i>&nbsp; WINTER HEALTH SEASON — HOME-CARE BUNDLES AT 15% OFF ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Get a Quote</a></label>
+  </div>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="page-hero__crumb">Products · @lifecaremedical</p>
+      <h1>Our Products</h1>
+      <p>Supplies That Care — browse the full range below with indicative pricing, then send an enquiry for today's best rate.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter Products">
+<button class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-pill" data-filter="home-care" aria-pressed="false">Home Care</button>
+        <button class="filter-pill" data-filter="consumables" aria-pressed="false">Consumables</button>
+        <button class="filter-pill" data-filter="mobility" aria-pressed="false">Mobility</button>
+        <button class="filter-pill" data-filter="respiratory" aria-pressed="false">Respiratory</button>
+      </div>
+      <div class="grid-3" id="prodGrid">
+        <article class="card prod-card reveal" data-cat="home-care">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3413b99c1917.jpg" alt="Digital BP Monitor (Upper Arm) — Home Care" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Home Care</span>
+            <h3>Digital BP Monitor (Upper Arm)</h3>
+            <p class="prod-card__note">With cuff kit</p>
+            <p class="prod-card__price">₹1,850 <span>/ unit</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="home-care">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bf5181a79e23.jpg" alt="Pulse Oximeter Fingertip — Home Care" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Home Care</span>
+            <h3>Pulse Oximeter Fingertip</h3>
+            <p class="prod-card__note">With lanyard</p>
+            <p class="prod-card__price">₹899 <span>/ unit</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="consumables">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4eccc89d3176.jpeg" alt="Surgical Face Mask (50) — Consumables" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Consumables</span>
+            <h3>Surgical Face Mask (50)</h3>
+            <p class="prod-card__note">3-ply</p>
+            <p class="prod-card__price">₹145 <span>/ box</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="consumables">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3639ce77814c.jpg" alt="Examination Gloves (100) — Consumables" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Consumables</span>
+            <h3>Examination Gloves (100)</h3>
+            <p class="prod-card__note">Latex &amp; nitrile</p>
+            <p class="prod-card__price">₹290 <span>/ box</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="mobility">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5185b5296217.jpg" alt="Wheelchair Folding — Mobility" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Mobility</span>
+            <h3>Wheelchair Folding</h3>
+            <p class="prod-card__note">With brakes</p>
+            <p class="prod-card__price">₹6,850 <span>/ unit</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="card prod-card reveal" data-cat="respiratory">
+          <div class="prod-card__img"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e208cb7960e9.png" alt="Oxygen Concentrator 5L — Respiratory" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2315803d'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2315803d'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2315803d'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2315803d'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2315803d'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <div class="prod-card__body">
+            <span class="chip">Respiratory</span>
+            <h3>Oxygen Concentrator 5L</h3>
+            <p class="prod-card__note">With 1-yr warranty</p>
+            <p class="prod-card__price">₹32,000 <span>/ unit</span></p>
+            <label class="sf-lw" for="sfp-contact"><a class="prod-card__cta" href="#page-contact">Enquire <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+      </div>
+      <p class="foot-note"><i class="fa-solid fa-circle-info"></i> Indicative prices as of Dec 2026, ex-GST unless noted · bulk/project rates on request.</p>
+    </div>
+  </section>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section>
+<footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <span class="brand__mark"><i class="fa-solid fa-kit-medical"></i></span>
+          <span class="brand__text">
+            <span class="brand__name">LifeCare Medical</span>
+            <span class="brand__loc">Lucknow · Est. 2011</span>
+          </span>
+        </div>
+        <p>LifeCare Medical — Supplies That Care Trusted health &amp; medical supplies partner in Lucknow since 2011, serving clients across India.</p>
+        <p class="footer-contact-line"><i class="fa-solid fa-phone"></i> +91 98765 43210 &nbsp;·&nbsp; <i class="fa-solid fa-envelope"></i> info@lifecaremedical.in</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label></li>
+          <li><label class="sf-lw" for="sfp-about"><a href="#page-about">About Us</a></label></li>
+          <li><label class="sf-lw" for="sfp-products"><a href="#page-products">Products</a></label></li>
+          <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label></li>
+          <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Plot 21, Lucknow Industrial Area, Lucknow</li>
+          <li><i class="fa-solid fa-phone"></i> +91 98765 43210</li>
+          <li><i class="fa-solid fa-envelope"></i> info@lifecaremedical.in</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li><i class="fa-solid fa-clock"></i> Mon–Sat: 9:30–18:30</li>
+          <li><i class="fa-solid fa-industry"></i> Lucknow, India</li>
+          <li><i class="fa-solid fa-certificate"></i> Same-Day Critical Supply</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> LifeCare Medical. All rights reserved.</p>
+    </div>
+  </footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+(function () {
+  "use strict";
+  var d = document;
+  function $(s, r) { return (r || d).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+
+  var y = $("#year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  // mobile nav
+  var toggle = $(".nav-toggle"), nav = $("#mainNav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      d.body.classList.toggle("nav-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        nav.classList.remove("open");
+        d.body.classList.remove("nav-open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // header shadow
+  var header = $(".site-header");
+  function onScroll() { if (header) header.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // reveal (no-JS safe: default visible; JS enables animation then reveals)
+  d.documentElement.classList.add("js");
+  var reveals = $$(".reveal");
+  if ("IntersectionObserver" in window && reveals.length) {
+    reveals.forEach(function (el) { el.classList.add("reveal-hidden"); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  // counters
+  function runCount(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    var t0 = performance.now(), dur = 1600;
+    function step(t) {
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      var val = target * e;
+      el.textContent = (target % 1 ? val.toFixed(1) : Math.round(val).toLocaleString("en-IN")) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = $$("[data-count]");
+  if ("IntersectionObserver" in window && counters.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { runCount(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  // filter
+  var pills = $$(".filter-pill"), cards = $$("[data-cat]");
+  if (pills.length && cards.length) {
+    pills.forEach(function (p) {
+      p.addEventListener("click", function () {
+        pills.forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+        p.classList.add("active");
+        p.setAttribute("aria-pressed", "true");
+        var f = p.getAttribute("data-filter");
+        cards.forEach(function (c) {
+          var cats = (c.getAttribute("data-cat") || "").split(" ");
+          c.classList.toggle("hidden", f !== "all" && cats.indexOf(f) === -1);
+        });
+      });
+    });
+  }
+
+  // lightbox
+  var lb = $(".lightbox");
+  if (lb) {
+    var lbImg = $(".lightbox__img", lb), lbCap = $(".lightbox__cap", lb);
+    var items = $$(".gallery-item");
+    var idx = 0;
+    function openLb(i) {
+      idx = i;
+      var im = $("img", items[i]);
+      lbImg.src = im.src;
+      lbImg.alt = im.alt;
+      lbCap.textContent = items[i].getAttribute("data-cap") || im.alt;
+      lb.classList.add("open");
+      d.body.style.overflow = "hidden";
+    }
+    function closeLb() { lb.classList.remove("open"); d.body.style.overflow = ""; }
+    items.forEach(function (it, i) {
+      it.addEventListener("click", function () { openLb(i); });
+      it.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(i); }
+      });
+    });
+    $(".lightbox__close", lb).addEventListener("click", closeLb);
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    d.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLb();
+      if (e.key === "ArrowRight") openLb((idx + 1) % items.length);
+      if (e.key === "ArrowLeft") openLb((idx - 1 + items.length) % items.length);
+    });
+    var pv = $(".lightbox__prev", lb), nx = $(".lightbox__next", lb);
+    if (pv) pv.addEventListener("click", function () { openLb((idx - 1 + items.length) % items.length); });
+    if (nx) nx.addEventListener("click", function () { openLb((idx + 1) % items.length); });
+  }
+
+  // form validation
+  var form = $("#biz-form");
+  if (form) {
+    var success = $(".form-success", form);
+    var rules = {
+      name: { el: $("#f-name", form), ok: function (v) { return v.trim().length >= 3; } },
+      phone: { el: $("#f-phone", form), ok: function (v) { return /^[6-9]\d{9}$/.test(v.trim()); } },
+      email: { el: $("#f-email", form), ok: function (v) { return v.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+      interest: { el: $("#f-interest", form), ok: function (v) { return v !== ""; } }
+    };
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var allOk = true;
+      Object.keys(rules).forEach(function (k) {
+        var el = rules[k].el;
+        if (!el) return;
+        var wrap = el.closest(".field");
+        if (!rules[k].ok(el.value || "")) { if (wrap) wrap.classList.add("is-invalid"); allOk = false; }
+        else if (wrap) wrap.classList.remove("is-invalid");
+      });
+      if (success) success.classList.toggle("is-visible", allOk);
+      if (allOk) form.reset();
+    });
+    form.addEventListener("input", function (e) {
+      var wrap = e.target.closest(".field");
+      if (wrap) wrap.classList.remove("is-invalid");
+      if (success) success.classList.remove("is-visible");
+    });
+  }
+
+  // back to top
+  var bt = $(".back-top");
+  if (bt) {
+    function onBt() { bt.classList.toggle("show", window.scrollY > 480); }
+    window.addEventListener("scroll", onBt, { passive: true });
+    onBt();
+    bt.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>

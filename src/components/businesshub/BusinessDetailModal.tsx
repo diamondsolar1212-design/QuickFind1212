@@ -20,6 +20,8 @@ import { useAuthGate } from '@/lib/use-auth-gate'
 import { toast } from 'sonner'
 import { generateBusinessWebsite } from '@/lib/template-engine'
 import { isCollectionSkin } from '@/lib/templates/collection'
+import { isPremiumTemplate, premiumTemplateMeta } from '@/lib/premium-templates/meta'
+import { usePremiumTemplateHtml } from '@/lib/premium-templates/client'
 import { toBusinessData } from '@/lib/business-site'
 import { SITE_TEMPLATES } from './templateCatalog'
 import { TemplateThumb } from './SitePreviewFrame'
@@ -78,7 +80,10 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
 
   const canEdit = !!user && (user.isAdmin || (!!business.ownerId && business.ownerId === user.id))
 
-  const template = TEMPLATE_META[business.template] || TEMPLATE_META.retail
+  const premiumMeta = isPremiumTemplate(business.template) ? premiumTemplateMeta(business.template) : null
+  const template = premiumMeta
+    ? { icon: Sparkles, accent: premiumMeta.color, label: premiumMeta.name }
+    : TEMPLATE_META[business.template] || TEMPLATE_META.retail
   const TemplateIcon = template.icon
 
   const products = (() => {
@@ -331,6 +336,7 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
               <TabsContent value="about" className="space-y-5 mt-0">
                 {/* Designer templates render their full generated website */}
                 {isCollectionSkin(business.template) ||
+                isPremiumTemplate(business.template) ||
                 ['calm-sage', 'jungle-gold', 'athletic-bold', 'tech-lime', 'journalism-red'].includes(business.template) ? (
                   <HtmlTemplateRenderer business={business} />
                 ) : (
@@ -398,7 +404,7 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
                         Your Website Template
                       </h3>
                       <p className="text-xs text-muted-foreground mb-3">
-                        Choose the design family for your website. Visitors see it when they open your shared link — only you can change it. Each preview runs the same rule-based build on your own photos, products and details.
+                        Choose from 61 premium websites and 5 design families. Visitors see it when they open your shared link — only you can change it. Each preview runs the same build on your own photos, products and details.
                       </p>
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
                         {SITE_TEMPLATES.map((tpl) => {
@@ -815,48 +821,60 @@ function GalleryRenderer({ business }: { business: any }) {
 
 // Helper: render full HTML template website via iframe
 function HtmlTemplateRenderer({ business }: { business: any }) {
+  const premium = isPremiumTemplate(business.template)
+  const premiumSource = usePremiumTemplateHtml(premium ? business.template : null)
   const html = useMemo(() => {
-    return generateBusinessWebsite({
-      name: business.name,
-      description: business.description,
-      category: business.category,
-      subcategory: business.subcategory,
-      city: business.city,
-      state: business.state,
-      address: business.address,
-      phone: business.phone,
-      whatsapp: business.whatsapp,
-      email: business.email,
-      website: business.website,
-      rating: business.rating,
-      reviewCount: business.reviewCount,
-      profileImage: business.profileImage,
-      imageUrls: business.imageUrls,
-      products: business.products,
-      hours: business.hours,
-      themeColor: business.themeColor,
-      template: business.template,
-      ctaLabel: business.ctaLabel,
-      ctaUrl: business.ctaUrl,
-      cta2Label: business.cta2Label,
-      cta2Url: business.cta2Url,
-      links: business.links,
-      heroImages: business.heroImages,
-      heroAutoScroll: business.heroAutoScroll !== false,
-      siteMode: business.siteMode,
-      siteContent: business.siteContent
-    })
-  }, [business])
+    if (premium && !premiumSource) return ''
+    return generateBusinessWebsite(
+      {
+        name: business.name,
+        description: business.description,
+        category: business.category,
+        subcategory: business.subcategory,
+        city: business.city,
+        state: business.state,
+        address: business.address,
+        phone: business.phone,
+        whatsapp: business.whatsapp,
+        email: business.email,
+        website: business.website,
+        rating: business.rating,
+        reviewCount: business.reviewCount,
+        profileImage: business.profileImage,
+        imageUrls: business.imageUrls,
+        products: business.products,
+        hours: business.hours,
+        themeColor: business.themeColor,
+        template: business.template,
+        ctaLabel: business.ctaLabel,
+        ctaUrl: business.ctaUrl,
+        cta2Label: business.cta2Label,
+        cta2Url: business.cta2Url,
+        links: business.links,
+        heroImages: business.heroImages,
+        heroAutoScroll: business.heroAutoScroll !== false,
+        siteMode: business.siteMode,
+        siteContent: business.siteContent
+      },
+      premium ? { premiumHtml: premiumSource || '' } : {}
+    )
+  }, [business, premium, premiumSource])
 
   return (
     <div className="rounded-xl overflow-hidden border border-border/60 shadow-lg" style={{ background: '#fff' }}>
-      <iframe
-        srcDoc={html}
-        title={`${business.name} Website`}
-        className="w-full"
-        style={{ height: '85vh', minHeight: '640px', border: 'none', display: 'block' }}
-        sandbox="allow-scripts allow-popups allow-forms allow-popups-to-escape-sandbox"
-      />
+      {html ? (
+        <iframe
+          srcDoc={html}
+          title={`${business.name} Website`}
+          className="w-full"
+          style={{ height: '85vh', minHeight: '640px', border: 'none', display: 'block' }}
+          sandbox="allow-scripts allow-popups allow-forms allow-popups-to-escape-sandbox"
+        />
+      ) : (
+        <div className="h-[640px] flex items-center justify-center text-xs text-muted-foreground">
+          Loading website template…
+        </div>
+      )}
     </div>
   )
 }

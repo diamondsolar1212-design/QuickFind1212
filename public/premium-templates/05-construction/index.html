@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildCore Infrastructure | We Build What Lasts — Construction &amp; PMC, Hyderabad — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* ============================================================
+   BuildCore Infrastructure — Industrial Slate + Safety Orange
+   ============================================================ */
+:root {
+  --bg: #16191d;
+  --panel: #1f2328;
+  --light: #f4f4f5;
+  --light-panel: #ffffff;
+  --primary: #f97316;
+  --primary-dim: rgba(249, 115, 22, 0.4);
+  --steel: #e7e9ec;
+  --muted: #9aa1ab;
+  --green: #22c55e;
+  --line: #2b313a;
+  --font-head: "Oswald", sans-serif;
+  --font-body: "Barlow", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 90px; }
+
+body {
+  background: var(--bg);
+  color: var(--steel);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+h1, h2, h3, h4, h5 { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.15; }
+
+.container { width: min(1180px, 92%); margin-inline: auto; }
+
+/* ---------- Utility ---------- */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+.kicker::before {
+  content: "";
+  width: 34px;
+  height: 3px;
+  background: var(--primary);
+}
+.section-title { font-size: clamp(1.7rem, 4vw, 2.6rem); margin-bottom: 0.75rem; }
+.section-sub { color: var(--muted); max-width: 62ch; margin-bottom: 2.5rem; }
+.text-accent { color: var(--primary); }
+
+.section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.section-light {
+  background: var(--light);
+  color: #1c2126;
+}
+.section-light .section-sub,
+.section-light .muted { color: #5b6472; }
+.section-light .kicker { color: #d9640a; }
+
+/* Hazard stripe utility — used sparingly */
+.hazard {
+  height: 8px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(249, 115, 22, 0.55),
+    rgba(249, 115, 22, 0.55) 12px,
+    #16191d 12px,
+    #16191d 24px
+  );
+}
+.hazard-soft {
+  height: 5px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(249, 115, 22, 0.28),
+    rgba(249, 115, 22, 0.28) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  padding: 0.9rem 1.6rem;
+  border: 2px solid var(--primary);
+  border-radius: 4px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn i { font-size: 0.8rem; }
+.btn-primary { background: var(--primary); color: #16191d; }
+.btn-primary:hover { background: #ff8a33; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(249, 115, 22, 0.35); }
+.btn-outline { background: transparent; color: var(--steel); }
+.btn-outline:hover { background: var(--primary); color: #16191d; transform: translateY(-2px); }
+.section-light .btn-outline { color: #1c2126; border-color: #1c2126; }
+.section-light .btn-outline:hover { background: var(--primary); border-color: var(--primary); color: #16191d; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(22, 25, 29, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header.scrolled {
+  background: #16191d;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid var(--primary-dim);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 74px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #16191d;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 4px;
+}
+.logo-text {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  letter-spacing: 0.22em;
+  color: var(--steel);
+}
+.logo-text span { color: var(--primary); }
+
+.nav-desktop { display: flex; align-items: center; gap: 1.6rem; }
+.nav-desktop a {
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.35rem 0;
+  position: relative;
+}
+.nav-desktop a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+.nav-desktop a:hover { color: var(--steel); }
+.nav-desktop a:hover::after { width: 100%; }
+.nav-desktop a.active { color: var(--steel); }
+.nav-desktop a.active::after { width: 100%; height: 3px; }
+.nav-desktop .btn { padding: 0.6rem 1.1rem; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--steel);
+  font-size: 1.15rem;
+  width: 44px;
+  height: 40px;
+  cursor: pointer;
+}
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 0 1rem;
+}
+.nav-mobile a {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.nav-mobile a.active { color: var(--primary); }
+.nav-mobile .btn { margin-top: 1rem; justify-content: center; }
+.nav-mobile.open { display: flex; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: min(88vh, 780px);
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgba(22, 25, 29, 0.94) 15%, rgba(22, 25, 29, 0.72) 55%, rgba(22, 25, 29, 0.55));
+}
+/* Blueprint grid overlay */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(249, 115, 22, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 115, 22, 0.13) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 30% 45%, rgba(0,0,0,0.9), transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 30% 45%, rgba(0,0,0,0.9), transparent 78%);
+}
+.hero-content { padding: 5.5rem 0 6rem; max-width: 660px; }
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  letter-spacing: 0.01em;
+  margin-bottom: 1.1rem;
+}
+.hero h1 em { font-style: normal; color: var(--primary); }
+.hero-sub { font-size: 1.08rem; color: var(--muted); max-width: 52ch; margin-bottom: 2rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+
+/* Hero stat band */
+.stat-band {
+  background: var(--panel);
+  border-top: 3px solid var(--primary);
+  border-bottom: 1px solid var(--line);
+  padding: 2.2rem 0;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.4rem;
+}
+.stat { text-align: center; padding: 0.6rem 0.5rem; border-left: 4px solid var(--primary); }
+.stat-num {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 600;
+  color: var(--steel);
+  line-height: 1;
+}
+.stat-num span { color: var(--primary); }
+.stat-label { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.72rem; color: var(--muted); margin-top: 0.5rem; }
+
+/* ---------- Cards / Panels ---------- */
+.card {
+  background: var(--panel);
+  border-radius: 4px;
+  border-left: 4px solid var(--primary);
+  padding: 1.6rem 1.5rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4); }
+.card .svc-icon {
+  font-size: 1.5rem;
+  color: var(--primary);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: rgba(249, 115, 22, 0.1);
+  border: 1px solid var(--primary-dim);
+  border-radius: 4px;
+  margin-bottom: 1.1rem;
+}
+.card h3 { font-size: 1.05rem; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+.card p { color: var(--muted); font-size: 0.92rem; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
+
+/* ---------- Landmark project cards ---------- */
+.project-card {
+  background: var(--panel);
+  border-radius: 4px;
+  overflow: hidden;
+  border-left: 4px solid var(--primary);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45); }
+.project-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+.project-card:hover .project-thumb img { transform: scale(1.05); }
+.project-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(22, 25, 29, 0.85), transparent 55%);
+}
+.chip {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border-radius: 3px;
+}
+.chip-completed { background: rgba(34, 197, 94, 0.15); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.5); }
+.chip-ongoing { background: rgba(249, 115, 22, 0.15); color: var(--primary); border: 1px solid var(--primary-dim); }
+.project-thumb .chip { position: absolute; top: 0.9rem; right: 0.9rem; z-index: 2; background: rgba(22, 25, 29, 0.85); }
+.project-body { padding: 1.3rem 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+.project-body h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.project-meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem; }
+.project-meta i { color: var(--primary); width: 1.1em; text-align: center; }
+.project-link {
+  margin-top: auto;
+  font-family: var(--font-head);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.project-link:hover { color: #ff8a33; }
+
+/* ---------- Safety strip ---------- */
+.safety-strip {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.safety-strip::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(45deg, rgba(249,115,22,0.5), rgba(249,115,22,0.5) 10px, transparent 10px, transparent 20px);
+}
+.safety-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 2rem 0;
+  align-items: center;
+  justify-content: center;
+}
+.safety-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.82rem;
+  padding: 0.7rem 1.3rem;
+  border: 1px solid var(--primary-dim);
+  border-left: 4px solid var(--primary);
+  color: var(--steel);
+  background: rgba(249, 115, 22, 0.07);
+}
+.safety-chip i { color: var(--primary); }
+
+/* ---------- Process ---------- */
+.process-list { display: grid; gap: 1rem; counter-reset: step; }
+.process-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1.2rem;
+  align-items: center;
+  background: var(--panel);
+  border-left: 4px solid var(--primary);
+  padding: 1.2rem 1.4rem;
+  border-radius: 4px;
+}
+.process-num {
+  font-family: var(--font-head);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1;
+}
+.process-item h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.process-item p { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Clients ---------- */
+.clients-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+.client-badge {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.7rem 1.2rem;
+  background: var(--panel);
+}
+.clients-note { text-align: center; color: var(--muted); margin-top: 1.4rem; font-size: 0.9rem; }
+
+/* ---------- CTA band ---------- */
+.cta-band {
+  position: relative;
+  background: var(--panel);
+  border-top: 3px solid var(--primary);
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: "";
+  position: absolute;
+  right: -60px; top: 0; bottom: 0;
+  width: 320px;
+  background: repeating-linear-gradient(45deg, rgba(249,115,22,0.08), rgba(249,115,22,0.08) 14px, transparent 14px, transparent 28px);
+}
+.cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; position: relative; }
+.cta-inner h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.cta-inner p { color: var(--muted); margin-top: 0.5rem; }
+
+/* ---------- Page hero strip ---------- */
+.page-hero {
+  position: relative;
+  padding: clamp(3.2rem, 7vw, 5rem) 0;
+  isolation: isolate;
+  border-bottom: 3px solid var(--primary);
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(249, 115, 22, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 115, 22, 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.page-hero h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); margin-bottom: 0.7rem; }
+.page-hero p { color: var(--muted); max-width: 60ch; }
+.crumbs { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 1.2rem; }
+.crumbs a { color: var(--primary); }
+
+/* ---------- Projects filter ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 2.2rem; }
+.filter-btn {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.76rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.filter-btn:hover { color: var(--steel); border-left-color: var(--primary-dim); }
+.filter-btn.active {
+  background: var(--primary);
+  color: #16191d;
+  border-color: var(--primary);
+  border-left-color: var(--primary);
+}
+.project-meta-row { display: flex; flex-wrap: wrap; gap: 0.55rem 1.4rem; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; }
+.project-meta-row span i { color: var(--primary); margin-right: 0.35rem; }
+.filter-note { color: var(--muted); font-size: 0.85rem; margin-top: 2rem; display: flex; align-items: center; gap: 0.5rem; }
+.filter-note i { color: var(--primary); }
+
+/* ---------- Gallery ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.2rem;
+}
+.gallery-item {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--primary);
+  cursor: zoom-in;
+  background: var(--panel);
+}
+.gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.4s ease, opacity 0.4s ease; }
+.gallery-item:hover img { transform: scale(1.04); opacity: 0.85; }
+.gallery-item figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(22, 25, 29, 0.92), transparent);
+  padding: 1.6rem 1rem 0.8rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--steel);
+}
+.gallery-item figcaption i { color: var(--primary); margin-right: 0.45rem; }
+.gallery-note { text-align: center; color: var(--muted); margin-top: 2rem; font-size: 0.9rem; }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(12, 14, 17, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: min(940px, 100%);
+  max-height: 78vh;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--primary);
+  border-radius: 4px;
+}
+.lightbox-caption {
+  position: absolute;
+  bottom: 3.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  color: var(--steel);
+  background: rgba(22, 25, 29, 0.85);
+  padding: 0.5rem 1.1rem;
+  border-left: 3px solid var(--primary);
+  max-width: 90%;
+  text-align: center;
+}
+.lightbox-close {
+  position: absolute;
+  top: 1.2rem; right: 1.4rem;
+  background: var(--primary);
+  color: #16191d;
+  border: none;
+  width: 44px; height: 44px;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.lightbox-prev, .lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(31, 35, 40, 0.9);
+  color: var(--steel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  width: 48px; height: 48px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.lightbox-prev:hover, .lightbox-next:hover { background: var(--primary); color: #16191d; }
+.lightbox-prev { left: max(1rem, 3vw); }
+.lightbox-next { right: max(1rem, 3vw); }
+
+/* ---------- About page ---------- */
+.about-story { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: start; }
+.about-story .card { border-left-width: 6px; }
+.about-quote {
+  border-left: 4px solid var(--primary);
+  padding: 1.4rem 1.6rem;
+  background: rgba(249, 115, 22, 0.06);
+  margin-top: 1.5rem;
+  font-style: italic;
+  color: var(--steel);
+}
+.about-quote cite { display: block; margin-top: 0.7rem; font-style: normal; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); }
+
+.leader { display: flex; gap: 1.1rem; align-items: center; }
+.leader-avatar {
+  width: 72px; height: 72px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid var(--primary-dim);
+  border-radius: 4px;
+  color: var(--primary);
+  font-size: 1.5rem;
+  font-family: var(--font-head);
+}
+.leader h3 { font-size: 1rem; }
+.leader .role { color: var(--primary); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.18em; font-family: var(--font-head); display: block; margin: 0.2rem 0 0.4rem; }
+.leader p { font-size: 0.88rem; color: var(--muted); }
+
+.fleet-list { display: grid; gap: 0.9rem; }
+.fleet-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: 4px;
+}
+.fleet-item .name { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.88rem; }
+.fleet-item .count { color: var(--primary); font-family: var(--font-head); font-size: 1.05rem; }
+
+.qa-list { display: grid; gap: 0.9rem; margin-top: 1.4rem; }
+.qa-item { display: flex; gap: 0.8rem; align-items: flex-start; }
+.qa-item i { color: var(--primary); margin-top: 0.25rem; }
+.qa-item p { color: var(--muted); font-size: 0.92rem; }
+.qa-item strong { color: var(--steel); }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 2.2rem; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--primary), rgba(249, 115, 22, 0.15));
+}
+.timeline-item { position: relative; padding-bottom: 1.9rem; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.2rem; top: 0.4rem;
+  width: 18px; height: 18px;
+  background: var(--bg);
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+}
+.timeline-year { font-family: var(--font-head); color: var(--primary); font-size: 1.2rem; letter-spacing: 0.1em; }
+.timeline-item h3 { font-size: 0.98rem; margin: 0.25rem 0; }
+.timeline-item p { color: var(--muted); font-size: 0.9rem; }
+
+/* About image strip */
+.image-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.image-strip figure {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border-top: 4px solid var(--primary);
+}
+.image-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.image-strip figcaption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(22, 25, 29, 0.92), transparent);
+  padding: 1.4rem 1rem 0.7rem;
+  font-size: 0.78rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Contact ---------- */
+.contact-wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.2rem; align-items: start; }
+.quote-form {
+  background: var(--panel);
+  border-radius: 4px;
+  border-top: 4px solid var(--primary);
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+}
+.quote-form h2 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.5rem; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-field label {
+  display: block;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--primary-dim);
+  border-radius: 4px;
+  color: var(--steel);
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-left-color: var(--primary);
+  border-color: var(--primary-dim);
+}
+.form-field textarea { resize: vertical; min-height: 110px; }
+.form-field .error { display: none; color: #f87171; font-size: 0.78rem; margin-top: 0.35rem; }
+.form-field.invalid .error { display: block; }
+.form-field.invalid input,
+.form-field.invalid select,
+.form-field.invalid textarea { border-color: rgba(248, 113, 113, 0.6); border-left-color: #f87171; }
+.form-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.form-success {
+  display: none;
+  margin-top: 1.3rem;
+  padding: 1rem 1.2rem;
+  border-left: 4px solid var(--green);
+  background: rgba(34, 197, 94, 0.1);
+  color: #7ee2a8;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+.form-success.show { display: block; }
+
+.contact-side { display: grid; gap: 1.4rem; }
+.info-card {
+  background: var(--panel);
+  border-radius: 4px;
+  border-left: 4px solid var(--primary);
+  padding: 1.5rem 1.4rem;
+}
+.info-card h3 { font-size: 0.95rem; margin-bottom: 1rem; }
+.info-list li { display: flex; gap: 0.9rem; padding: 0.55rem 0; color: var(--muted); font-size: 0.92rem; border-bottom: 1px dashed var(--line); }
+.info-list li:last-child { border-bottom: none; }
+.info-list i { color: var(--primary); width: 1.2em; margin-top: 0.2rem; text-align: center; }
+.info-list a { color: var(--steel); }
+.info-list a:hover { color: var(--primary); }
+.visit-note {
+  border-left: 4px solid var(--primary);
+  background: rgba(249, 115, 22, 0.07);
+  padding: 1.1rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.visit-note strong { color: var(--steel); display: block; margin-bottom: 0.3rem; font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+.reg-line { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 1.8rem; }
+.map-frame {
+  border: 2px solid var(--line);
+  border-top: 4px solid var(--primary);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.map-frame iframe { width: 100%; height: 340px; border: 0; display: block; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #121519;
+  border-top: 3px solid var(--primary);
+  position: relative;
+}
+.site-footer::before {
+  content: "";
+  height: 6px;
+  display: block;
+  background: repeating-linear-gradient(45deg, rgba(249,115,22,0.35), rgba(249,115,22,0.35) 10px, transparent 10px, transparent 20px);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+  gap: 2.2rem;
+  padding: 3rem 0 2.2rem;
+}
+.footer-brand .logo { margin-bottom: 1rem; }
+.footer-brand p { color: var(--muted); font-size: 0.9rem; max-width: 34ch; }
+.footer-social { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+.footer-social a {
+  width: 38px; height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  transition: all 0.25s ease;
+}
+.footer-social a:hover { background: var(--primary); border-color: var(--primary); color: #16191d; }
+.site-footer h4 {
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  color: var(--steel);
+  margin-bottom: 1.1rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+.site-footer h4::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 26px; height: 2px;
+  background: var(--primary);
+}
+.footer-links li { padding: 0.3rem 0; }
+.footer-links a { color: var(--muted); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+.footer-links a i { font-size: 0.55rem; color: var(--primary); }
+.footer-links a:hover { color: var(--primary); }
+.footer-contact li { display: flex; gap: 0.8rem; color: var(--muted); font-size: 0.88rem; padding: 0.3rem 0; }
+.footer-contact i { color: var(--primary); width: 1.2em; margin-top: 0.25rem; text-align: center; }
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding: 1.3rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.footer-bottom .tagline { letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-head); }
+
+/* ---------- Back to top ---------- */
+.back-top {
+  position: fixed;
+  right: 1.2rem; bottom: 1.2rem;
+  width: 46px; height: 46px;
+  background: var(--primary);
+  color: #16191d;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 150;
+}
+.back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-top:hover { background: #ff8a33; }
+
+/* ---------- Reveal animations ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .about-story, .contact-wrap { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-desktop { display: none; }
+  .nav-toggle { display: grid; place-items: center; }
+  .form-grid { grid-template-columns: 1fr; }
+  .stat { border-left-width: 4px; }
+  .lightbox-prev { left: 0.5rem; }
+  .lightbox-next { right: 0.5rem; }
+  .lightbox-prev, .lightbox-next { width: 40px; height: 40px; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .cta-inner { flex-direction: column; align-items: flex-start; }
+  .hero-ctas .btn { flex: 1; justify-content: center; }
+  .process-item { grid-template-columns: 46px 1fr; gap: 0.9rem; }
+  .process-num { font-size: 1.6rem; }
+}
+@media (max-width: 400px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .filter-bar .filter-btn { flex: 1 1 44%; }
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+/* ==== no-JS guard (added by QA) ==== */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.js .reveal{opacity:0!important;transform:translateY(26px)!important;transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible,.js .reveal.is-visible{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-contact:checked ~ #page-contact,
+#sfp-gallery:checked ~ #page-gallery,
+#sfp-projects:checked ~ #page-projects { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target),
+#sf-body:has(.sf-page:target) #page-projects:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<input type="radio" name="sfp" id="sfp-projects" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label> · <label class="sf-lw" for="sfp-projects">Projects</label></nav></noscript>
+<header class="site-header">
+    <div class="container header-inner">
+      <label class="sf-lw" for="sfp-home"><a href="#page-home" class="logo" aria-label="BuildCore Infrastructure home">
+        <span class="logo-mark">BC</span>
+        <span class="logo-text">BUILD<span>CORE</span></span>
+      </a></label>
+      <nav class="nav-desktop" aria-label="Primary">
+        <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+        <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+        <label class="sf-lw" for="sfp-projects"><a href="#page-projects">Projects</a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote</a></label>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+    <nav class="nav-mobile container" aria-label="Mobile">
+      <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+      <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+      <label class="sf-lw" for="sfp-projects"><a href="#page-projects">Projects</a></label>
+      <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote</a></label>
+    </nav>
+  </header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<!-- ===================== HEADER ===================== -->
+  
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/08ed5783c9b5.jpg" alt="High-rise construction site with tower crane at dusk in Hyderabad" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+    </div>
+    <div class="container hero-content">
+      <p class="kicker">EST. 2007 · HYDERABAD</p>
+      <h1>WE BUILD <em>WHAT LASTS</em></h1>
+      <p class="hero-sub">350+ projects delivered across Telangana — turnkey EPC construction, structural works and project management, engineered by 120 in-house professionals.</p>
+      <div class="hero-ctas">
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote <i class="fa-solid fa-arrow-right"></i></a></label>
+        <label class="sf-lw" for="sfp-projects"><a href="#page-projects" class="btn btn-outline">View Projects</a></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STAT BAND ===================== -->
+  <section class="stat-band">
+    <div class="container stat-grid">
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="350">350</span>+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="18">18</span></div>
+        <div class="stat-label">Years</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="120">120</span></div>
+        <div class="stat-label">Engineers</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="4.2" data-decimals="1">4.2</span>M</div>
+        <div class="stat-label">sq.ft Built</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="section" id="services">
+    <div class="container">
+      <p class="kicker">Our Services</p>
+      <h2 class="section-title">WHAT WE CONSTRUCT</h2>
+      <p class="section-sub">From foundation to fit-out, one accountable team owns quality, schedule and safety on every BuildCore site.</p>
+      <div class="grid-3">
+        <div class="card reveal">
+          <span class="svc-icon"><i class="fa-solid fa-city"></i></span>
+          <h3>Residential Towers</h3>
+          <p>G+ to G+40 high-rises with RCC frame works, post-tension slabs and podium parking, delivered RERA-compliant.</p>
+        </div>
+        <div class="card reveal">
+          <span class="svc-icon"><i class="fa-solid fa-building"></i></span>
+          <h3>Commercial Complexes</h3>
+          <p>IT parks, offices and retail blocks with structural steel, glass facades and VRV HVAC coordination.</p>
+        </div>
+        <div class="card reveal">
+          <span class="svc-icon"><i class="fa-solid fa-industry"></i></span>
+          <h3>Industrial Sheds</h3>
+          <p>Pre-engineered buildings, heavy flooring and utility routing for manufacturing and warehousing.</p>
+        </div>
+        <div class="card reveal">
+          <span class="svc-icon"><i class="fa-solid fa-couch"></i></span>
+          <h3>Interiors &amp; Fit-outs</h3>
+          <p>Turnkey office and retail interiors — partitions, ceilings, MEP and finishes executed to snag-free handover.</p>
+        </div>
+        <div class="card reveal">
+          <span class="svc-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+          <h3>Renovation &amp; Retrofit</h3>
+          <p>Structural strengthening, facade upgrades and services modernisation of ageing assets.</p>
+        </div>
+        <div class="card reveal">
+          <span class="svc-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+          <h3>Project Management (PMC)</h3>
+          <p>Owner's engineer services — scheduling, cost control, vendor management and multi-contractor coordination.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LANDMARK PROJECTS ===================== -->
+  <section class="section section-light">
+    <div class="container">
+      <p class="kicker">Landmark Projects</p>
+      <h2 class="section-title">BUILT ON THE HYDERABAD SKYLINE</h2>
+      <p class="section-sub">A sample of 350+ delivered and ongoing projects across residential, commercial and industrial segments.</p>
+      <div class="grid-3">
+        <article class="project-card reveal">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/486f089aa600.jpg" alt="Aurora Heights completed residential tower with glass facade in Gachibowli" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-completed">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3>Aurora Heights</h3>
+            <p class="project-meta"><i class="fa-solid fa-location-dot"></i> Gachibowli · 210,000 sq.ft · Completed 2024</p>
+            <label class="sf-lw" for="sfp-projects"><a href="#page-projects" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab1f819d4867.jpg" alt="Vertex TechPark Phase-2 office campus under construction with structural steel works in Hitech City" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-ongoing">Ongoing</span>
+          </div>
+          <div class="project-body">
+            <h3>Vertex TechPark Phase-2</h3>
+            <p class="project-meta"><i class="fa-solid fa-location-dot"></i> Hitec City · 380,000 sq.ft · Ongoing</p>
+            <label class="sf-lw" for="sfp-projects"><a href="#page-projects" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/aa724625de6d.jpg" alt="Sagara Villas completed luxury villa community in Kokapet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-completed">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3>Sagara Villas</h3>
+            <p class="project-meta"><i class="fa-solid fa-location-dot"></i> Kokapet · 96 villas · Completed 2023</p>
+            <label class="sf-lw" for="sfp-projects"><a href="#page-projects" class="project-link">View Details <i class="fa-solid fa-arrow-right"></i></a></label>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SAFETY STRIP ===================== -->
+  <section class="safety-strip">
+    <div class="container">
+      <div class="safety-chips">
+        <span class="safety-chip"><i class="fa-solid fa-certificate"></i> ISO 9001</span>
+        <span class="safety-chip"><i class="fa-solid fa-hard-hat"></i> ISO 45001</span>
+        <span class="safety-chip"><i class="fa-solid fa-user-shield"></i> 100% PPE Compliance</span>
+        <span class="safety-chip"><i class="fa-solid fa-calendar-check"></i> 2,100 Safe Days</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESS ===================== -->
+  <section class="section" id="process">
+    <div class="container">
+      <p class="kicker">How We Deliver</p>
+      <h2 class="section-title">THE BUILDCORE PROCESS</h2>
+      <p class="section-sub">Five gated stages — nothing moves to the next step until the current one is signed off.</p>
+      <div class="process-list">
+        <div class="process-item reveal">
+          <div class="process-num">01</div>
+          <div><h3>Survey &amp; Estimation</h3><p>Site survey, soil checks and a line-item BOQ with a locked cost plan before a single brick is ordered.</p></div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-num">02</div>
+          <div><h3>Design Coordination</h3><p>Structural, architectural and MEP drawings clash-resolved jointly by our design cell and site team.</p></div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-num">03</div>
+          <div><h3>Execution</h3><p>Daily targets, weekly reviews — RMC from our own batching plants and a full-time safety officer on every site.</p></div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-num">04</div>
+          <div><h3>QA/QC</h3><p>Cube tests, cover checks and third-party audits at every pour — quality records maintained per IS codes.</p></div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-num">05</div>
+          <div><h3>Handover</h3><p>Snag-closure, as-built drawings and a documented handover backed by our structural warranty.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLIENTS ===================== -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="kicker">Our Clients</p>
+      <div class="clients-row">
+        <span class="client-badge">Residential Developers</span>
+        <span class="client-badge">IT Park Owners</span>
+        <span class="client-badge">Industrial Groups</span>
+        <span class="client-badge">Hospitality Chains</span>
+        <span class="client-badge">Retail Operators</span>
+      </div>
+      <p class="clients-note"><i class="fa-solid fa-award text-accent"></i> Trusted by 40+ builders &amp; developers across Telangana.</p>
+    </div>
+  </section>
+
+  <!-- ===================== CTA BAND ===================== -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>HAVE LAND? WE'LL BUILD YOUR VISION.</h2>
+        <p>From feasibility study to final handover — one contract, one accountable team.</p>
+      </div>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn-primary">Get a Quote <i class="fa-solid fa-arrow-right"></i></a></label>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section><section class="sf-page" id="page-about">
+<!-- ===================== HEADER ===================== -->
+  
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label> / About</p>
+      <h1>18 YEARS OF ENGINEERING LEGACY</h1>
+      <p>Founded 2007 in Hyderabad. From a 12-member site team to one of Telangana's most dependable turnkey EPC and PMC contractors.</p>
+    </div>
+  </section>
+
+  <!-- ===================== STORY + STATS ===================== -->
+  <section class="section">
+    <div class="container about-story">
+      <div>
+        <p class="kicker">Our Story</p>
+        <h2 class="section-title">FROM 12 HANDS TO 120 ENGINEERS</h2>
+        <p>BuildCore Infrastructure began in 2007 when <strong>Er. R. Vasanth Kumar</strong>, a structural engineer, took on his first independent contract — a three-storey residential block in old Madhapur — with a 12-member team and one rented mixer. The promise then was the same as it is today: build it once, build it right.</p>
+        <p style="margin-top:1rem">Today BuildCore runs a 120-engineer organisation with an in-house design cell, two batching plants and a owned fleet of cranes, excavators and transit mixers. We execute residential towers, IT parks, industrial sheds and fit-outs as a single accountable EPC partner — 350+ projects and 4.2M sq.ft later, still working out of Hitech City.</p>
+        <div class="about-quote">
+          "A drawing can be redrawn. Concrete cannot. That is why we sign off every pour before it is poured."
+          <cite>— Er. R. Vasanth Kumar, Founder &amp; Managing Partner</cite>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3 style="margin-bottom:1.2rem">BY THE NUMBERS</h3>
+          <div class="stat-grid" style="grid-template-columns:1fr 1fr; gap:1.2rem">
+            <div class="stat" style="text-align:left">
+              <div class="stat-num"><span data-count="350">350</span>+</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat" style="text-align:left">
+              <div class="stat-num"><span data-count="18">18</span></div>
+              <div class="stat-label">Years</div>
+            </div>
+            <div class="stat" style="text-align:left">
+              <div class="stat-num"><span data-count="120">120</span></div>
+              <div class="stat-label">Engineers</div>
+            </div>
+            <div class="stat" style="text-align:left">
+              <div class="stat-num"><span data-count="4.2" data-decimals="1">4.2</span>M</div>
+              <div class="stat-label">sq.ft Built</div>
+            </div>
+            <div class="stat" style="text-align:left">
+              <div class="stat-num"><span data-count="2100">2,100</span></div>
+              <div class="stat-label">Safe Days</div>
+            </div>
+            <div class="stat" style="text-align:left">
+              <div class="stat-num"><span data-count="40">40</span>+</div>
+              <div class="stat-label">Builder Clients</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LEADERSHIP ===================== -->
+  <section class="section section-light">
+    <div class="container">
+      <p class="kicker">Leadership</p>
+      <h2 class="section-title">THE PEOPLE WHO SIGN OFF</h2>
+      <p class="section-sub">Every project carries a named engineer-in-charge from this bench — accountability is not a department here.</p>
+      <div class="grid-3">
+        <div class="card reveal" style="background:var(--light-panel); border-left:4px solid var(--primary)">
+          <div class="leader">
+            <div class="leader-avatar">RV</div>
+            <div>
+              <h3>Er. R. Vasanth Kumar</h3>
+              <span class="role">Founder &amp; Managing Partner</span>
+              <p>Structural engineer with 30+ years on site. Chairs the QA review board and personally clears every concrete pour above G+10.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal" style="background:var(--light-panel); border-left:4px solid var(--primary)">
+          <div class="leader">
+            <div class="leader-avatar">SR</div>
+            <div>
+              <h3>S. Rajeshwar Reddy</h3>
+              <span class="role">Director — Projects (EPC)</span>
+              <p>Runs the EPC division: tower cranes, batching plants and the site org across all ongoing builds in Hyderabad and Patancheru.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal" style="background:var(--light-panel); border-left:4px solid var(--primary)">
+          <div class="leader">
+            <div class="leader-avatar">AM</div>
+            <div>
+              <h3>Anitha Mahadevan</h3>
+              <span class="role">Head — PMC &amp; Quality</span>
+              <p>Leads owner's-engineer mandates, third-party audit coordination and the ISO 9001 / 45001 systems across every BuildCore site.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MACHINERY FLEET ===================== -->
+  <section class="section" id="fleet">
+    <div class="container about-story">
+      <div>
+        <p class="kicker">Machinery Fleet</p>
+        <h2 class="section-title">WE OWN OUR IRON</h2>
+        <p class="section-sub">No rented-equipment gaps, no idle-site excuses. BuildCore owns and maintains its plant and machinery in-house — serviced on a fixed preventive schedule.</p>
+        <div class="fleet-list">
+          <div class="fleet-item reveal"><span class="name"><i class="fa-solid fa-tower-broadcast text-accent"></i> Tower Cranes</span><span class="count">2</span></div>
+          <div class="fleet-item reveal"><span class="name"><i class="fa-solid fa-truck-pickup text-accent"></i> Excavators</span><span class="count">4</span></div>
+          <div class="fleet-item reveal"><span class="name"><i class="fa-solid fa-truck-ramp-box text-accent"></i> Transit Mixers</span><span class="count">6</span></div>
+          <div class="fleet-item reveal"><span class="name"><i class="fa-solid fa-faucet-drip text-accent"></i> Concrete Pumps</span><span class="count">Fleet</span></div>
+          <div class="fleet-item reveal"><span class="name"><i class="fa-solid fa-industry text-accent"></i> Batching Plants</span><span class="count">2</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Safety &amp; Quality</p>
+        <h2 class="section-title">ZERO-INCIDENT CULTURE</h2>
+        <p class="section-sub" style="margin-bottom:1rem">Safety here is a gate, not a poster. Every site runs on a documented HSE plan under ISO 45001, and our record shows it.</p>
+        <div class="safety-chips" style="justify-content:flex-start; padding:0">
+          <span class="safety-chip"><i class="fa-solid fa-certificate"></i> ISO 9001</span>
+          <span class="safety-chip"><i class="fa-solid fa-hard-hat"></i> ISO 45001</span>
+        </div>
+        <div class="qa-list">
+          <div class="qa-item"><i class="fa-solid fa-check-double"></i><p><strong>QA checkpoints:</strong> cover-meter checks, cube tests and levels at every slab pour — logged, dated and audited.</p></div>
+          <div class="qa-item"><i class="fa-solid fa-check-double"></i><p><strong>Third-party audits:</strong> independent structural and material audits on every project, every quarter.</p></div>
+          <div class="qa-item"><i class="fa-solid fa-check-double"></i><p><strong>Zero-incident record:</strong> 2,100 consecutive safe days with a 100% PPE compliance norm enforced at every gate.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TIMELINE ===================== -->
+  <section class="section section-light">
+    <div class="container">
+      <p class="kicker">Milestones</p>
+      <h2 class="section-title">THE ROAD SINCE 2007</h2>
+      <p class="section-sub">Key markers on the BuildCore build-chart — each one earned on site, not on paper.</p>
+      <div class="timeline" style="max-width:720px">
+        <div class="timeline-item">
+          <span class="timeline-year">2007</span>
+          <h3>Founded in Madhapur</h3>
+          <p>Er. R. Vasanth Kumar starts BuildCore with a 12-member team and a first residential contract.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2012</span>
+          <h3>First High-Rise</h3>
+          <p>G+14 residential tower delivered in Kondapur — the step into engineered high-rise construction.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2016</span>
+          <h3>ISO 9001 Certification</h3>
+          <p>Quality management system certified across design, procurement and execution processes.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2019</span>
+          <h3>4.2M sq.ft Milestone</h3>
+          <p>Cumulative built area crosses 4.2 million sq.ft across residential, commercial and industrial segments.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2024</span>
+          <h3>350th Project Delivered</h3>
+          <p>The 350th handover — Aurora Heights, Gachibowli, 210,000 sq.ft — completed and snag-free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IMAGE STRIP ===================== -->
+  <section class="section">
+    <div class="container">
+      <p class="kicker">On Site</p>
+      <h2 class="section-title" style="margin-bottom:2.2rem">LIFE ON A BUILDCORE SITE</h2>
+      <div class="image-strip">
+        <figure class="reveal">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fd62b45f76ce.jpg" alt="Workers in PPE supervising reinforcement steel at a BuildCore construction site" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption>Reinforcement crew — PPE-first</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ffd3fd9e94f6.jpg" alt="Engineer in safety helmet reviewing structural drawings at the site office" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption>Site office — drawing sign-offs</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/93a60f200b9e.png" alt="Tower crane and shuttering works on a high-rise under construction" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption>Crane and shuttering cycle</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section><section class="sf-page" id="page-contact">
+<!-- ===================== HEADER ===================== -->
+  
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label> / Contact</p>
+      <h1>LET'S SCOPE YOUR BUILD</h1>
+      <p>Send the outline — land, intent and budget band. Our PMO responds with a call-back and a site-visit slot.</p>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT SPLIT ===================== -->
+  <section class="section">
+    <div class="container contact-wrap">
+
+      <!-- Quote request form -->
+      <div class="quote-form">
+        <h2>QUOTE REQUEST FORM</h2>
+        <p style="color:var(--muted); font-size:0.92rem">Fields marked * are required. Phone helps our PMO reach you faster.</p>
+        <form id="quote-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="f-name">Full Name *</label>
+              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Your name">
+              <span class="error">Please enter your name.</span>
+            </div>
+            <div class="form-field">
+              <label for="f-phone">Phone (10-digit) *</label>
+              <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="9876543210">
+              <span class="error">Enter a valid 10-digit phone number.</span>
+            </div>
+            <div class="form-field">
+              <label for="f-email">Email (optional)</label>
+              <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="form-field">
+              <label for="f-city">City</label>
+              <input type="text" id="f-city" name="city" placeholder="Hyderabad">
+            </div>
+            <div class="form-field">
+              <label for="f-type">Project Type *</label>
+              <select id="f-type" name="project_type">
+                <option value="">Select project type</option>
+                <option value="residential">Residential</option>
+                <option value="commercial">Commercial</option>
+                <option value="industrial">Industrial</option>
+                <option value="interiors">Interiors</option>
+                <option value="renovation">Renovation</option>
+              </select>
+              <span class="error">Please select a project type.</span>
+            </div>
+            <div class="form-field">
+              <label for="f-budget">Approx Budget</label>
+              <select id="f-budget" name="budget">
+                <option value="">Select budget band</option>
+                <option value="under-50l">Under ₹50L</option>
+                <option value="50l-2cr">₹50L–2Cr</option>
+                <option value="2-10cr">₹2–10Cr</option>
+                <option value="10cr-plus">₹10Cr+</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="f-message">Message *</label>
+              <textarea id="f-message" name="message" placeholder="Site location, plot size, floors, timeline — anything that helps us scope it."></textarea>
+              <span class="error">Tell us a little about the project (10+ characters).</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Request Estimate</button>
+            <span style="color:var(--muted); font-size:0.85rem">Typical response: within 48 hours.</span>
+          </div>
+          <p class="form-success" id="form-success" role="status"></p>
+        </form>
+      </div>
+
+      <!-- Side column -->
+      <aside class="contact-side">
+        <div class="info-card">
+          <h3>HEADQUARTERS</h3>
+          <ul class="info-list">
+            <li><i class="fa-solid fa-location-dot"></i><span>Plot 8, Hitech City Road, Madhapur, Hyderabad 500081</span></li>
+            <li><i class="fa-solid fa-phone"></i><span>+91 99590 87654</span></li>
+            <li><i class="fa-solid fa-envelope"></i><span>projects@buildcore.in</span></li>
+            <li><i class="fa-solid fa-clock"></i><span>Mon–Sat 8:30–18:30</span></li>
+          </ul>
+        </div>
+
+        <div class="visit-note">
+          <strong>Site Visits</strong>
+          Site visits daily 10:00 &amp; 15:00 by appointment — walk the site with the engineer-in-charge, not a salesperson.
+        </div>
+
+        <div class="map-frame">
+          <iframe title="BuildCore Infrastructure office location — Hitech City, Hyderabad" src="https://www.google.com/maps?q=Hitech+City+Hyderabad&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </aside>
+    </div>
+    <p class="reg-line container" style="display:block; margin-left:auto; margin-right:auto">Registered LLP · GSTIN on invoice · E-way &amp; labour compliance handled.</p>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section><section class="sf-page" id="page-gallery">
+<!-- ===================== HEADER ===================== -->
+  
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label> / Gallery</p>
+      <h1>THE SITE DIARY, IN PHOTOGRAPHS</h1>
+      <p>Live construction moments and finished landmarks — a mix of our active sites and completed builds.</p>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY GRID ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal" data-caption="Pylon pouring — Vertex TechPark" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fd62b45f76ce.jpg" alt="Concrete pouring works at the Vertex TechPark construction site" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-hard-hat"></i>Pylon pouring — Vertex TechPark</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Aurora Heights facade" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/486f089aa600.jpg" alt="Aurora Heights tower with finished glass facade" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-building"></i>Aurora Heights facade</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Vertex TechPark Phase-2 — ongoing" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab1f819d4867.jpg" alt="Vertex TechPark Phase-2 office campus under construction" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-trowel-bricks"></i>Vertex TechPark Phase-2 — ongoing</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Sagara Villas — completed 2023" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/aa724625de6d.jpg" alt="Sagara Villas completed villa community in Kokapet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-house"></i>Sagara Villas — completed 2023</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Site office — drawing sign-offs" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ffd3fd9e94f6.jpg" alt="Engineer in safety helmet reviewing structural drawings at the site office" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-helmet-safety"></i>Site office — drawing sign-offs</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Indus Forge Plant — heavy structure" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/47910d4e359a.jpg" alt="Indus Forge Plant large industrial shed in Patancheru" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-industry"></i>Indus Forge Plant — heavy structure</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Meridian Mall interiors — fit-out" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f45744ddb142.jpg" alt="Meridian Mall finished retail interiors in Banjara Hills" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-couch"></i>Meridian Mall interiors — fit-out</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Lakeview Residences — 320 flats rising" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/49fcf74583fa.jpg" alt="Lakeview Residences apartment towers under construction at Nallagandla" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-city"></i>Lakeview Residences — 320 flats rising</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Cyber Ridge office fit-out" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0cd44e01b93f.jpg" alt="Cyber Ridge office interior fit-out in the Financial District" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-desktop"></i>Cyber Ridge office fit-out</figcaption>
+        </figure>
+        <figure class="gallery-item reveal" data-caption="Agro Storage Terminal — Shamshabad" tabindex="0">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/98f3ec12e400.jpg" alt="Agro Storage Terminal large span warehouse under construction in Shamshabad" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption><i class="fa-solid fa-warehouse"></i>Agro Storage Terminal — Shamshabad</figcaption>
+        </figure>
+      </div>
+      <p class="gallery-note"><i class="fa-solid fa-location-dot text-accent"></i> All projects in Hyderabad &amp; Telangana region.</p>
+    </div>
+  </section>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+    <img src="" alt="">
+    <p class="lightbox-caption"></p>
+    <button class="lightbox-next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+    <button class="lightbox-close" aria-label="Close viewer"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section><section class="sf-page" id="page-projects">
+<!-- ===================== HEADER ===================== -->
+  
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label> / Projects</p>
+      <h1>350+ PROJECTS. ONE STANDARD.</h1>
+      <p>A cross-section of our portfolio — every project below carries the same in-house QA gates, batching-plant concrete and third-party audits.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECT GRID ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter projects by segment">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="residential">Residential</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="industrial">Industrial</button>
+        <button class="filter-btn" data-filter="interiors">Interiors</button>
+      </div>
+
+      <div class="grid-3">
+        <article class="project-card reveal" data-category="residential">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/486f089aa600.jpg" alt="Aurora Heights completed residential tower with glass facade in Gachibowli" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-completed">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3>Aurora Heights</h3>
+            <div class="project-meta-row">
+              <span><i class="fa-solid fa-location-dot"></i> Gachibowli</span>
+              <span><i class="fa-solid fa-ruler-combined"></i> 210,000 sq.ft</span>
+              <span><i class="fa-solid fa-calendar"></i> 2024</span>
+            </div>
+            <span class="chip chip-completed" style="font-size:0.6rem">Completed 2024</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="commercial">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab1f819d4867.jpg" alt="Vertex TechPark Phase-2 office campus under construction in Hitech City" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-ongoing">Ongoing</span>
+          </div>
+          <div class="project-body">
+            <h3>Vertex TechPark Phase-2</h3>
+            <div class="project-meta-row">
+              <span><i class="fa-solid fa-location-dot"></i> Hitec City</span>
+              <span><i class="fa-solid fa-ruler-combined"></i> 380,000 sq.ft</span>
+            </div>
+            <span class="chip chip-ongoing" style="font-size:0.6rem">Ongoing</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="residential">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/aa724625de6d.jpg" alt="Sagara Villas completed luxury villa community in Kokapet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-completed">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3>Sagara Villas</h3>
+            <div class="project-meta-row">
+              <span><i class="fa-solid fa-location-dot"></i> Kokapet</span>
+              <span><i class="fa-solid fa-house"></i> 96 villas</span>
+              <span><i class="fa-solid fa-calendar"></i> 2023</span>
+            </div>
+            <span class="chip chip-completed" style="font-size:0.6rem">Completed 2023</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="industrial">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/47910d4e359a.jpg" alt="Indus Forge Plant industrial shed with pre-engineered steel structure in Patancheru" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-completed">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3>Indus Forge Plant</h3>
+            <div class="project-meta-row">
+              <span><i class="fa-solid fa-location-dot"></i> Patancheru</span>
+              <span><i class="fa-solid fa-ruler-combined"></i> 240,000 sq.ft</span>
+              <span><i class="fa-solid fa-calendar"></i> 2022</span>
+            </div>
+            <span class="chip chip-completed" style="font-size:0.6rem">Completed 2022</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="interiors">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f45744ddb142.jpg" alt="Meridian Mall modern retail interior fit-out in Banjara Hills" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-completed">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3>Meridian Mall Interiors</h3>
+            <div class="project-meta-row">
+              <span><i class="fa-solid fa-location-dot"></i> Banjara Hills</span>
+              <span><i class="fa-solid fa-ruler-combined"></i> 65,000 sq.ft</span>
+              <span><i class="fa-solid fa-calendar"></i> 2024</span>
+            </div>
+            <span class="chip chip-completed" style="font-size:0.6rem">Completed 2024</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="residential">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/49fcf74583fa.jpg" alt="Lakeview Residences apartment towers under construction at Nallagandla" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-ongoing">Ongoing</span>
+          </div>
+          <div class="project-body">
+            <h3>Lakeview Residences</h3>
+            <div class="project-meta-row">
+              <span><i class="fa-solid fa-location-dot"></i> Nallagandla</span>
+              <span><i class="fa-solid fa-building"></i> 320 flats</span>
+            </div>
+            <span class="chip chip-ongoing" style="font-size:0.6rem">Ongoing</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="interiors">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0cd44e01b93f.jpg" alt="Cyber Ridge office interior fit-out with workstations and glass cabins in Financial District" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-completed">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3>Cyber Ridge Office Fit-out</h3>
+            <div class="project-meta-row">
+              <span><i class="fa-solid fa-location-dot"></i> Financial District</span>
+              <span><i class="fa-solid fa-ruler-combined"></i> 90,000 sq.ft</span>
+              <span><i class="fa-solid fa-calendar"></i> 2023</span>
+            </div>
+            <span class="chip chip-completed" style="font-size:0.6rem">Completed 2023</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="industrial">
+          <div class="project-thumb">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/98f3ec12e400.jpg" alt="Agro Storage Terminal large span warehouse under construction in Shamshabad" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f97316'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f97316'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f97316'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f97316'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f97316'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <span class="chip chip-ongoing">Ongoing</span>
+          </div>
+          <div class="project-body">
+            <h3>Agro Storage Terminal</h3>
+            <div class="project-meta-row">
+              <span><i class="fa-solid fa-location-dot"></i> Shamshabad</span>
+              <span><i class="fa-solid fa-ruler-combined"></i> 140,000 sq.ft</span>
+              <span><i class="fa-solid fa-calendar"></i> 2025</span>
+            </div>
+            <span class="chip chip-ongoing" style="font-size:0.6rem">Ongoing · 2025</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="filter-note"><i class="fa-solid fa-circle-info"></i> RMC from our own batching plants · third-party QA audits on every project.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section>
+<footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <label class="sf-lw" for="sfp-home"><a href="#page-home" class="logo">
+          <span class="logo-mark">BC</span>
+          <span class="logo-text">BUILD<span>CORE</span></span>
+        </a></label>
+        <p>Turnkey EPC construction and project management since 2007. 350+ projects, 4.2M sq.ft built across Hyderabad &amp; Telangana — engineered to last.</p>
+        </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-chevron-right"></i> Home</a></label></li>
+          <li><label class="sf-lw" for="sfp-about"><a href="#page-about"><i class="fa-solid fa-chevron-right"></i> About Us</a></label></li>
+          <li><label class="sf-lw" for="sfp-projects"><a href="#page-projects"><i class="fa-solid fa-chevron-right"></i> Projects</a></label></li>
+          <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery"><i class="fa-solid fa-chevron-right"></i> Gallery</a></label></li>
+          <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact"><i class="fa-solid fa-chevron-right"></i> Contact</a></label></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i><span>Plot 8, Hitech City Road, Madhapur, Hyderabad 500081</span></li>
+          <li><i class="fa-solid fa-phone"></i><span>+91 99590 87654</span></li>
+          <li><i class="fa-solid fa-envelope"></i><span>projects@buildcore.in</span></li>
+          <li><i class="fa-solid fa-clock"></i><span>Mon–Sat 8:30–18:30</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-chevron-right"></i> Residential Towers</a></label></li>
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-chevron-right"></i> Commercial Complexes</a></label></li>
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-chevron-right"></i> Industrial Sheds</a></label></li>
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-chevron-right"></i> Interiors &amp; Fit-outs</a></label></li>
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home"><i class="fa-solid fa-chevron-right"></i> Project Management</a></label></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> BuildCore Infrastructure LLP. All rights reserved.</span>
+      <span class="tagline">We Build What Lasts</span>
+    </div>
+  </footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+/* BuildCore Infrastructure — main.js
+   Mobile nav, header scroll state, reveal animations, animated counters,
+   project filter, gallery lightbox, quote form validation, back-to-top. */
+
+(function () {
+  try{document.documentElement.classList.add('js')}catch(e){}
+
+  "use strict";
+
+  /* ---------- Mobile nav ---------- */
+  var navToggle = document.querySelector(".nav-toggle");
+  var navMobile = document.querySelector(".nav-mobile");
+  if (navToggle && navMobile) {
+    navToggle.addEventListener("click", function () {
+      var open = navMobile.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    navMobile.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navMobile.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+  }
+
+  /* ---------- Header on scroll ---------- */
+  var header = document.querySelector(".site-header");
+  function onScroll() {
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 40);
+    }
+    if (backTop) {
+      backTop.classList.toggle("show", window.scrollY > 500);
+    }
+  }
+
+  /* ---------- Back to top ---------- */
+  var backTop = document.querySelector(".back-top");
+  if (backTop) {
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Footer year ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Reveal animations (IntersectionObserver, staggered) ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var siblings = Array.prototype.slice.call(el.parentElement.children).filter(function (c) {
+            return c.classList.contains("reveal");
+          });
+          var idx = siblings.indexOf(el);
+          el.style.transitionDelay = Math.min(idx, 5) * 90 + "ms";
+          el.classList.add("visible");
+          revealObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ---------- Animated counters (data-count) ---------- */
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var duration = 1800;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var value = target * eased;
+      el.textContent = (decimals ? value.toFixed(decimals) : Math.round(value).toLocaleString("en-IN")) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = (decimals ? target.toFixed(decimals) : target.toLocaleString("en-IN")) + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  var counterEls = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && counterEls.length) {
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counterEls.forEach(function (el) { counterObserver.observe(el); });
+  } else {
+    counterEls.forEach(animateCount);
+  }
+
+  /* ---------- Project filter (projects.html) ---------- */
+  var filterBar = document.querySelector(".filter-bar");
+  if (filterBar) {
+    var filterBtns = filterBar.querySelectorAll(".filter-btn");
+    var cards = document.querySelectorAll(".project-card[data-category]");
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        var cat = btn.getAttribute("data-filter");
+        cards.forEach(function (card) {
+          var match = cat === "all" || card.getAttribute("data-category") === cat;
+          card.style.display = match ? "" : "none";
+          if (match) {
+            card.classList.remove("visible");
+            requestAnimationFrame(function () { card.classList.add("visible"); });
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  var galleryItems = document.querySelectorAll(".gallery-item");
+  var lightbox = document.querySelector(".lightbox");
+  if (galleryItems.length && lightbox) {
+    var lbImg = lightbox.querySelector("img");
+    var lbCaption = lightbox.querySelector(".lightbox-caption");
+    var currentIndex = -1;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      var item = galleryItems[index];
+      var img = item.querySelector("img");
+      lbImg.src = img.getAttribute("src");
+      lbImg.alt = img.alt;
+      lbCaption.textContent = item.getAttribute("data-caption") || img.alt;
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+      currentIndex = -1;
+    }
+    function stepLightbox(dir) {
+      if (currentIndex < 0) return;
+      var next = (currentIndex + dir + galleryItems.length) % galleryItems.length;
+      openLightbox(next);
+    }
+
+    galleryItems.forEach(function (item, i) {
+      item.addEventListener("click", function () { openLightbox(i); });
+      item.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(i); }
+      });
+    });
+
+    var closeBtn = lightbox.querySelector(".lightbox-close");
+    var prevBtn = lightbox.querySelector(".lightbox-prev");
+    var nextBtn = lightbox.querySelector(".lightbox-next");
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+    if (prevBtn) prevBtn.addEventListener("click", function () { stepLightbox(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { stepLightbox(1); });
+
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+  }
+
+  /* ---------- Quote form validation (contact.html) ---------- */
+  var quoteForm = document.getElementById("quote-form");
+  if (quoteForm) {
+    var successBox = document.getElementById("form-success");
+
+    function setError(field, invalid) {
+      var wrap = field.closest(".form-field");
+      if (wrap) wrap.classList.toggle("invalid", invalid);
+      return invalid;
+    }
+
+    function validate() {
+      var name = quoteForm.querySelector("#f-name");
+      var phone = quoteForm.querySelector("#f-phone");
+      var ptype = quoteForm.querySelector("#f-type");
+      var message = quoteForm.querySelector("#f-message");
+      var ok = true;
+
+      ok = !setError(name, name.value.trim().length < 2) && ok;
+      ok = !setError(phone, !/^\d{10}$/.test(phone.value.replace(/[\s-]/g, ""))) && ok;
+      ok = !setError(ptype, ptype.value === "") && ok;
+      ok = !setError(message, message.value.trim().length < 10) && ok;
+      return ok;
+    }
+
+    quoteForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (successBox) successBox.classList.remove("show");
+      if (!validate()) return;
+      successBox.textContent = "Estimate request received — our PMO calls within 48 hours.";
+      successBox.classList.add("show");
+      quoteForm.reset();
+      quoteForm.querySelectorAll(".form-field").forEach(function (w) { w.classList.remove("invalid"); });
+    });
+
+    ["input", "blur"].forEach(function (evt) {
+      quoteForm.querySelectorAll("input, select, textarea").forEach(function (el) {
+        el.addEventListener(evt, function () {
+          var wrap = el.closest(".form-field");
+          if (wrap) wrap.classList.remove("invalid");
+        });
+      });
+    });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>

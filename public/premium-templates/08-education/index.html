@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevate Academy | JEE, NEET &amp; Foundation Coaching in Kota — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* ============================================================
+   Elevate Academy · Kota — Premium Coaching Site Stylesheet
+   Academic indigo + amber · Sora (headings) / Inter (body)
+   ============================================================ */
+
+:root {
+  --bg: #f7f8fc;
+  --indigo-deep: #312e81;
+  --indigo: #4f46e5;
+  --indigo-soft: #eef2ff;
+  --amber: #f59e0b;
+  --amber-soft: #fef3c7;
+  --white: #ffffff;
+  --border: #e3e6f0;
+  --green: #16a34a;
+  --text: #1e1b4b;
+  --muted: #6b7280;
+  --shadow-sm: 0 1px 3px rgba(49, 46, 129, 0.08);
+  --shadow-md: 0 8px 24px rgba(49, 46, 129, 0.10);
+  --shadow-lg: 0 18px 40px rgba(49, 46, 129, 0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --header-h: 74px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'Sora', 'Inter', sans-serif; color: var(--indigo-deep); line-height: 1.22; font-weight: 700; }
+
+section { scroll-margin-top: calc(var(--header-h) + 18px); }
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--indigo); text-decoration: none; transition: color 0.2s ease; }
+a:hover { color: var(--indigo-deep); }
+
+ul { list-style: none; }
+
+.container { width: min(1160px, 92%); margin-inline: auto; }
+
+.section { padding: clamp(3.2rem, 7vw, 5.5rem) 0; }
+.section--tight { padding: clamp(2.2rem, 5vw, 3.5rem) 0; }
+
+.section-head { max-width: 680px; margin: 0 auto clamp(1.8rem, 4vw, 2.6rem); text-align: center; }
+.section-head--left { margin-inline: 0; text-align: left; }
+
+.section-head h2 { font-size: clamp(1.6rem, 3.6vw, 2.35rem); margin-bottom: 0.55rem; }
+
+.section-head p { color: var(--muted); font-size: clamp(0.95rem, 2vw, 1.05rem); }
+
+/* thin underline accent under section titles */
+.title-accent {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 0.45rem;
+}
+.title-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 58px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--amber) 0 55%, var(--indigo) 55% 100%);
+}
+.section-head .title-accent::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.text-gradient { color: var(--indigo); }
+
+/* ===================== Buttons ===================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn i { font-size: 0.85em; }
+
+.btn--primary { background: var(--indigo); color: #fff; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28); }
+.btn--primary:hover { background: var(--indigo-deep); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(49, 46, 129, 0.32); }
+
+.btn--amber { background: var(--amber); color: #422006; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.30); }
+.btn--amber:hover { background: #d97706; color: #fff; transform: translateY(-2px); }
+
+.btn--ghost { background: transparent; color: var(--indigo-deep); border-color: #c7cdf5; }
+.btn--ghost:hover { border-color: var(--indigo); background: var(--indigo-soft); transform: translateY(-2px); }
+
+.btn--light { background: #fff; color: var(--indigo-deep); }
+.btn--light:hover { background: var(--indigo-soft); transform: translateY(-2px); }
+
+.btn--sm { padding: 0.55rem 1.15rem; font-size: 0.85rem; }
+
+/* ===================== Chips / badges ===================== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  color: var(--indigo-deep);
+  border: 1px solid #dfe3fb;
+  white-space: nowrap;
+}
+.chip--amber { background: var(--amber-soft); color: #92400e; border-color: #fde9c0; }
+.chip--green { background: #ecfdf5; color: var(--green); border-color: #c9f0d8; }
+.chip--outline { background: #fff; color: var(--indigo-deep); border-color: var(--border); }
+
+.badge-strip {
+  background: linear-gradient(90deg, var(--amber), #fbbf24);
+  color: #451a03;
+  text-align: center;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+  padding: 0.65rem 1rem;
+  letter-spacing: 0.02em;
+}
+.badge-strip a { color: #451a03; text-decoration: underline; }
+
+/* ===================== Header ===================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+.site-header.is-scrolled { box-shadow: var(--shadow-md); background: #fff; }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-h);
+}
+
+.brand { display: flex; align-items: center; gap: 0.7rem; }
+.brand__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--indigo-deep);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);
+}
+.brand__text { display: flex; flex-direction: column; line-height: 1.18; }
+.brand__name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.02rem; color: var(--indigo-deep); white-space: nowrap; }
+.brand__loc { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+.main-nav { display: flex; align-items: center; gap: 0.25rem; }
+.main-nav a {
+  position: relative;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--text);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+}
+.main-nav a:hover { color: var(--indigo); background: var(--indigo-soft); }
+.main-nav a.active { color: var(--indigo-deep); font-weight: 600; }
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.1rem;
+  height: 2.5px;
+  border-radius: 3px;
+  background: var(--indigo);
+}
+
+.header-cta { display: flex; align-items: center; gap: 0.75rem; }
+.header-cta .btn { white-space: nowrap; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  padding: 0 10px;
+}
+.nav-toggle span {
+  display: block;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--indigo-deep);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.nav-toggle.is-open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+.nav-toggle.is-open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+@media (max-width: 767px) {
+  .nav-toggle { display: flex; }
+  .header-cta .btn { display: none; }
+  .main-nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 0.6rem 1.2rem 1.1rem;
+    transform: translateY(-115%);
+    transition: transform 0.3s ease;
+    z-index: 880;
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+  }
+  .main-nav.is-open { transform: translateY(0); }
+  .main-nav a { padding: 0.75rem 0.6rem; font-size: 1rem; }
+  .main-nav a.active::after { bottom: 0.45rem; }
+  .main-nav a:hover { background: var(--indigo-soft); }
+}
+
+/* ===================== Hero (index) ===================== */
+.hero { padding: clamp(2.6rem, 6vw, 4.5rem) 0 clamp(2rem, 5vw, 3.2rem); position: relative; overflow: hidden; }
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -140px; right: -120px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,70,229,0.10) 0%, rgba(245,158,11,0.06) 45%, transparent 70%);
+  pointer-events: none;
+}
+.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(1.6rem, 4vw, 3.2rem); align-items: center; position: relative; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--amber-soft);
+  border: 1px solid #fde9c0;
+  color: #92400e;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+}
+.hero-kicker {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  margin-bottom: 0.6rem;
+}
+.hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.5rem); margin-bottom: 1rem; }
+.hero h1 em { font-style: normal; color: var(--indigo); position: relative; }
+.hero-sub { color: var(--muted); font-size: clamp(0.98rem, 2.2vw, 1.12rem); max-width: 34rem; margin-bottom: 1.6rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.4rem; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 1.2rem; color: var(--muted); font-size: 0.88rem; }
+.hero-meta span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.hero-meta i { color: var(--amber); }
+
+.hero-visual { position: relative; }
+.hero-frame {
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 6px solid #fff;
+  background: #fff;
+}
+.hero-frame img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; }
+
+.result-card-float {
+  position: absolute;
+  left: clamp(-0.5rem, -2vw, 0rem);
+  bottom: -1.4rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 92%;
+}
+.result-card-float__icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+.result-card-float__rank { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--indigo-deep); }
+.result-card-float__label { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+
+/* ===================== Results band (dark indigo) ===================== */
+.results-band { background: var(--indigo-deep); color: #e0e7ff; position: relative; overflow: hidden; }
+.results-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px 200px at 15% 0%, rgba(245,158,11,0.16), transparent 60%),
+              radial-gradient(500px 220px at 90% 100%, rgba(79,70,229,0.35), transparent 65%);
+  pointer-events: none;
+}
+.results-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: clamp(1.8rem, 4vw, 2.8rem) 0;
+}
+.stat { text-align: center; padding: 0.6rem 0.4rem; }
+.stat__num { font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(1.7rem, 4.2vw, 2.6rem); color: var(--amber); line-height: 1.1; }
+.stat__label { font-size: 0.86rem; color: #c7d2fe; margin-top: 0.3rem; letter-spacing: 0.02em; }
+.stat__label strong { color: #fff; }
+
+/* ===================== Cards (generic) ===================== */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover { transform: translateY(-5px); border-color: var(--indigo); box-shadow: var(--shadow-md); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.1rem, 3vw, 1.7rem); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(1.1rem, 3vw, 1.7rem); }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: clamp(1.1rem, 3vw, 1.6rem); }
+
+/* ===================== Course cards ===================== */
+.course-card { display: flex; flex-direction: column; overflow: hidden; }
+.course-card__top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 1.05rem 1.25rem 0; flex-wrap: wrap; }
+.course-card__icon {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--indigo-soft);
+  color: var(--indigo-deep);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.course-card__body { padding: 0.85rem 1.25rem 1.25rem; flex: 1; display: flex; flex-direction: column; gap: 0.7rem; }
+.course-card h3 { font-size: 1.12rem; }
+.course-card__desc { color: var(--muted); font-size: 0.9rem; }
+.course-card__chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.course-card__meta { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.86rem; color: var(--text); border-top: 1px dashed var(--border); padding-top: 0.7rem; }
+.course-card__meta span { display: flex; align-items: center; gap: 0.5rem; }
+.course-card__meta i { color: var(--indigo); width: 1.1em; text-align: center; flex-shrink: 0; }
+.course-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: auto; padding-top: 0.7rem; flex-wrap: wrap; }
+.course-card__fee { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--indigo-deep); font-size: 1rem; }
+.course-card__fee small { display: block; font-family: 'Inter', sans-serif; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+.link-arrow { font-weight: 600; font-size: 0.9rem; color: var(--indigo); display: inline-flex; align-items: center; gap: 0.35rem; }
+.link-arrow i { transition: transform 0.2s ease; }
+.card:hover .link-arrow i, a:hover .link-arrow i { transform: translateX(4px); }
+
+/* ===================== Feature cards (Why Elevate) ===================== */
+.feature-card { padding: 1.6rem 1.5rem; }
+.feature-card__icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--indigo-soft);
+  color: var(--indigo-deep);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+.feature-card h3 { font-size: 1.05rem; margin-bottom: 0.45rem; }
+.feature-card p { color: var(--muted); font-size: 0.9rem; }
+
+/* ===================== Topper wall ===================== */
+.topper-card { padding: 1.5rem 1.4rem; text-align: center; position: relative; overflow: hidden; }
+.topper-card__medal {
+  width: 56px; height: 56px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 2px solid #fde9c0;
+}
+.topper-card h3 { font-size: 1.05rem; }
+.topper-card__exam { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.topper-card__air {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  background: linear-gradient(135deg, var(--amber), #d97706);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+.topper-card__air-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* ===================== Scholarship strip ===================== */
+.scholar-strip {
+  background: var(--amber-soft);
+  border: 1px solid #fde9c0;
+  border-radius: var(--radius);
+  padding: clamp(1.3rem, 3.4vw, 1.9rem) clamp(1.3rem, 4vw, 2.2rem);
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 18px rgba(245,158,11,0.14);
+}
+.scholar-strip__icon {
+  width: 58px; height: 58px;
+  border-radius: 14px;
+  background: var(--amber);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.scholar-strip__text { flex: 1; min-width: 240px; }
+.scholar-strip__text h3 { color: #78350f; font-size: 1.15rem; margin-bottom: 0.3rem; }
+.scholar-strip__text p { color: #92400e; font-size: 0.92rem; }
+.scholar-strip__text strong { color: #78350f; }
+
+/* ===================== Testimonials ===================== */
+.testi-card { padding: 1.6rem 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.testi-stars { color: var(--amber); font-size: 0.9rem; letter-spacing: 0.12em; }
+.testi-quote { font-size: 0.94rem; color: var(--text); }
+.testi-person { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; border-top: 1px dashed var(--border); padding-top: 0.9rem; }
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--indigo-deep);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.testi-person__name { font-weight: 600; font-size: 0.9rem; color: var(--indigo-deep); }
+.testi-person__role { font-size: 0.78rem; color: var(--muted); }
+
+/* ===================== CTA band ===================== */
+.cta-band { background: var(--indigo-deep); color: #e0e7ff; position: relative; overflow: hidden; }
+.cta-band::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(500px 240px at 85% 20%, rgba(245,158,11,0.22), transparent 60%),
+              radial-gradient(420px 200px at 10% 90%, rgba(79,70,229,0.4), transparent 65%);
+  pointer-events: none;
+}
+.cta-band__inner { position: relative; text-align: center; padding: clamp(2.4rem, 6vw, 4rem) 0; max-width: 640px; margin-inline: auto; }
+.cta-band h2 { color: #fff; font-size: clamp(1.5rem, 3.6vw, 2.2rem); margin-bottom: 0.7rem; }
+.cta-band p { color: #c7d2fe; margin-bottom: 1.5rem; font-size: 0.98rem; }
+.cta-band .btn--amber { border-color: transparent; }
+.cta-band__phones { margin-top: 1.1rem; font-size: 0.86rem; color: #a5b4fc; }
+.cta-band__phones i { color: var(--amber); margin-right: 0.35rem; }
+
+/* ===================== Page hero (inner pages) ===================== */
+.page-hero {
+  background: var(--indigo-deep);
+  color: #e0e7ff;
+  padding: clamp(2.4rem, 6vw, 3.8rem) 0;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(480px 200px at 80% 0%, rgba(245,158,11,0.18), transparent 60%),
+              radial-gradient(400px 180px at 12% 100%, rgba(79,70,229,0.4), transparent 65%);
+  pointer-events: none;
+}
+.page-hero__inner { position: relative; }
+.page-hero__crumb { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a5b4fc; margin-bottom: 0.5rem; }
+.page-hero h1 { color: #fff; font-size: clamp(1.7rem, 4.4vw, 2.6rem); margin-bottom: 0.6rem; }
+.page-hero p { color: #c7d2fe; max-width: 44rem; font-size: clamp(0.95rem, 2vw, 1.05rem); }
+
+/* ===================== Faculty (about) ===================== */
+.faculty-card { padding: 1.5rem 1.4rem; text-align: center; }
+.faculty-card__photo {
+  width: 92px; height: 92px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--indigo-soft), 0 8px 18px rgba(49,46,129,0.16);
+  overflow: hidden;
+}
+.faculty-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.faculty-card h3 { font-size: 1.02rem; }
+.faculty-card__subject { font-size: 0.82rem; color: var(--indigo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+.faculty-card__qual { font-size: 0.83rem; color: var(--muted); }
+.faculty-card__exp { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.7rem; font-size: 0.78rem; color: var(--green); font-weight: 600; }
+
+/* ===================== Timeline (A day at Elevate) ===================== */
+.timeline { position: relative; padding-left: 1.6rem; display: grid; gap: 1.1rem; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--indigo), var(--amber));
+}
+.timeline-item { position: relative; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.6rem; top: 5px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--indigo);
+  box-shadow: 0 0 0 3px var(--indigo-soft);
+}
+.timeline-item__time { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.8rem; color: var(--indigo); letter-spacing: 0.08em; }
+.timeline-item h3 { font-size: 1rem; margin: 0.15rem 0 0.25rem; }
+.timeline-item p { color: var(--muted); font-size: 0.88rem; }
+
+/* ===================== Split layout (about / contact) ===================== */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem, 4vw, 2.6rem); align-items: start; }
+.split__media { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); position: sticky; top: calc(var(--header-h) + 20px); }
+.split__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.story-list { display: grid; gap: 0.7rem; margin-top: 1rem; }
+.story-list li { display: flex; gap: 0.65rem; align-items: flex-start; font-size: 0.94rem; color: var(--text); }
+.story-list i { color: var(--green); margin-top: 0.28rem; flex-shrink: 0; }
+
+/* ===================== Facility grid ===================== */
+.facility-card { padding: 1.4rem 1.3rem; }
+.facility-card__icon { width: 46px; height: 46px; border-radius: 12px; background: var(--amber-soft); color: var(--amber); display: grid; place-items: center; font-size: 1.15rem; margin-bottom: 0.8rem; }
+.facility-card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+.facility-card p { color: var(--muted); font-size: 0.87rem; }
+
+/* ===================== Courses filter ===================== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 2rem; }
+.filter-btn {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.filter-btn:hover { border-color: var(--indigo); color: var(--indigo-deep); }
+.filter-btn.is-active { background: var(--indigo); border-color: var(--indigo); color: #fff; box-shadow: 0 6px 16px rgba(79,70,229,0.25); }
+
+.course-card.is-hidden { display: none; }
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: clamp(1.1rem, 3vw, 1.7rem); }
+
+.fees-note {
+  margin-top: 2rem;
+  background: #fff;
+  border: 1px dashed #c7cdf5;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+.fees-note i { color: var(--amber); margin-right: 0.4rem; }
+.fees-note strong { color: var(--indigo-deep); }
+
+/* ===================== Gallery ===================== */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(0.9rem, 2.5vw, 1.4rem); }
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.45s ease; }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item__cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: linear-gradient(transparent, rgba(30, 27, 75, 0.88));
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 1.6rem 1rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.gallery-item__cap i { color: var(--amber); flex-shrink: 0; }
+.gallery-handle { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 1.6rem; }
+.gallery-handle i { color: var(--indigo); margin-right: 0.4rem; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(30, 27, 75, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  backdrop-filter: blur(4px);
+}
+.lightbox.is-open { display: flex; }
+.lightbox__img { max-width: min(920px, 100%); max-height: 82vh; border-radius: 14px; border: 4px solid #fff; box-shadow: var(--shadow-lg); }
+.lightbox__cap { position: absolute; bottom: 1.6rem; left: 0; right: 0; text-align: center; color: #e0e7ff; font-size: 0.95rem; }
+.lightbox__close {
+  position: absolute;
+  top: 1.1rem; right: 1.3rem;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--amber);
+  color: #451a03;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+}
+.lightbox__close:hover { transform: rotate(90deg); }
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease;
+}
+.lightbox__nav:hover { background: var(--indigo); }
+.lightbox__prev { left: 1.1rem; }
+.lightbox__next { right: 1.1rem; }
+
+/* ===================== Contact page ===================== */
+.contact-wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(1.3rem, 4vw, 2.4rem); align-items: start; }
+
+.form-card { padding: clamp(1.4rem, 4vw, 2.2rem); }
+.form-card h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); margin-bottom: 0.3rem; }
+.form-card > p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.4rem; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.1rem; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field--full { grid-column: 1 / -1; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--indigo-deep); }
+.field label span { color: #b91c1c; }
+.field input, .field select, .field textarea {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  width: 100%;
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.4rem; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--indigo);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+.field .error-msg { font-size: 0.78rem; color: #b91c1c; display: none; }
+.field.is-invalid input, .field.is-invalid select { border-color: #f87171; background: #fef2f2; }
+.field.is-invalid .error-msg { display: block; }
+
+.form-success {
+  display: none;
+  align-items: flex-start;
+  gap: 0.7rem;
+  background: #ecfdf5;
+  border: 1px solid #c9f0d8;
+  color: #14532d;
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.92rem;
+  margin-bottom: 1.2rem;
+}
+.form-success.is-visible { display: flex; }
+.form-success i { color: var(--green); font-size: 1.15rem; margin-top: 0.1rem; }
+
+.side-card { padding: 1.5rem 1.4rem; margin-bottom: 1.2rem; }
+.side-card h3 { font-size: 1.08rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.55rem; }
+.side-card h3 i { color: var(--amber); }
+.side-list { display: grid; gap: 0.75rem; }
+.side-list li { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.9rem; color: var(--text); }
+.side-list i { color: var(--indigo); width: 1.15em; margin-top: 0.22rem; text-align: center; flex-shrink: 0; }
+.side-note {
+  border-left: 3px solid var(--amber);
+  background: var(--amber-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.87rem;
+  color: #78350f;
+  margin-top: 0.9rem;
+}
+.side-note i { margin-right: 0.4rem; }
+
+.map-frame {
+  border: 2px solid var(--indigo-deep);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: #fff;
+}
+.map-frame iframe { display: block; width: 100%; height: 300px; border: 0; filter: saturate(0.9); }
+
+/* ===================== Footer ===================== */
+.site-footer { background: var(--indigo-deep); color: #c7d2fe; margin-top: clamp(2.5rem, 6vw, 4rem); }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+  gap: clamp(1.5rem, 4vw, 2.4rem);
+  padding: clamp(2.4rem, 6vw, 3.4rem) 0 clamp(1.6rem, 4vw, 2.2rem);
+}
+.footer-brand { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
+.footer-brand .brand__mark { background: rgba(255,255,255,0.12); }
+.footer-brand .brand__name { color: #fff; }
+.footer-brand .brand__loc { color: #a5b4fc; }
+.footer-about p { font-size: 0.88rem; line-height: 1.7; }
+.footer-col h4 { color: #fff; font-size: 0.98rem; margin-bottom: 1rem; position: relative; padding-bottom: 0.5rem; }
+.footer-col h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 2.5px; border-radius: 3px; background: var(--amber); }
+.footer-col ul { display: grid; gap: 0.55rem; }
+.footer-col a, .footer-col li { color: #c7d2fe; font-size: 0.88rem; }
+.footer-col a:hover { color: var(--amber); }
+.footer-col li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.footer-col li i { color: var(--amber); width: 1.15em; margin-top: 0.25rem; text-align: center; flex-shrink: 0; }
+.footer-social { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+.footer-social a {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.10);
+  display: grid;
+  place-items: center;
+  color: #e0e7ff;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+.footer-social a:hover { background: var(--amber); color: #451a03; transform: translateY(-3px); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.14);
+  padding: 1.2rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #a5b4fc;
+}
+.footer-bottom .heart { color: var(--amber); }
+
+/* ===================== Back to top ===================== */
+.back-top {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: var(--indigo-deep);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, visibility 0.25s;
+  box-shadow: var(--shadow-md);
+}
+.back-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-top:hover { background: var(--amber); color: #451a03; }
+
+/* ===================== Reveal animation ===================== */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .gallery-item img, .card, .btn { transition: none; }
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .results-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-wrap { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 560px; }
+  .split { grid-template-columns: 1fr; }
+  .split__media { position: static; }
+}
+
+@media (max-width: 640px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { justify-content: center; text-align: center; }
+  .result-card-float { left: 0; bottom: -1rem; }
+  .hero-ctas .btn { flex: 1 1 auto; }
+  .badge-strip { font-size: 0.78rem; }
+  .back-top { right: 1rem; bottom: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .results-grid { grid-template-columns: 1fr 1fr; }
+  .stat__num { font-size: 1.5rem; }
+  .scholar-strip { flex-direction: column; text-align: center; }
+  .scholar-strip__text { min-width: 0; }
+  .lightbox { padding: 1rem; }
+  .lightbox__prev { left: 0.4rem; }
+  .lightbox__next { right: 0.4rem; }
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+/* ==== no-JS guard (added by QA) ==== */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.js .reveal{opacity:0!important;transform:translateY(26px)!important;transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible,.js .reveal.is-visible{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-contact:checked ~ #page-contact,
+#sfp-courses:checked ~ #page-courses,
+#sfp-gallery:checked ~ #page-gallery { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-courses:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-courses" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-courses">Courses</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label></nav></noscript>
+<header class="site-header">
+    <div class="container header-inner">
+      <label class="sf-lw" for="sfp-home"><a class="brand" href="#page-home" aria-label="Elevate Academy home">
+        <span class="brand__mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="brand__text">
+          <span class="brand__name">Elevate Academy</span>
+          <span class="brand__loc">Kota · Est. 2009</span>
+        </span>
+      </a></label>
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+        <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+        <label class="sf-lw" for="sfp-courses"><a href="#page-courses">Courses</a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+      </nav>
+      <div class="header-cta">
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply for 2026-27</a></label>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<!-- ===================== Header ===================== -->
+  
+
+  <!-- Admission open badge strip -->
+  <div class="badge-strip">
+    <i class="fa-solid fa-bolt"></i>&nbsp; ADMISSIONS OPEN 2026-27 · Limited seats in JEE &amp; NEET batches ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Apply now</a></label>
+  </div>
+
+  <!-- ===================== Hero ===================== -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge"><i class="fa-solid fa-door-open"></i> Admissions Open 2026-27</span>
+        <p class="hero-kicker">Kota · Est. 2009</p>
+        <h1>Where <em>Toppers</em> Are Made</h1>
+        <p class="hero-sub">JEE, NEET and Foundation coaching on Vibrant Mall Road, Kota — 17 years of disciplined classroom teaching, weekly AIR-predictor testing and a faculty of IIT &amp; AIIMS alumni who have walked the path themselves.</p>
+        <div class="hero-ctas">
+          <label class="sf-lw" for="sfp-courses"><a href="#page-courses" class="btn btn--primary"><i class="fa-solid fa-book-open-reader"></i> Explore Courses</a></label>
+          <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost"><i class="fa-solid fa-phone-volume"></i> Book Free Counselling</a></label>
+        </div>
+        <div class="hero-meta">
+          <span><i class="fa-solid fa-building-columns"></i> 3 Centres in Kota</span>
+          <span><i class="fa-solid fa-user-group"></i> 1:15 Teacher-Student Ratio</span>
+          <span><i class="fa-solid fa-trophy"></i> 1,916 Selections in 2025</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-frame">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab475e1f27e8.jpg" alt="Elevate Academy classroom batch in session at Kota campus" width="800" height="680" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+        <div class="result-card-float">
+          <span class="result-card-float__icon"><i class="fa-solid fa-medal"></i></span>
+          <div>
+            <div class="result-card-float__rank">AIR 47</div>
+            <div class="result-card-float__label">NEET 2025 · Aarohi S.<br>Elevate Classroom Student</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Results band ===================== -->
+  <section class="results-band" aria-label="Results at a glance">
+    <div class="container results-grid">
+      <div class="stat reveal">
+        <div class="stat__num" data-count="1024">1,024</div>
+        <div class="stat__label"><strong>NEET Selections</strong> in 2025</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num" data-count="892">892</div>
+        <div class="stat__label"><strong>JEE Advanced</strong> Qualifiers</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num">AIR <span data-count="47">47</span></div>
+        <div class="stat__label"><strong>Best Rank</strong> · NEET 2025</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num" data-count="17">17</div>
+        <div class="stat__label"><strong>Years</strong> of Coaching in Kota</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Our Courses ===================== -->
+  <section class="section" id="courses">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title-accent">Our Courses</h2>
+        <p>Four flagship programmes engineered for the 2026-27 session — small batches, weekly tests and printed study material included.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card course-card reveal">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-atom"></i></span>
+            <span class="chip chip--amber">Classroom</span>
+          </div>
+          <div class="course-card__body">
+            <h3>JEE Advanced</h3>
+            <p class="course-card__desc">Two-year integrated programme for Class 11 movers — PCM depth, Olympiad-style problem sets and JEE Adv mock loops.</p>
+            <div class="course-card__chips">
+              <span class="chip">2 Years</span>
+              <span class="chip">Class 11–12</span>
+            </div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-users"></i> Batch of 40 students</span>
+              <span><i class="fa-solid fa-indian-rupee-sign"></i> ₹1,42,000 per year</span>
+            </div>
+            <div class="course-card__foot">
+              <label class="sf-lw" for="sfp-courses"><a href="#page-courses" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+        <article class="card course-card reveal">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-dna"></i></span>
+            <span class="chip chip--amber">Classroom</span>
+          </div>
+          <div class="course-card__body">
+            <h3>NEET</h3>
+            <p class="course-card__desc">Two-year integrated programme for Class 11 movers — NCERT mastery plus 15,000+ curated MCQs with NCERT-aligned notes.</p>
+            <div class="course-card__chips">
+              <span class="chip">2 Years</span>
+              <span class="chip">Class 11–12</span>
+            </div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-users"></i> Batch of 40 students</span>
+              <span><i class="fa-solid fa-indian-rupee-sign"></i> ₹1,32,000 per year</span>
+            </div>
+            <div class="course-card__foot">
+              <label class="sf-lw" for="sfp-courses"><a href="#page-courses" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+        <article class="card course-card reveal">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-rotate-right"></i></span>
+            <span class="chip chip--outline">Dropper</span>
+          </div>
+          <div class="course-card__body">
+            <h3>Dropper Batch</h3>
+            <p class="course-card__desc">One-year repeat batch — full syllabus restart in 5 months, then test season. Separate JEE and NEET dropper groups.</p>
+            <div class="course-card__chips">
+              <span class="chip">1 Year</span>
+              <span class="chip">Repeat</span>
+            </div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-users"></i> Batch of 30 students</span>
+              <span><i class="fa-solid fa-indian-rupee-sign"></i> ₹86,000 – ₹92,000</span>
+            </div>
+            <div class="course-card__foot">
+              <label class="sf-lw" for="sfp-courses"><a href="#page-courses" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+        <article class="card course-card reveal">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-seedling"></i></span>
+            <span class="chip chip--outline">Foundation</span>
+          </div>
+          <div class="course-card__body">
+            <h3>Foundation</h3>
+            <p class="course-card__desc">Class 9–10 NTSE &amp; Olympiad foundation — school-synced teaching that builds the base for an 11th-grade start.</p>
+            <div class="course-card__chips">
+              <span class="chip">Class 9–10</span>
+              <span class="chip">2 Hrs/Day</span>
+            </div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-users"></i> Batch of 35 students</span>
+              <span><i class="fa-solid fa-indian-rupee-sign"></i> ₹36,000 – ₹42,000</span>
+            </div>
+            <div class="course-card__foot">
+              <label class="sf-lw" for="sfp-courses"><a href="#page-courses" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Why Elevate ===================== -->
+  <section class="section" style="background:#fff;border-top:1px solid #e3e6f0;border-bottom:1px solid #e3e6f0;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title-accent">Why Elevate</h2>
+        <p>The coaching-hall discipline of old Kota, rebuilt around data, small batches and personal attention.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card feature-card reveal">
+          <span class="feature-card__icon"><i class="fa-solid fa-user-graduate"></i></span>
+          <h3>IIT / AIIMS Alumni Faculty</h3>
+          <p>Every core faculty member has cleared the exam they teach — IIT-BHU, IIT-Kanpur and AIIMS-Delhi alumni with 10+ years of Kota experience.</p>
+        </div>
+        <div class="card feature-card reveal">
+          <span class="feature-card__icon"><i class="fa-solid fa-users-viewfinder"></i></span>
+          <h3>1:15 Teacher-Student Ratio</h3>
+          <p>Batches capped at 40 with a dedicated mentor per 15 students — attendance, doubt-counter visits and test reviews tracked weekly.</p>
+        </div>
+        <div class="card feature-card reveal">
+          <span class="feature-card__icon"><i class="fa-solid fa-chart-line"></i></span>
+          <h3>Weekly Tests &amp; AIR-Predictor Analytics</h3>
+          <p>Every Sunday test is mapped against all-India data; parents receive a monthly AIR-predictor report on SMS and email.</p>
+        </div>
+        <div class="card feature-card reveal">
+          <span class="feature-card__icon"><i class="fa-solid fa-hotel"></i></span>
+          <h3>Hostel &amp; Mess Support</h3>
+          <p>Tie-up hostels for boys and girls with veg mess, warden supervision and a study-curfew routine — from ₹9,500 per month all-in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Toppers wall ===================== -->
+  <section class="section" id="toppers">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title-accent">Our Toppers' Wall</h2>
+        <p>Six of the 1,900+ selections we celebrate from the last three years — every rank below was earned in a regular classroom batch.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card topper-card reveal">
+          <span class="topper-card__medal"><i class="fa-solid fa-medal"></i></span>
+          <h3>Aarohi S.</h3>
+          <p class="topper-card__exam">NEET · 2025</p>
+          <div class="topper-card__air">AIR 47</div>
+          <div class="topper-card__air-label">All India Rank</div>
+        </article>
+        <article class="card topper-card reveal">
+          <span class="topper-card__medal"><i class="fa-solid fa-medal"></i></span>
+          <h3>Vikram J.</h3>
+          <p class="topper-card__exam">JEE · 2025</p>
+          <div class="topper-card__air">AIR 96</div>
+          <div class="topper-card__air-label">All India Rank</div>
+        </article>
+        <article class="card topper-card reveal">
+          <span class="topper-card__medal"><i class="fa-solid fa-medal"></i></span>
+          <h3>Sneh P.</h3>
+          <p class="topper-card__exam">NEET · 2024</p>
+          <div class="topper-card__air">AIR 112</div>
+          <div class="topper-card__air-label">All India Rank</div>
+        </article>
+        <article class="card topper-card reveal">
+          <span class="topper-card__medal"><i class="fa-solid fa-medal"></i></span>
+          <h3>Rahul M.</h3>
+          <p class="topper-card__exam">JEE · 2024</p>
+          <div class="topper-card__air">AIR 189</div>
+          <div class="topper-card__air-label">All India Rank</div>
+        </article>
+        <article class="card topper-card reveal">
+          <span class="topper-card__medal"><i class="fa-solid fa-medal"></i></span>
+          <h3>Isha K.</h3>
+          <p class="topper-card__exam">NEET · 2023</p>
+          <div class="topper-card__air">AIR 85</div>
+          <div class="topper-card__air-label">All India Rank</div>
+        </article>
+        <article class="card topper-card reveal">
+          <span class="topper-card__medal"><i class="fa-solid fa-medal"></i></span>
+          <h3>Arjun T.</h3>
+          <p class="topper-card__exam">JEE · 2023</p>
+          <div class="topper-card__air">AIR 154</div>
+          <div class="topper-card__air-label">All India Rank</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Scholarship strip ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="scholar-strip reveal">
+        <span class="scholar-strip__icon"><i class="fa-solid fa-award"></i></span>
+        <div class="scholar-strip__text">
+          <h3>Elevate Scholarship Test (EST)</h3>
+          <p>Up to <strong>100% fee waiver</strong> via EST · next test date: <strong>15 Feb 2026</strong> · walk in with your last report card, 45-minute paper.</p>
+        </div>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--amber"><i class="fa-solid fa-pen-nib"></i> Register for EST</a></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Testimonials ===================== -->
+  <section class="section" style="background:#fff;border-top:1px solid #e3e6f0;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title-accent">What Parents &amp; Students Say</h2>
+        <p>Reviews collected from our 2024-25 parent-teacher meet register and Google listings.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card testi-card reveal">
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testi-quote">"We shifted our daughter from Delhi in Class 11. The monthly AIR-predictor reports were the game-changer — we always knew exactly where she stood. AIR 47 in NEET 2025 speaks for the system."</p>
+          <div class="testi-person">
+            <span class="testi-avatar">SK</span>
+            <div>
+              <div class="testi-person__name">Sunil Khanna</div>
+              <div class="testi-person__role">Parent of Aarohi S. · NEET 2025</div>
+            </div>
+          </div>
+        </article>
+        <article class="card testi-card reveal">
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testi-quote">"Doubt counters until 9 PM and Sunday tests every single week. In my dropper year I never waited more than a day to get a concept cleared. That consistency is what Kota is supposed to be."</p>
+          <div class="testi-person">
+            <span class="testi-avatar">VJ</span>
+            <div>
+              <div class="testi-person__name">Vikram Jain</div>
+              <div class="testi-person__role">JEE Advanced 2025 · AIR 96</div>
+            </div>
+          </div>
+        </article>
+        <article class="card testi-card reveal">
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+          <p class="testi-quote">"As a parent staying back in Bhilwara, the hostel warden coordination and Sunday counselling calls gave me complete peace of mind. Mess food is genuinely good — my son gained weight, not stress."</p>
+          <div class="testi-person">
+            <span class="testi-avatar">RM</span>
+            <div>
+              <div class="testi-person__name">Rekha Mehta</div>
+              <div class="testi-person__role">Parent of Rahul M. · JEE 2024</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA band ===================== -->
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <h2>Your rank year starts with one visit.</h2>
+      <p>Walk in for a free counselling session at Vibrant Mall Road — batch options, scholarship eligibility and a realistic study plan, all in 30 minutes.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--amber"><i class="fa-solid fa-clipboard-check"></i> Book Free Counselling</a></label>
+      <p class="cta-band__phones"><i class="fa-solid fa-phone"></i>+91 94140 55667 · admissions@elevateacademy.in</p>
+    </div>
+  </section>
+
+  <!-- ===================== Footer ===================== -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-about">
+<div class="badge-strip">
+    <i class="fa-solid fa-bolt"></i>&nbsp; ADMISSIONS OPEN 2026-27 · Limited seats in JEE &amp; NEET batches ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Apply now</a></label>
+  </div>
+
+  <!-- ===================== Page hero ===================== -->
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="page-hero__crumb">About · Since 2009</p>
+      <h1>Seventeen Years of Making Toppers</h1>
+      <p>From one rented hall with 40 students on Vibrant Mall Road to 3 centres across Kota — the discipline never changed, only the scale did.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Story ===================== -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <h2 class="title-accent" style="font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:1rem;">Our Story</h2>
+        <p style="color:var(--muted);">Elevate Academy was founded in <strong style="color:var(--indigo-deep);">2009</strong> by <strong style="color:var(--indigo-deep);">Er. Prakash Yadav</strong>, an IIT-BHU alumnus who taught his first Physics batch of <strong style="color:var(--indigo-deep);">40 students</strong> in a single hall on Vibrant Mall Road. The idea was simple and stubborn: keep the batch small, test every Sunday, and let only teachers who have cleared the exam themselves stand at the board.</p>
+        <p style="color:var(--muted);margin-top:0.8rem;">Word travelled the way it always does in Kota — through results. Today Elevate runs <strong style="color:var(--indigo-deep);">3 centres</strong> on Mall Road, a 60-member faculty and a hostel network, while the founder still teaches the first-period Physics class of every new batch.</p>
+        <ul class="story-list">
+          <li><i class="fa-solid fa-circle-check"></i><span><strong>2009</strong> — First batch of 40 students, one hall, one teacher.</span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span><strong>2014</strong> — NEET added alongside JEE; Centre 2 opens on Mall Road.</span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span><strong>2019</strong> — AIR-predictor analytics and weekly test series go fully digital.</span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span><strong>2025</strong> — 1,916 selections in a single year across NEET and JEE Advanced.</span></li>
+        </ul>
+      </div>
+      <div class="split__media reveal">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/039fd357f9cf.jpg" alt="Elevate Academy main campus building on Vibrant Mall Road, Kota" width="700" height="525" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Stats counters ===================== -->
+  <section class="results-band" aria-label="Institute statistics">
+    <div class="container results-grid">
+      <div class="stat reveal">
+        <div class="stat__num" data-count="17">17</div>
+        <div class="stat__label"><strong>Years</strong> in Kota</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num" data-count="3">3</div>
+        <div class="stat__label"><strong>Centres</strong> on Mall Road</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num" data-count="1916">1,916</div>
+        <div class="stat__label"><strong>Selections</strong> in 2025</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__num" data-count="40">40</div>
+        <div class="stat__label"><strong>First Batch</strong> (2009)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Faculty ===================== -->
+  <section class="section" id="faculty">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title-accent">Meet the Faculty</h2>
+        <p>Six department heads, every one of them an IIT or AIIMS alumnus with a decade or more of Kota classroom time.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card faculty-card reveal">
+          <div class="faculty-card__photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2095719a62a8.jpg" alt="Er. Prakash Yadav, founder and head of Physics" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <h3>Er. Prakash Yadav</h3>
+          <p class="faculty-card__subject">Physics · Founder</p>
+          <p class="faculty-card__qual">IIT-BHU alumnus · B.Tech Mechanical</p>
+          <p class="faculty-card__exp"><i class="fa-solid fa-award"></i> 16+ yrs teaching</p>
+        </article>
+        <article class="card faculty-card reveal">
+          <div class="faculty-card__photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e9ea49b155d4.jpg" alt="Dr. Meera Rathore, head of Biology" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <h3>Dr. Meera Rathore</h3>
+          <p class="faculty-card__subject">Biology · NEET Head</p>
+          <p class="faculty-card__qual">AIIMS-Delhi alumna · MBBS</p>
+          <p class="faculty-card__exp"><i class="fa-solid fa-award"></i> 12+ yrs teaching</p>
+        </article>
+        <article class="card faculty-card reveal">
+          <div class="faculty-card__photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/363e9b4a6f92.jpg" alt="Er. Shiv Kumar Sharma, head of Mathematics" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <h3>Er. Shiv Kumar Sharma</h3>
+          <p class="faculty-card__subject">Mathematics</p>
+          <p class="faculty-card__qual">IIT-Kanpur alumnus · M.Sc. Mathematics</p>
+          <p class="faculty-card__exp"><i class="fa-solid fa-award"></i> 11+ yrs teaching</p>
+        </article>
+        <article class="card faculty-card reveal">
+          <div class="faculty-card__photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/98ab84ba0ddd.jpg" alt="Dr. Anand Bhardwaj, head of Chemistry" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <h3>Dr. Anand Bhardwaj</h3>
+          <p class="faculty-card__subject">Chemistry</p>
+          <p class="faculty-card__qual">IIT-Delhi alumnus · Ph.D. Chemistry</p>
+          <p class="faculty-card__exp"><i class="fa-solid fa-award"></i> 10+ yrs teaching</p>
+        </article>
+        <article class="card faculty-card reveal">
+          <div class="faculty-card__photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7a4826d7f7bd.jpg" alt="Er. Kavita Joshi, senior Physics faculty" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <h3>Er. Kavita Joshi</h3>
+          <p class="faculty-card__subject">Physics</p>
+          <p class="faculty-card__qual">IIT-Roorkee alumna · B.Tech Electrical</p>
+          <p class="faculty-card__exp"><i class="fa-solid fa-award"></i> 10+ yrs teaching</p>
+        </article>
+        <article class="card faculty-card reveal">
+          <div class="faculty-card__photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a44378b101ee.jpg" alt="Dr. Nirmal Vyas, senior Biology faculty" width="184" height="184" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+          <h3>Dr. Nirmal Vyas</h3>
+          <p class="faculty-card__subject">Biology</p>
+          <p class="faculty-card__qual">AIIMS-Delhi alumnus · MBBS, MD</p>
+          <p class="faculty-card__exp"><i class="fa-solid fa-award"></i> 10+ yrs teaching</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== A day at Elevate ===================== -->
+  <section class="section" style="background:#fff;border-top:1px solid #e3e6f0;border-bottom:1px solid #e3e6f0;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title-accent">A Day at Elevate</h2>
+        <p>The hostel-day routine our droppers live by — the same clock that built 1,916 selections in 2025.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <p class="timeline-item__time">06:00</p>
+          <h3>Wake-up &amp; yoga</h3>
+          <p>Hostel wake-up bell, 20 minutes of yoga on the terrace and a quick breakfast in the mess.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <p class="timeline-item__time">07:30</p>
+          <h3>First class of the day</h3>
+          <p>Three morning lectures with a 15-minute break — theory sessions with printed sheets and digital board notes.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <p class="timeline-item__time">13:00</p>
+          <h3>Lunch &amp; power rest</h3>
+          <p>Mess lunch followed by a 45-minute mandatory rest slot — no classes, no doubts, sleep encouraged.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <p class="timeline-item__time">14:30</p>
+          <h3>Afternoon classes &amp; doubt counters</h3>
+          <p>Two post-lunch lectures, then one-on-one doubt counters where every question gets asked without an audience.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <p class="timeline-item__time">18:00</p>
+          <h3>Sports hour</h3>
+          <p>Cricket, badminton or a walk on Mall Road — mandatory for hostel students, phones stay in the room.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <p class="timeline-item__time">20:00</p>
+          <h3>Night study hall</h3>
+          <p>Supervised silent study hall till 22:30 with a mentor on duty — the single highest-ranked slot in our student surveys.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Facilities ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title-accent">Facilities &amp; Student Care</h2>
+        <p>Campus infrastructure built around two things: fewer distractions and safer parents' sleep.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card facility-card reveal">
+          <span class="facility-card__icon"><i class="fa-solid fa-chalkboard"></i></span>
+          <h3>Digital Smart Boards</h3>
+          <p>Every classroom runs on interactive digital boards — recorded lectures are shared with absentees the same evening.</p>
+        </div>
+        <div class="card facility-card reveal">
+          <span class="facility-card__icon"><i class="fa-solid fa-book-open"></i></span>
+          <h3>12-Hour Library</h3>
+          <p>Reading hall open 8:00–20:00 daily with 9,000+ reference titles and a dedicated silent zone for full-length mocks.</p>
+        </div>
+        <div class="card facility-card reveal">
+          <span class="facility-card__icon"><i class="fa-solid fa-hotel"></i></span>
+          <h3>Hostel Tie-Ups</h3>
+          <p>Separate boys' and girls' hostels with mess, wardens and a study curfew — from ₹9,500 per month all-inclusive.</p>
+        </div>
+        <div class="card facility-card reveal">
+          <span class="facility-card__icon"><i class="fa-solid fa-kit-medical"></i></span>
+          <h3>Medical Room</h3>
+          <p>On-campus medical room with a visiting doctor, tie-up with a hospital 900 m away and 24×7 wardens on every floor.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:1.4rem;">
+        <div class="card facility-card reveal">
+          <h3><i class="fa-solid fa-shield-halved" style="color:var(--indigo);margin-right:0.5rem;"></i> Safety First</h3>
+          <p>CCTV across all centres, biometric attendance with an SMS to parents on every entry and exit, and a zero-bullying policy enforced by wardens — not posters.</p>
+        </div>
+        <div class="card facility-card reveal">
+          <h3><i class="fa-solid fa-people-arrows" style="color:var(--indigo);margin-right:0.5rem;"></i> Parent-Teacher Meets</h3>
+          <p>Formal PTM every month, plus a Sunday counselling window of 10:00–14:00 where parents can walk in unannounced and meet the batch mentor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Gallery strip ===================== -->
+  <section class="section--tight" style="background:#fff;border-top:1px solid #e3e6f0;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title-accent">Campus Glimpses</h2>
+        <p>A quick look around — the full gallery is one click away.</p>
+      </div>
+      <div class="grid-3">
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="gallery-item reveal" aria-label="Open gallery: Physics batch at Centre 2">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/af5714b85dd7.jpg" alt="Physics batch in progress at Centre 2" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <p class="gallery-item__cap"><span>Physics batch — Centre 2</span><i class="fa-solid fa-expand"></i></p>
+        </a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="gallery-item reveal" aria-label="Open gallery: Felicitation 2025">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c7555a395f79.jpg" alt="Felicitation ceremony 2025 with toppers on stage" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <p class="gallery-item__cap"><span>Felicitation 2025</span><i class="fa-solid fa-expand"></i></p>
+        </a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="gallery-item reveal" aria-label="Open gallery: Night study hall">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0646e9d422a4.jpg" alt="Supervised night study hall at Elevate Academy" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <p class="gallery-item__cap"><span>Night study hall</span><i class="fa-solid fa-expand"></i></p>
+        </a></label>
+      </div>
+      <p style="text-align:center;margin-top:1.3rem;"><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="btn btn--ghost"><i class="fa-solid fa-images"></i> View Full Gallery</a></label></p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <h2>Meet the faculty in person.</h2>
+      <p>Walk in any Sunday between 10:00 and 14:00 — the counselling desk arranges a sit-down with the department head of your subject.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--amber"><i class="fa-solid fa-calendar-check"></i> Plan Your Visit</a></label>
+      <p class="cta-band__phones"><i class="fa-solid fa-phone"></i>+91 94140 55667 · admissions@elevateacademy.in</p>
+    </div>
+  </section>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-contact">
+<div class="badge-strip">
+    <i class="fa-solid fa-bolt"></i>&nbsp; ADMISSIONS OPEN 2026-27 · Limited seats in JEE &amp; NEET batches ·
+    <a href="#admission-form">Apply now</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="page-hero__crumb">Contact · Admissions 2026-27</p>
+      <h1>Let&rsquo;s Plan Your Selection Year</h1>
+      <p>Fill the admission form and our counsellor will call within 24 hours — with batch options, fee structure and scholarship eligibility for your target exam.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-wrap">
+
+        <form class="form-card card" id="admission-form" novalidate>
+          <h2><i class="fa-solid fa-pen-to-square"></i> Admission Enquiry Form</h2>
+          <p>Fields marked <span style="color:#b91c1c">*</span> are required. Free counselling is included with every enquiry.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Student Name <span>*</span></label>
+              <input type="text" id="f-name" name="student-name" placeholder="e.g. Aarav Sharma" autocomplete="name">
+              <small class="error-msg">Please enter the student&rsquo;s full name (min 3 letters).</small>
+            </div>
+            <div class="field">
+              <label for="f-phone">Parent Mobile <span>*</span></label>
+              <input type="tel" id="f-phone" name="parent-phone" placeholder="10-digit mobile" inputmode="numeric" autocomplete="tel">
+              <small class="error-msg">Enter a valid 10-digit Indian mobile number.</small>
+            </div>
+            <div class="field">
+              <label for="f-class">Current Class <span>*</span></label>
+              <select id="f-class" name="class">
+                <option value="">Select class</option>
+                <option value="9">Class 9 — going to 10</option>
+                <option value="10">Class 10 — going to 11</option>
+                <option value="11">Class 11 — going to 12</option>
+                <option value="12">Class 12 — passed / appearing</option>
+                <option value="dropper">Dropper year</option>
+              </select>
+              <small class="error-msg">Please select the current class.</small>
+            </div>
+            <div class="field">
+              <label for="f-target">Target Exam <span>*</span></label>
+              <select id="f-target" name="target">
+                <option value="">Select target</option>
+                <option value="jee">JEE (Main + Advanced)</option>
+                <option value="neet">NEET (Medical)</option>
+                <option value="both">JEE &amp; NEET both</option>
+                <option value="foundation">Foundation (Class 9–10)</option>
+              </select>
+              <small class="error-msg">Please select the target exam.</small>
+            </div>
+            <div class="field">
+              <label for="f-city">City <span>*</span></label>
+              <input type="text" id="f-city" name="city" placeholder="Your city / town">
+              <small class="error-msg">Please tell us your city.</small>
+            </div>
+            <div class="field field--full">
+              <label for="f-message">Message (optional)</label>
+              <textarea id="f-message" name="message" placeholder="Marks, school, hostel need, scholarship question — anything that helps us guide you better."></textarea>
+              <small class="error-msg"></small>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+          <p class="form-secure-note"><i class="fa-solid fa-shield-halved"></i> Your details stay with the admissions office only — no spam calls, ever.</p>
+          <div class="form-success" role="status" aria-live="polite">
+            <i class="fa-solid fa-circle-check"></i>
+            <p><strong>Application received!</strong> Our counsellor will call within 24 hours with batch options, fee structure and scholarship eligibility.</p>
+          </div>
+        </form>
+
+        <aside class="contact-side">
+          <div class="side-card card">
+            <h3><i class="fa-solid fa-location-dot"></i> Head Office — Kota</h3>
+            <ul class="side-list">
+              <li><i class="fa-solid fa-building"></i> Vibrant Mall Road, Near Rajiv Gandhi Nagar, Kota 324005 (Rajasthan)</li>
+              <li><i class="fa-solid fa-phone"></i> +91 94140 55667 (admissions)</li>
+              <li><i class="fa-solid fa-envelope"></i> admissions@elevateacademy.in</li>
+              <li><i class="fa-solid fa-clock"></i> Mon–Sat: 8:00–20:00</li>
+              <li><i class="fa-solid fa-calendar-check"></i> Sunday counselling: 10:00–14:00</li>
+            </ul>
+          </div>
+
+          <div class="side-card card">
+            <h3><i class="fa-solid fa-comments"></i> Free Counselling</h3>
+            <p class="side-text">Walk-in or call — a free 30-minute session daily <strong>10:00–17:00</strong> at Centre 1 counselling desk. Batch fit, syllabus mapping, and a study-plan preview included.</p>
+            <ul class="side-list">
+              <li><i class="fa-solid fa-trophy"></i> <strong>Scholarship Test (EST):</strong> Sundays — up to 100% fee waiver. Next date: <strong>15 Feb 2026</strong>.</li>
+              <li><i class="fa-solid fa-calculator"></i> Fee EMI options from 3 instalments, zero interest on early payment.</li>
+            </ul>
+          </div>
+
+          <div class="side-card card">
+            <h3><i class="fa-solid fa-bed"></i> Hostel &amp; Mess</h3>
+            <p class="side-text">Separate <strong>boys&rsquo; and girls&rsquo; hostels</strong> with mess, wardens and a study curfew — from <strong>₹9,500 per month</strong> all-inclusive, 5 minutes from campus.</p>
+            <ul class="side-list">
+              <li><i class="fa-solid fa-utensils"></i> 4 meals/day menu by a nutritionist, Jain option on request</li>
+              <li><i class="fa-solid fa-person-shelter"></i> Warden + CCTV corridor security, 24×7 power backup</li>
+              <li><i class="fa-solid fa-notes-medical"></i> Medical room with tie-up to Kota&rsquo;s nearest multi-speciality hospital</li>
+            </ul>
+          </div>
+
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps?q=Mall+Road+Kota&output=embed" title="Elevate Academy location on Mall Road, Kota" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <h2>Walk in. Decide on evidence.</h2>
+      <p>Campus walk-throughs run daily 10:00–17:00 — sit in a live class, meet the faculty, then decide. No appointment needed.</p>
+      <a href="#admission-form" class="btn btn--amber"><i class="fa-solid fa-pen-to-square"></i> Book a Free Counselling Slot</a>
+      <p class="cta-band__phones"><i class="fa-solid fa-phone"></i>+91 94140 55667 · admissions@elevateacademy.in</p>
+    </div>
+  </section>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-courses">
+<div class="badge-strip">
+    <i class="fa-solid fa-bolt"></i>&nbsp; ADMISSIONS OPEN 2026-27 · Limited seats in JEE &amp; NEET batches ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Apply now</a></label>
+  </div>
+
+  <!-- ===================== Page hero strip ===================== -->
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="page-hero__crumb">Courses · Session 2026-27</p>
+      <h1>Programmes &amp; Fees</h1>
+      <p>Eight batches across JEE, NEET, Foundation and Dropper tracks — fees include study material and the full test series. Filter by your goal below.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Courses + filter ===================== -->
+  <section class="section" id="all-courses">
+    <div class="container">
+      <div class="filter-bar" role="tablist" aria-label="Filter courses by programme">
+        <button class="filter-btn is-active" data-filter="all" type="button"><i class="fa-solid fa-border-all"></i> All</button>
+        <button class="filter-btn" data-filter="jee" type="button"><i class="fa-solid fa-atom"></i> JEE</button>
+        <button class="filter-btn" data-filter="neet" type="button"><i class="fa-solid fa-dna"></i> NEET</button>
+        <button class="filter-btn" data-filter="foundation" type="button"><i class="fa-solid fa-seedling"></i> Foundation</button>
+        <button class="filter-btn" data-filter="dropper" type="button"><i class="fa-solid fa-rotate-right"></i> Dropper</button>
+      </div>
+
+      <div class="courses-grid">
+        <article class="card course-card reveal" data-cat="jee">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-atom"></i></span>
+            <span class="chip chip--amber">Classroom</span>
+          </div>
+          <div class="course-card__body">
+            <h3>JEE Advanced — 2-yr Classroom</h3>
+            <p class="course-card__desc">Integrated Class 11–12 programme: PCM theory, weekly problem sets and 24 full-length JEE Adv mocks.</p>
+            <div class="course-card__chips"><span class="chip">2 Years</span><span class="chip">Class 11–12</span><span class="chip chip--green">45 seats</span></div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-calendar-day"></i> Batch starts Apr 2026</span>
+              <span><i class="fa-solid fa-chair"></i> 9 seats left in Centre 1</span>
+            </div>
+            <div class="course-card__foot">
+              <div class="course-card__fee">₹1,42,000<small>per year · EMI available</small></div>
+              <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="card course-card reveal" data-cat="jee">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-ranking-star"></i></span>
+            <span class="chip chip--amber">Classroom</span>
+          </div>
+          <div class="course-card__body">
+            <h3>JEE Main Rank-Booster — 1-yr</h3>
+            <p class="course-card__desc">Class 12 students targeting JEE Main: speed-training blocks, 90-minute pattern tests and NCERT polish.</p>
+            <div class="course-card__chips"><span class="chip">1 Year</span><span class="chip">Class 12</span><span class="chip chip--green">40 seats</span></div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-calendar-day"></i> Batch starts Apr 2026</span>
+              <span><i class="fa-solid fa-chair"></i> 14 seats left in Centre 2</span>
+            </div>
+            <div class="course-card__foot">
+              <div class="course-card__fee">₹78,000<small>full year · EMI available</small></div>
+              <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="card course-card reveal" data-cat="neet">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-dna"></i></span>
+            <span class="chip chip--amber">Classroom</span>
+          </div>
+          <div class="course-card__body">
+            <h3>NEET — 2-yr Classroom</h3>
+            <p class="course-card__desc">Class 11–12 integrated: NCERT-first Biology, 15,000+ curated MCQs and a medical-drawing practice lab.</p>
+            <div class="course-card__chips"><span class="chip">2 Years</span><span class="chip">Class 11–12</span><span class="chip chip--green">40 seats</span></div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-calendar-day"></i> Batch starts Apr 2026</span>
+              <span><i class="fa-solid fa-chair"></i> 6 seats left in Centre 1</span>
+            </div>
+            <div class="course-card__foot">
+              <div class="course-card__fee">₹1,32,000<small>per year · EMI available</small></div>
+              <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="card course-card reveal" data-cat="neet dropper">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-rotate-right"></i></span>
+            <span class="chip chip--outline">Dropper</span>
+          </div>
+          <div class="course-card__body">
+            <h3>NEET Dropper — 1-yr</h3>
+            <p class="course-card__desc">Full NEET restart with mistake-log reviews, fortnightly all-India mocks and a dedicated dropper mentor.</p>
+            <div class="course-card__chips"><span class="chip">1 Year</span><span class="chip">Repeat</span><span class="chip chip--green">30 seats</span></div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-calendar-day"></i> Batch starts Jun 2026</span>
+              <span><i class="fa-solid fa-chair"></i> 11 seats left in Centre 3</span>
+            </div>
+            <div class="course-card__foot">
+              <div class="course-card__fee">₹86,000<small>full year · EMI available</small></div>
+              <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="card course-card reveal" data-cat="jee dropper">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-rotate-right"></i></span>
+            <span class="chip chip--outline">Dropper</span>
+          </div>
+          <div class="course-card__body">
+            <h3>JEE Dropper — 1-yr</h3>
+            <p class="course-card__desc">Repeat batch with syllabus compressed into 5 months, then pure test season with rank-pool analysis.</p>
+            <div class="course-card__chips"><span class="chip">1 Year</span><span class="chip">Repeat</span><span class="chip chip--green">30 seats</span></div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-calendar-day"></i> Batch starts Jun 2026</span>
+              <span><i class="fa-solid fa-chair"></i> 8 seats left in Centre 3</span>
+            </div>
+            <div class="course-card__foot">
+              <div class="course-card__fee">₹92,000<small>full year · EMI available</small></div>
+              <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="card course-card reveal" data-cat="foundation">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-seedling"></i></span>
+            <span class="chip chip--outline">Foundation</span>
+          </div>
+          <div class="course-card__body">
+            <h3>Foundation — Class 10</h3>
+            <p class="course-card__desc">Board-synced PCM + NTSE/Olympiad track — 2 hours a day after school hours.</p>
+            <div class="course-card__chips"><span class="chip">1 Year</span><span class="chip">Class 10</span><span class="chip chip--green">35 seats</span></div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-calendar-day"></i> Batch starts Apr 2026</span>
+              <span><i class="fa-solid fa-chair"></i> 17 seats left in Centre 2</span>
+            </div>
+            <div class="course-card__foot">
+              <div class="course-card__fee">₹42,000<small>per year</small></div>
+              <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="card course-card reveal" data-cat="foundation">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-seedling"></i></span>
+            <span class="chip chip--outline">Foundation</span>
+          </div>
+          <div class="course-card__body">
+            <h3>Foundation — Class 9</h3>
+            <p class="course-card__desc">Concept-first Maths &amp; Science with monthly Olympiad-style challenges and a report card for parents.</p>
+            <div class="course-card__chips"><span class="chip">1 Year</span><span class="chip">Class 9</span><span class="chip chip--green">35 seats</span></div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-calendar-day"></i> Batch starts Apr 2026</span>
+              <span><i class="fa-solid fa-chair"></i> 21 seats left in Centre 2</span>
+            </div>
+            <div class="course-card__foot">
+              <div class="course-card__fee">₹36,000<small>per year</small></div>
+              <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="card course-card reveal" data-cat="jee neet">
+          <div class="course-card__top">
+            <span class="course-card__icon"><i class="fa-solid fa-bolt"></i></span>
+            <span class="chip">Both</span>
+          </div>
+          <div class="course-card__body">
+            <h3>Crash Course — 90-day</h3>
+            <p class="course-card__desc">Final-sprint revision for JEE and NEET aspirants in one batch — daily tests, formula marathons and counselling.</p>
+            <div class="course-card__chips"><span class="chip">90 Days</span><span class="chip">JEE + NEET</span><span class="chip chip--green">50 seats</span></div>
+            <div class="course-card__meta">
+              <span><i class="fa-solid fa-calendar-day"></i> Batch starts Jan 2026</span>
+              <span><i class="fa-solid fa-chair"></i> 26 seats left in Centre 1</span>
+            </div>
+            <div class="course-card__foot">
+              <div class="course-card__fee">₹28,000<small>full course</small></div>
+              <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--primary btn--sm">Apply <i class="fa-solid fa-arrow-right"></i></a></label>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="fees-note"><i class="fa-solid fa-circle-info"></i>Fees inclusive of study material &amp; test series · EMI available · scholarship via <strong>EST</strong> (up to 100% waiver, next test 15 Feb 2026).</p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <h2>Not sure which batch fits?</h2>
+      <p>Thirty minutes with a counsellor — bring your last report card and we'll map the right programme, fee plan and hostel option.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--amber"><i class="fa-solid fa-phone-volume"></i> Book Free Counselling</a></label>
+      <p class="cta-band__phones"><i class="fa-solid fa-phone"></i>+91 94140 55667 · admissions@elevateacademy.in</p>
+    </div>
+  </section>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section><section class="sf-page" id="page-gallery">
+<div class="badge-strip">
+    <i class="fa-solid fa-bolt"></i>&nbsp; ADMISSIONS OPEN 2026-27 · Limited seats in JEE &amp; NEET batches ·
+    <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Apply now</a></label>
+  </div>
+
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="page-hero__crumb">Gallery · @elevate.kota</p>
+      <h1>Inside the Campus</h1>
+      <p>Classrooms, felicitation days and the study halls where 1,900+ selections were built — tap any photo to view it large.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: JEE morning batch — Centre 1">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab475e1f27e8.jpg" alt="JEE morning batch in the main classroom at Centre 1" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>JEE morning batch — Centre 1</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Physics batch — Centre 2">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/af5714b85dd7.jpg" alt="Physics batch solving numericals at Centre 2" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Physics batch — Centre 2</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Felicitation 2025">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c7555a395f79.jpg" alt="Felicitation 2025 ceremony with toppers on stage" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Felicitation 2025</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Night study hall">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0646e9d422a4.jpg" alt="Supervised night study hall with silent zones" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Night study hall</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Chemistry lecture — Centre 3">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a40cfb8b79ab.png" alt="Chemistry lecture on the digital smart board at Centre 3" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Chemistry lecture — Centre 3</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Main campus — Mall Road">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/039fd357f9cf.jpg" alt="Elevate Academy main campus building on Vibrant Mall Road" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Main campus — Mall Road</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Doubt counter hour">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fc57c62c9b24.jpeg" alt="Students queueing at the one-on-one doubt counter" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Doubt counter hour</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Sunday test session">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a44378b101ee.jpg" alt="Sunday full-length test session in progress" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Sunday test session</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Library — reading hall">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/545e01af5d7a.jpg" alt="12-hour library reading hall with reference shelves" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Library — reading hall</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+        <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Toppers' felicitation — parents' day">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bbc0166393f7.jpg" alt="Toppers' felicitation with parents on the annual day stage" width="400" height="300" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%23f7f8fc'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%23f7f8fc'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%23f7f8fc'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%23f7f8fc'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%23f7f8fc'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          <figcaption class="gallery-item__cap"><span>Toppers' felicitation — parents' day</span><i class="fa-solid fa-expand"></i></figcaption>
+        </figure>
+      </div>
+      <p class="gallery-handle"><i class="fa-brands fa-instagram"></i>More daily campus moments at <strong>@elevate.kota</strong></p>
+    </div>
+  </section>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <img class="lightbox__img" src="" alt="">
+    <p class="lightbox__cap"></p>
+    <button class="lightbox__close" aria-label="Close image viewer"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox__nav lightbox__prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lightbox__nav lightbox__next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <h2>See it in person first.</h2>
+      <p>Campus walk-throughs run daily 10:00–17:00 — counselling desk, Centre 1, Vibrant Mall Road. No appointment needed.</p>
+      <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--amber"><i class="fa-solid fa-location-dot"></i> Plan Your Campus Visit</a></label>
+      <p class="cta-band__phones"><i class="fa-solid fa-phone"></i>+91 94140 55667 · admissions@elevateacademy.in</p>
+    </div>
+  </section>
+
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</section>
+<footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <span class="brand__mark"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span class="brand__text">
+            <span class="brand__name">Elevate Academy</span>
+            <span class="brand__loc">Kota · Est. 2009</span>
+          </span>
+        </div>
+        <p>JEE, NEET and Foundation coaching on Vibrant Mall Road, Kota. From 40 students in a single hall to 3 centres and 1,900+ selections — where toppers are made, one disciplined batch at a time.</p>
+        </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label></li>
+          <li><label class="sf-lw" for="sfp-about"><a href="#page-about">About Us</a></label></li>
+          <li><label class="sf-lw" for="sfp-courses"><a href="#page-courses">Courses &amp; Fees</a></label></li>
+          <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Campus Gallery</a></label></li>
+          <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact">Admissions 2026-27</a></label></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Vibrant Mall Road, Near Rajiv Gandhi Nagar, Kota 324005</li>
+          <li><i class="fa-solid fa-phone"></i> +91 94140 55667</li>
+          <li><i class="fa-solid fa-envelope"></i> admissions@elevateacademy.in</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li><i class="fa-solid fa-clock"></i> Mon–Sat: 8:00–20:00</li>
+          <li><i class="fa-solid fa-calendar-check"></i> Sunday counselling: 10:00–14:00</li>
+          <li><i class="fa-solid fa-file-signature"></i> Admissions: Session 2026-27</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Elevate Academy. All rights reserved.</p>
+      <p>Made with <i class="fa-solid fa-heart heart"></i> in Kota, Rajasthan</p>
+    </div>
+  </footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+/* ============================================================
+   Elevate Academy · Kota — main.js
+   Mobile nav · header scroll state · reveal stagger · counters ·
+   course filter · gallery lightbox · admission form validation ·
+   back-to-top · footer year
+   ============================================================ */
+(function () {
+  try{document.documentElement.classList.add('js')}catch(e){}
+
+  'use strict';
+
+  /* ---------- Footer year ---------- */
+  document.querySelectorAll('#year').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = document.querySelector('.nav-toggle');
+  var mainNav = document.querySelector('.main-nav');
+  if (navToggle && mainNav) {
+    navToggle.addEventListener('click', function () {
+      var open = mainNav.classList.toggle('is-open');
+      navToggle.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mainNav.classList.remove('is-open');
+        navToggle.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (mainNav.classList.contains('is-open') &&
+          !mainNav.contains(e.target) && !navToggle.contains(e.target)) {
+        mainNav.classList.remove('is-open');
+        navToggle.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ---------- Header shadow on scroll ---------- */
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (backTop) backTop.classList.toggle('is-visible', window.scrollY > 480);
+  }
+
+  /* ---------- Back to top ---------- */
+  var backTop = document.querySelector('.back-top');
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- IntersectionObserver reveal (staggered) ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var siblings = Array.prototype.slice.call(
+          entry.target.parentElement ? entry.target.parentElement.children : []
+        ).filter(function (c) { return c.classList && c.classList.contains('reveal'); });
+        var idx = Math.max(siblings.indexOf(entry.target), 0);
+        entry.target.style.transitionDelay = Math.min(idx, 6) * 90 + 'ms';
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Animated counters (data-count) ---------- */
+  function animateCounter(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    if (isNaN(target)) return;
+    var dur = 1600;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-IN')) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && counters.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        animateCounter(entry.target);
+        cio.unobserve(entry.target);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(animateCounter);
+  }
+
+  /* ---------- Course filter (courses.html) ---------- */
+  var filterBar = document.querySelector('.filter-bar');
+  if (filterBar) {
+    var filterBtns = filterBar.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.courses-grid .course-card');
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var cat = btn.getAttribute('data-filter');
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute('data-cat') || '').split(/\s+/);
+          card.classList.toggle('is-hidden', !(cat === 'all' || cats.indexOf(cat) !== -1));
+        });
+      });
+    });
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  var lightbox = document.querySelector('.lightbox');
+  if (lightbox) {
+    var lbImg = lightbox.querySelector('.lightbox__img');
+    var lbCap = lightbox.querySelector('.lightbox__cap');
+    var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+    var current = 0;
+
+    function show(idx) {
+      current = (idx + items.length) % items.length;
+      var item = items[current];
+      var img = item.querySelector('img');
+      var cap = item.querySelector('.gallery-item__cap');
+      lbImg.src = img.getAttribute('data-full') || img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = cap ? cap.textContent.replace(/\s*$/, '') : img.alt;
+    }
+    function open(idx) {
+      show(idx);
+      lightbox.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    items.forEach(function (item, i) {
+      item.addEventListener('click', function () { open(i); });
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+      });
+    });
+    lightbox.querySelector('.lightbox__close').addEventListener('click', close);
+    lightbox.querySelector('.lightbox__prev').addEventListener('click', function () { show(current - 1); });
+    lightbox.querySelector('.lightbox__next').addEventListener('click', function () { show(current + 1); });
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+  }
+
+  /* ---------- Admission form validation (contact.html) ---------- */
+  var form = document.getElementById('admission-form');
+  if (form) {
+    var success = form.querySelector('.form-success');
+    var fields = {
+      name: { el: form.querySelector('#f-name'), validate: function (v) { return v.trim().length >= 3; },
+              msg: 'Please enter the student\'s full name (min 3 characters).' },
+      phone: { el: form.querySelector('#f-phone'), validate: function (v) { return /^[6-9]\d{9}$/.test(v.trim()); },
+              msg: 'Enter a valid 10-digit Indian mobile number.' },
+      cls: { el: form.querySelector('#f-class'), validate: function (v) { return v !== ''; },
+              msg: 'Please select the current class.' },
+      target: { el: form.querySelector('#f-target'), validate: function (v) { return v !== ''; },
+              msg: 'Please select the target exam.' },
+      city: { el: form.querySelector('#f-city'), validate: function (v) { return v.trim().length >= 2; },
+              msg: 'Please enter your city.' },
+      message: { el: form.querySelector('#f-message'), validate: function () { return true; }, msg: '' }
+    };
+
+    function setError(key, hasError) {
+      var f = fields[key];
+      if (!f.el) return;
+      var wrap = f.el.closest('.field');
+      if (!wrap) return;
+      var msgEl = wrap.querySelector('.error-msg');
+      wrap.classList.toggle('is-invalid', hasError);
+      if (msgEl) msgEl.textContent = hasError ? f.msg : '';
+    }
+
+    Object.keys(fields).forEach(function (key) {
+      var f = fields[key];
+      if (!f.el) return;
+      f.el.addEventListener('input', function () {
+        if (f.el.closest('.field').classList.contains('is-invalid') && f.validate(f.el.value)) setError(key, false);
+      });
+      f.el.addEventListener('change', function () { setError(key, !f.validate(f.el.value)); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstInvalid = null;
+      var order = ['name', 'phone', 'cls', 'target', 'city'];
+      order.forEach(function (key) {
+        var f = fields[key];
+        if (!f.el) return;
+        var bad = !f.validate(f.el.value);
+        setError(key, bad);
+        if (bad && !firstInvalid) firstInvalid = f.el;
+      });
+      if (firstInvalid) {
+        firstInvalid.focus();
+        if (success) success.classList.remove('is-visible');
+        return;
+      }
+      if (success) {
+        success.classList.add('is-visible');
+        success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      form.reset();
+    });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>

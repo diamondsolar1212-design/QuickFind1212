@@ -21,6 +21,8 @@ import { generateCollectionTemplate, isCollectionSkin } from './templates/collec
 import { isStorefrontSkin } from './templates/storefront'
 import { buildEngineSite, isEngineSkin } from './site-engine'
 import { defaultHeroImages, sampleProducts } from './templates/samples'
+import { isPremiumTemplate } from './premium-templates/meta'
+import { renderPremiumTemplate } from './premium-templates/render'
 
 export { MIN_IMAGES, withPreviewEditor, type BusinessData } from './templates/shared'
 
@@ -48,8 +50,14 @@ function parseHours(raw: string): HourEntry[] {
 
 export function generateBusinessWebsite(
   business: BusinessData,
-  opts: { businessId?: string; origin?: string } = {}
+  opts: { businessId?: string; origin?: string; premiumHtml?: string } = {}
 ): string {
+  // Premium templates are single-file sites used verbatim: the untouched
+  // source HTML is passed in (server fs loader or client fetch) and rendered
+  // with the listing's data + editor runtime.
+  if (isPremiumTemplate(business.template) && typeof opts.premiumHtml === 'string' && opts.premiumHtml) {
+    return renderPremiumTemplate(opts.premiumHtml, business, { templateId: business.template })
+  }
   // Nothing renders blank: a business without photos opens on default hero
   // imagery, and one without a catalogue shows a curated sample list.
   const collected = collectImages(business)

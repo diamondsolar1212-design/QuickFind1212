@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity Motors | Multi-Brand Car Showroom &amp; Service in Gurugram — Single-File (All Pages)</title>
+<style>
+/* ===== inlined from assets/css/style.css ===== */
+/* ============ Velocity Motors — Graphite + Racing Red Design System ============ */
+:root {
+  --bg: #17181c;
+  --panel: #1e2025;
+  --light-bg: #f2f3f5;
+  --red: #e11d48;
+  --red-dark: #be123c;
+  --silver: #e9eaee;
+  --muted: #8b909a;
+  --chrome-a: #cbd5e1;
+  --chrome-b: #64748b;
+  --line: rgba(203, 213, 225, 0.14);
+  --grad-chrome: linear-gradient(90deg, #cbd5e1, #64748b);
+  --radius: 14px;
+  --header-h: 72px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+section[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--silver);
+  line-height: 1.65;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .kicker, .logo-text, .nav-links, .btn, .pill, .stat-num, .price, .badge, .spec-key, .spec-val, .footer-brand {
+  font-family: 'Chakra Petch', 'Inter', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+img { max-width: 100%; display: block; object-fit: cover; }
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; }
+
+.container { width: min(1200px, 92%); margin-inline: auto; }
+
+/* ---------- Kickers & headings ---------- */
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--red); font-size: 0.8rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.22em; margin-bottom: 14px;
+}
+.kicker::before { content: ''; width: 34px; height: 2px; background: var(--red); }
+
+.section-title { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); color: #fff; font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
+.section-sub { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+
+.section { padding: clamp(56px, 8vw, 96px) 0; position: relative; }
+.section--light { background: var(--light-bg); color: #26282d; }
+.section--light .section-title { color: #14161a; }
+.section--light .section-sub { color: #5a5f68; }
+.section--panel { background: var(--panel); }
+
+/* speed-lines accent */
+.speedlines { position: absolute; top: 0; right: 0; width: 220px; height: 100%; opacity: 0.5; pointer-events: none; }
+.speedlines span { position: absolute; right: -40px; height: 1px; width: 160px; background: var(--grad-chrome); transform: skewX(-30deg); }
+.speedlines span:nth-child(1) { top: 18%; width: 200px; }
+.speedlines span:nth-child(2) { top: 42%; width: 120px; }
+.speedlines span:nth-child(3) { top: 66%; width: 170px; }
+.speedlines span:nth-child(4) { top: 86%; width: 90px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 26px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+  border: 1px solid transparent; transition: all 0.25s ease; text-align: center;
+}
+.btn--red { background: var(--red); color: #fff; }
+.btn--red:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35); }
+.btn--ghost { background: transparent; color: var(--silver); border-color: rgba(233, 234, 238, 0.25); }
+.btn--ghost:hover { border-color: var(--red); color: #fff; transform: translateY(-2px); }
+.btn--dark { background: #26282d; color: #fff; }
+.btn--dark:hover { background: #000; transform: translateY(-2px); }
+.btn .fa-arrow-right { transition: transform 0.25s ease; font-size: 0.85em; }
+.btn:hover .fa-arrow-right { transform: translateX(4px); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(23, 24, 28, 0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.3s ease;
+}
+.site-header.scrolled { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--header-h); }
+
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo-mark { width: 40px; height: 40px; background: var(--red); border-radius: 8px; display: grid; place-items: center; color: #fff; font-size: 1.1rem; }
+.logo-text { color: #fff; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.08em; }
+.logo-text span { color: var(--red); }
+
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links a {
+  position: relative; padding: 10px 14px; color: var(--silver);
+  font-weight: 500; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.08em;
+  border-radius: 6px; transition: color 0.2s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px;
+  height: 2px; background: transparent; transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease, background 0.25s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { background: rgba(225, 29, 72, 0.5); transform: scaleX(1); }
+.nav-links a.active { color: #fff; }
+.nav-links a.active::after { background: var(--red); transform: scaleX(1); }
+
+.header-cta { flex-shrink: 0; }
+.header-cta .btn { padding: 11px 20px; font-size: 0.88rem; }
+
+.nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.4rem; padding: 8px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: min(92vh, 860px); display: flex; align-items: center;
+  background: linear-gradient(rgba(23, 24, 28, 0.72), rgba(23, 24, 28, 0.88)), url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1b73673f8fd5.jpeg') center/cover no-repeat;
+  overflow: hidden;
+}
+.hero-inner { padding: clamp(80px, 12vw, 140px) 0 clamp(60px, 8vw, 100px); position: relative; z-index: 2; max-width: 720px; }
+.hero h1 { font-size: clamp(2.2rem, 1.2rem + 5vw, 4.4rem); color: #fff; line-height: 1.08; font-weight: 700; margin-bottom: 18px; }
+.hero h1 .accent { color: var(--red); }
+.hero .lead { color: #c9ccd3; font-size: clamp(1rem, 0.95rem + 0.4vw, 1.2rem); max-width: 560px; margin-bottom: 30px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(30, 32, 37, 0.85); border: 1px solid var(--line);
+  padding: 9px 16px; border-radius: 999px; font-size: 0.82rem; color: var(--silver);
+  backdrop-filter: blur(6px);
+}
+.chip .fa-solid, .chip .fa-regular { color: var(--red); }
+.chip .fa-star { color: #fbbf24; }
+
+.hero-speed span { position: absolute; left: -140px; height: 1.5px; width: 240px; background: linear-gradient(90deg, transparent, var(--red), transparent); animation: dash 3.2s linear infinite; opacity: 0.7; }
+.hero-speed span:nth-child(1) { top: 20%; animation-delay: 0s; }
+.hero-speed span:nth-child(2) { top: 45%; animation-delay: 1.1s; }
+.hero-speed span:nth-child(3) { top: 70%; animation-delay: 2.2s; }
+@keyframes dash { 0% { transform: translateX(0) skewX(-30deg); } 100% { transform: translateX(110vw) skewX(-30deg); } }
+
+/* ---------- Counters / stats ---------- */
+.stats-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.stat { background: var(--panel); padding: 34px 22px; text-align: center; position: relative; }
+.stat::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--red); }
+.stat-num { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); color: #fff; font-weight: 700; }
+.stat-num .suffix { color: var(--red); }
+.stat-label { color: var(--muted); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.12em; margin-top: 6px; }
+
+/* ---------- Car cards ---------- */
+.grid-cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px; }
+
+.car-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; position: relative; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+}
+.car-card::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 0; height: 0;
+  border-style: solid; border-width: 0 34px 34px 0;
+  border-color: transparent var(--red) transparent transparent;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.car-card:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); border-color: rgba(225, 29, 72, 0.45); }
+.car-card:hover::after { opacity: 1; }
+
+.car-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.car-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.car-card:hover .car-media img { transform: scale(1.06); }
+.car-media .badge {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 5px 12px; border-radius: 6px;
+}
+.badge--new { background: #0ea5e9; }
+.badge--ev { background: #16a34a; }
+.badge--cert { background: #f59e0b; color: #1a1a1a; }
+.badge--outline { background: rgba(23, 24, 28, 0.75); border: 1px solid var(--line); color: var(--silver); backdrop-filter: blur(4px); }
+
+.car-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.car-name { color: #fff; font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+.spec-list { border-top: 1px solid var(--line); }
+.spec-row {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 8px 0; border-bottom: 1px dashed var(--line);
+  font-size: 0.85rem;
+}
+.spec-key { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; font-weight: 600; }
+.spec-val { color: var(--silver); font-weight: 500; }
+
+.car-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.price { color: var(--red); font-weight: 700; font-size: 1.3rem; }
+.price-note { color: var(--muted); font-size: 0.8rem; }
+.price-note strong { color: var(--silver); }
+
+.car-actions { display: flex; gap: 10px; margin-top: 4px; }
+.car-actions .btn { flex: 1; padding: 11px 14px; font-size: 0.85rem; }
+
+/* ---------- Services strip ---------- */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.service-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 30px 26px; transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.service-card:hover { border-color: rgba(225, 29, 72, 0.4); transform: translateY(-4px); }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--grad-chrome); }
+.service-icon { width: 52px; height: 52px; border-radius: 10px; background: rgba(225, 29, 72, 0.12); color: var(--red); display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 16px; }
+.service-card h3 { color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+.service-card p { color: var(--muted); font-size: 0.9rem; }
+
+/* light-section service cards */
+.section--light .service-card { background: #fff; border-color: #e2e4e9; }
+.section--light .service-card h3 { color: #14161a; }
+.section--light .service-card p { color: #5a5f68; }
+.section--light .service-card:hover { border-color: var(--red); }
+
+/* ---------- CPO banner ---------- */
+.cpo-banner {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(100deg, rgba(225, 29, 72, 0.92), rgba(190, 18, 60, 0.85)), url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/643e0a11a2f8.jpg') center/cover;
+  padding: clamp(36px, 6vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 28px; justify-content: space-between;
+}
+.cpo-banner h3 { color: #fff; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem); margin-bottom: 10px; }
+.cpo-banner p { color: rgba(255, 255, 255, 0.92); max-width: 560px; }
+.cpo-banner .btn--light { background: #fff; color: var(--red-dark); }
+.cpo-banner .btn--light:hover { background: var(--silver); transform: translateY(-2px); }
+.cpo-checklist { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.cpo-checklist span { display: inline-flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.16); padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; color: #fff; }
+
+/* ---------- Testimonials ---------- */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.testi {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 26px; position: relative;
+}
+.testi::before { content: '\201C'; position: absolute; top: 8px; right: 22px; font-family: 'Chakra Petch'; font-size: 4rem; color: rgba(225, 29, 72, 0.35); line-height: 1; }
+.testi-stars { color: #fbbf24; margin-bottom: 12px; font-size: 0.9rem; }
+.testi p { color: #c9ccd3; font-size: 0.93rem; }
+.testi-who { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--grad-chrome); color: #14161a; display: grid; place-items: center; font-weight: 700; font-family: 'Chakra Petch'; }
+.testi-name { color: #fff; font-size: 0.92rem; font-weight: 600; }
+.testi-meta { color: var(--muted); font-size: 0.8rem; }
+
+/* ---------- CTA band ---------- */
+.cta-band {
+  background: linear-gradient(110deg, var(--red), var(--red-dark));
+  border-radius: var(--radius); padding: clamp(34px, 5vw, 56px);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+}
+.cta-band h3 { color: #fff; font-size: clamp(1.3rem, 1.05rem + 1.2vw, 1.9rem); margin-bottom: 8px; }
+.cta-band p { color: rgba(255, 255, 255, 0.92); max-width: 560px; }
+.cta-band .btn--light { background: #fff; color: var(--red-dark); }
+.cta-band .btn--light:hover { background: var(--silver); }
+
+/* ---------- Page hero (inner pages) ---------- */
+.page-hero {
+  position: relative; padding: clamp(70px, 10vw, 130px) 0 clamp(46px, 6vw, 70px);
+  background: linear-gradient(rgba(23, 24, 28, 0.75), rgba(23, 24, 28, 0.92)), url('https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3e25febbd2cb.jpg') center 30%/cover no-repeat;
+  border-bottom: 1px solid var(--line);
+}
+.page-hero h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); color: #fff; line-height: 1.1; margin-bottom: 14px; }
+.page-hero .lead { color: #c9ccd3; max-width: 620px; }
+.breadcrumb { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.14em; font-family: 'Chakra Petch'; }
+.breadcrumb a:hover { color: var(--red); }
+.breadcrumb .sep { color: var(--red); }
+
+/* ---------- Filter pills ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+.pill {
+  background: var(--panel); color: var(--silver); border: 1px solid var(--line);
+  padding: 9px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em; transition: all 0.25s ease;
+}
+.pill:hover { border-color: rgba(225, 29, 72, 0.5); color: #fff; }
+.pill.active { background: var(--red); border-color: var(--red); color: #fff; }
+.pill .count { color: var(--muted); font-size: 0.75rem; margin-left: 4px; }
+.pill.active .count { color: rgba(255, 255, 255, 0.8); }
+
+/* ---------- Gallery ---------- */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.g-item {
+  position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+  cursor: zoom-in; background: var(--panel); aspect-ratio: 4 / 3;
+}
+.g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease, opacity 0.45s; }
+.g-item:hover img { transform: scale(1.07); opacity: 0.75; }
+.g-cap {
+  position: absolute; inset: auto 0 0 0; padding: 14px 16px 12px;
+  background: linear-gradient(transparent, rgba(23, 24, 28, 0.92));
+  color: var(--silver); font-size: 0.85rem; display: flex; align-items: center; gap: 10px;
+}
+.g-cap .fa { color: var(--red); }
+.g-cap .tag { margin-left: auto; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000; background: rgba(10, 11, 13, 0.94);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox figure { max-width: min(920px, 94vw); text-align: center; }
+.lightbox img { max-height: 78vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: 10px; border: 1px solid var(--line); }
+.lightbox figcaption { color: var(--silver); margin-top: 14px; font-size: 0.95rem; }
+.lb-close, .lb-prev, .lb-next {
+  position: absolute; background: rgba(30, 32, 37, 0.9); border: 1px solid var(--line);
+  color: #fff; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.1rem; transition: all 0.2s;
+}
+.lb-close:hover, .lb-prev:hover, .lb-next:hover { background: var(--red); border-color: var(--red); }
+.lb-close { top: 22px; right: 22px; }
+.lb-prev { left: 18px; }
+.lb-next { right: 18px; }
+
+/* ---------- Contact / form ---------- */
+.contact-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: start; }
+.form-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 38px); }
+.form-card h2 { color: #fff; font-size: 1.4rem; margin-bottom: 6px; }
+.form-card .form-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field--full { grid-column: 1 / -1; }
+.field label { color: var(--silver); font-size: 0.85rem; font-weight: 600; }
+.field label .req { color: var(--red); }
+.field label .hint { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+.field input, .field select, .field textarea {
+  background: var(--bg); border: 1px solid var(--line); color: var(--silver);
+  padding: 13px 15px; border-radius: 8px; font: inherit; font-size: 0.92rem; width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.field.error input, .field.error select, .field.error textarea { border-color: var(--red); }
+.field .err-msg { color: var(--red); font-size: 0.78rem; display: none; }
+.field.error .err-msg { display: block; }
+.checkbox-row { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: var(--silver); }
+.checkbox-row input { width: 18px; height: 18px; accent-color: var(--red); margin-top: 3px; flex-shrink: 0; }
+
+.form-success {
+  display: none; align-items: flex-start; gap: 12px;
+  background: rgba(22, 163, 106, 0.12); border: 1px solid rgba(22, 163, 106, 0.45);
+  color: #4ade80; padding: 16px 18px; border-radius: 8px; margin-top: 20px; font-size: 0.92rem;
+}
+.form-success.show { display: flex; animation: pop 0.3s ease; }
+@keyframes pop { 0% { transform: scale(0.96); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* ---------- Contact side cards ---------- */
+.side-stack { display: flex; flex-direction: column; gap: 20px; }
+.info-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.info-card h3 { color: #fff; font-size: 1.05rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.info-card h3 .fa { color: var(--red); }
+.info-list li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 0.9rem; color: var(--silver); align-items: flex-start; }
+.info-list li:last-child { border-bottom: none; }
+.info-list .fa { color: var(--red); width: 18px; margin-top: 4px; flex-shrink: 0; }
+.info-list a:hover { color: var(--red); }
+.info-list strong { color: #fff; }
+
+.note-strip {
+  display: flex; gap: 12px; align-items: flex-start; font-size: 0.86rem; color: var(--silver);
+  background: rgba(225, 29, 72, 0.08); border: 1px solid rgba(225, 29, 72, 0.3);
+  padding: 14px 16px; border-radius: 10px;
+}
+.note-strip .fa { color: var(--red); margin-top: 3px; }
+
+.map-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); position: relative; }
+.map-frame iframe { width: 100%; height: 300px; border: 0; display: block; filter: grayscale(0.4) invert(0.9) contrast(0.9); }
+
+/* ---------- About page ---------- */
+.about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+.about-img { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; }
+.about-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-text h2 { margin-bottom: 14px; }
+.about-text p { color: #b7bac2; margin-bottom: 14px; font-size: 0.96rem; }
+.about-text p strong { color: #fff; }
+
+.lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.lead-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; text-align: center; transition: all 0.3s; }
+.lead-card:hover { border-color: rgba(225, 29, 72, 0.4); transform: translateY(-4px); }
+.lead-photo { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; margin: 0 auto 16px; border: 2px solid var(--grad-chrome); }
+.lead-photo img { width: 100%; height: 100%; object-fit: cover; }
+.lead-card h3 { color: #fff; font-size: 1.05rem; }
+.lead-role { color: var(--red); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; margin: 4px 0 10px; font-family: 'Chakra Petch'; }
+.lead-card p { color: var(--muted); font-size: 0.87rem; }
+
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+.why-card { background: #fff; border: 1px solid #e2e4e9; border-radius: var(--radius); padding: 26px; transition: all 0.3s; }
+.why-card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20, 22, 26, 0.08); }
+.why-num { font-family: 'Chakra Petch'; color: var(--red); font-weight: 700; font-size: 1.6rem; opacity: 0.85; }
+.why-card h3 { color: #14161a; font-size: 1.02rem; margin: 10px 0 8px; }
+.why-card p { color: #5a5f68; font-size: 0.88rem; }
+
+.workshop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+.workshop-media { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; }
+.workshop-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.workshop-media:hover img { transform: scale(1.05); }
+.check-list { display: grid; gap: 12px; margin-top: 8px; }
+.check-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--silver); font-size: 0.92rem; }
+.check-list .fa-circle-check { color: var(--red); margin-top: 4px; }
+
+.gallery-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.strip-item { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; position: relative; }
+.strip-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s; }
+.strip-item:hover img { transform: scale(1.06); }
+.strip-item .g-cap { font-size: 0.8rem; padding: 12px 14px 10px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #131417; border-top: 1px solid var(--line); padding: clamp(48px, 6vw, 72px) 0 0; margin-top: 0; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 34px; padding-bottom: 44px; }
+.footer-brand { color: #fff; font-weight: 700; letter-spacing: 0.08em; font-size: 1rem; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 10px; }
+.footer-brand .logo-mark { width: 34px; height: 34px; font-size: 0.9rem; }
+.footer-about p { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a {
+  width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--panel); color: var(--silver); border: 1px solid var(--line); transition: all 0.25s;
+}
+.footer-social a:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-2px); }
+.footer-col h4 { color: #fff; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 18px; }
+.footer-col ul { display: grid; gap: 10px; }
+.footer-col a, .footer-col li { color: var(--muted); font-size: 0.88rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--red); }
+.footer-contact li { display: flex; gap: 10px; align-items: flex-start; }
+.footer-contact .fa { color: var(--red); width: 16px; margin-top: 5px; flex-shrink: 0; }
+.footer-bottom { border-top: 1px solid var(--line); padding: 20px 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 0.82rem; }
+.footer-bottom .fa-heart { color: var(--red); }
+
+/* ---------- Back to top ---------- */
+.back-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 1500;
+  width: 46px; height: 46px; border-radius: 10px; border: none;
+  background: var(--red); color: #fff; display: grid; place-items: center;
+  opacity: 0; visibility: hidden; transform: translateY(14px); transition: all 0.3s ease;
+  box-shadow: 0 10px 26px rgba(225, 29, 72, 0.4);
+}
+.back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-top:hover { background: var(--red-dark); }
+
+/* ---------- Reveal animations ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal[data-delay="1"] { transition-delay: 0.1s; }
+.reveal[data-delay="2"] { transition-delay: 0.2s; }
+.reveal[data-delay="3"] { transition-delay: 0.3s; }
+.reveal[data-delay="4"] { transition-delay: 0.4s; }
+.reveal[data-delay="5"] { transition-delay: 0.5s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  .hero-speed span { animation: none; display: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .contact-split { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: fixed; top: var(--header-h); left: 0; right: 0;
+    background: rgba(23, 24, 28, 0.98); backdrop-filter: blur(14px);
+    flex-direction: column; align-items: stretch; gap: 0; padding: 12px 16px 22px;
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-130%); transition: transform 0.35s ease; z-index: 999;
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto;
+  }
+  .nav-links.open { transform: translateY(0); }
+  .nav-links a { padding: 14px 12px; border-bottom: 1px solid rgba(203, 213, 225, 0.08); }
+  .nav-links a::after { display: none; }
+  .nav-links a.active { color: var(--red); }
+  .header-cta { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .speedlines { display: none; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 26px; }
+  .stats-band { grid-template-columns: 1fr 1fr; }
+  .car-actions { flex-direction: column; }
+  .cta-band { flex-direction: column; align-items: flex-start; }
+  .g-item { aspect-ratio: 16 / 10; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; }
+}
+@media (max-width: 420px) {
+  .stats-band { grid-template-columns: 1fr; }
+  .hero-chips { gap: 8px; }
+  .chip { font-size: 0.75rem; padding: 7px 12px; }
+}
+
+/* ==== responsive guard (added by QA) ==== */
+/* grid/flex children must not force page overflow */
+.contact-wrap > *, .stats-grid > *, .grid-3 > *, .grid-4 > *, .gallery-strip > *,
+.form-grid > *, .hero__inner > *, .split > *, .footer-grid > *, .hl-band__inner > * { min-width: 0; }
+main, .section, .container { overflow-x: clip; }
+img, video, iframe, table { max-width: 100%; }
+.field input, .field select, .field textarea { max-width: 100%; width: 100%; }
+/* fixed offscreen navs must not generate scroll width */
+.main-nav, .nav-backdrop, .lightbox, .back-top { overflow: initial; }
+body { overflow-x: clip; }
+html { overflow-x: clip; }
+
+/* ==== no-JS guard (added by QA) ==== */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.js .reveal{opacity:0!important;transform:translateY(26px)!important;transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible,.js .reveal.is-visible{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+
+/* ---- single-file v4 switching: radio+label (no JS needed) ---- */
+.sf-r { position: absolute !important; left: -9999px !important; top: 0 !important;
+  width: 1px !important; height: 1px !important; opacity: 0 !important; margin: 0 !important; }
+.sf-page { display: none !important; }
+#sfp-home:checked ~ #page-home,
+#sfp-about:checked ~ #page-about,
+#sfp-contact:checked ~ #page-contact,
+#sfp-gallery:checked ~ #page-gallery,
+#sfp-showroom:checked ~ #page-showroom { display: block !important; }
+/* direct-URL #hash (real browsers) */
+.sf-page:target { display: block !important; }
+#sf-body:has(.sf-page:target) #page-home:not(:target),
+#sf-body:has(.sf-page:target) #page-about:not(:target),
+#sf-body:has(.sf-page:target) #page-contact:not(:target),
+#sf-body:has(.sf-page:target) #page-gallery:not(:target),
+#sf-body:has(.sf-page:target) #page-showroom:not(:target) { display: none !important; }
+.sf-lw { cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sf-lw > a { pointer-events: none; }
+.sf-nav-note { background: #f59e0b; color: #1f2937; font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483000; box-shadow: 0 -2px 8px rgba(0,0,0,.18); }
+.sf-vbadge { position: fixed; right: 6px; bottom: 6px; z-index: 2147483000;
+  font: 9px/1 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 3px 5px; border-radius: 4px;
+  background: rgba(17, 24, 39, .55); color: #fff; opacity: .55; pointer-events: none; letter-spacing: .4px; }
+
+</style>
+<style id="sf-edit-css">
+/* ---- edit kit v5 ---- */
+.sf-edit-btn{position:fixed;left:8px;bottom:8px;z-index:2147483000;font:12px/1 -apple-system,'Segoe UI',Arial,sans-serif;padding:9px 13px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sf-edit-btn:hover{background:#1e40af}
+.sf-editbar{position:fixed;bottom:0;left:0;right:0;z-index:2147483001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#111827;color:#f9fafb;font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.35)}
+html.sf-editing body{padding-bottom:120px}
+html.sf-editing .sf-edit-btn{display:none}
+.sf-editbar[hidden],.sf-imgpop[hidden]{display:none!important}
+.sf-editbar button{font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#f9fafb;cursor:pointer;white-space:nowrap}
+.sf-editbar button:hover{background:#4b5563}
+.sf-editbar .sf-eb-main{background:#059669}.sf-editbar .sf-eb-main:hover{background:#047857}
+.sf-editbar .sf-eb-hint{opacity:.75;margin-right:2px}
+.sf-editbar .sf-eb-page{background:#1f2937;border-radius:6px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.sf-editbar .sf-eb-page button{background:transparent;padding:4px 7px}
+.sf-editbar .sf-eb-cl{display:inline-flex;align-items:center;gap:4px;background:#1f2937;border-radius:6px;padding:3px 7px}
+.sf-editbar .sf-eb-cl input{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer}
+html.sf-editing [contenteditable="true"]{min-height:1em;cursor:text}
+html.sf-editing [contenteditable="true"]:hover{outline:1px dashed rgba(59,130,246,.75);outline-offset:2px;background:rgba(59,130,246,.08)}
+html.sf-editing [contenteditable="true"]:focus{outline:2px solid rgba(59,130,246,.9);outline-offset:2px;background:rgba(59,130,246,.06)}
+html.sf-editing img{cursor:pointer}
+html.sf-editing img:hover{outline:2px dashed rgba(16,185,129,.85)}
+.sf-imgpop{position:fixed;z-index:2147483002;width:240px;background:#fff;color:#111827;border-radius:10px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;gap:7px}
+.sf-imgpop .sf-ip-t{font-weight:700}
+.sf-imgpop input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font:12px -apple-system,'Segoe UI',Arial,sans-serif}
+.sf-imgpop .sf-ip-row{display:flex;gap:6px}
+.sf-imgpop button{flex:1;font:12px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;padding:7px 8px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer}
+.sf-imgpop button.sf-ip-up{background:#111827}
+.sf-imgpop button.sf-ip-x{flex:0 0 auto;background:#e5e7eb;color:#111827}
+</style>
+</head>
+<body id="sf-body">
+<input type="radio" name="sfp" id="sfp-home" class="sf-r" checked>
+<input type="radio" name="sfp" id="sfp-about" class="sf-r">
+<input type="radio" name="sfp" id="sfp-contact" class="sf-r">
+<input type="radio" name="sfp" id="sfp-gallery" class="sf-r">
+<input type="radio" name="sfp" id="sfp-showroom" class="sf-r">
+<noscript><nav class="sf-nav-note">Pages: <label class="sf-lw" for="sfp-home">Index</label> · <label class="sf-lw" for="sfp-about">About</label> · <label class="sf-lw" for="sfp-contact">Contact</label> · <label class="sf-lw" for="sfp-gallery">Gallery</label> · <label class="sf-lw" for="sfp-showroom">Showroom</label></nav></noscript>
+<header class="site-header">
+    <div class="container header-inner">
+      <label class="sf-lw" for="sfp-home"><a href="#page-home" class="logo" aria-label="Velocity Motors home">
+        <span class="logo-mark"><i class="fa-solid fa-car-side"></i></span>
+        <span class="logo-text">VELOCITY <span>MOTORS</span></span>
+      </a></label>
+      <nav class="nav-links" aria-label="Main navigation">
+        <label class="sf-lw" for="sfp-home"><a href="#page-home" class="active">Home</a></label>
+        <label class="sf-lw" for="sfp-about"><a href="#page-about">About</a></label>
+        <label class="sf-lw" for="sfp-showroom"><a href="#page-showroom">Showroom</a></label>
+        <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label>
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label>
+      </nav>
+      <div class="header-cta">
+        <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red"><i class="fa-solid fa-key"></i> Book Test Drive</a></label>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+<script id="sf-v4-js">
+/* enhancement layer — JS off ho to radio+CSS waise hi pages switch karta hai */
+(function () {
+  function apply(id) {
+    var r = document.getElementById('sfp-' + id.replace(/^page-/, ''));
+    if (r) r.checked = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var links = document.querySelectorAll('.sf-lw > a[href^="#page-"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === '#' + id) links[i].classList.add('active');
+      else links[i].classList.remove('active');
+    }
+  }
+  /* label click → anchor pe synthetic click (site ke mobile-menu-close
+     handlers waise hi chalenge; synthetic click navigate nahi karta).
+     isTrusted guard: warna apna hi synthetic click phir capture hoga → infinite recursion */
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var lbl = e.target && e.target.closest ? e.target.closest('label.sf-lw') : null;
+    if (!lbl) return;
+    var a = lbl.querySelector('a[href^="#page-"]');
+    if (a) { try { a.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true })); } catch (err) {} }
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('sf-r')) return;
+    var id = e.target.id.replace(/^sfp-/, 'page-');
+    apply(id);
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (err) {} }
+  });
+  function fromHash() { apply((location.hash || '#page-home').slice(1)); }
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) fromHash();
+})();
+</script>
+<section class="sf-page" id="page-home">
+<!-- ================= HEADER ================= -->
+  
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-speed" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container">
+        <div class="hero-inner">
+          <p class="kicker">GURUGRAM · EST. 2013</p>
+          <h1>Drive Home Your <span class="accent">Dream</span></h1>
+          <p class="lead">Multi-brand car showroom on Golf Course Road — 30+ cars on display across 12 brands, with certified service, genuine spares and finance under one roof.</p>
+          <div class="hero-ctas">
+            <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red"><i class="fa-solid fa-key"></i> Book Test Drive</a></label>
+            <label class="sf-lw" for="sfp-showroom"><a href="#page-showroom" class="btn btn--ghost"><i class="fa-solid fa-warehouse"></i> Browse Showroom</a></label>
+          </div>
+          <div class="hero-chips">
+            <span class="chip"><i class="fa-solid fa-car"></i> 30+ Cars on Display</span>
+            <span class="chip"><i class="fa-solid fa-layer-group"></i> 12 Brands</span>
+            <span class="chip"><i class="fa-solid fa-star"></i> 4.9★ 2,300+ Reviews</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="section" id="stats">
+      <div class="container">
+        <div class="stats-band reveal">
+          <div class="stat"><div class="stat-num"><span data-count="13">13</span><span class="suffix">+</span></div><div class="stat-label">Years on Golf Course Road</div></div>
+          <div class="stat"><div class="stat-num"><span data-count="4800">4,800</span><span class="suffix">+</span></div><div class="stat-label">Cars Delivered</div></div>
+          <div class="stat"><div class="stat-num"><span data-count="25000">25,000</span><span class="suffix">+</span></div><div class="stat-label">Services Done</div></div>
+          <div class="stat"><div class="stat-num"><span data-count="98">98</span><span class="suffix">%</span></div><div class="stat-label">On-time Delivery</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOT DEALS ================= -->
+    <section class="section section--panel" id="hot-deals">
+      <div class="speedlines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="container">
+        <p class="kicker">Fresh Stock · Updated Weekly</p>
+        <h2 class="section-title">This Week's Hot Deals</h2>
+        <p class="section-sub">On-road prices for Gurugram with festive offers applied. Every car is driveway-ready — insurance, RTO and accessories can be bundled into a single EMI.</p>
+        <div class="grid-cars">
+
+          <article class="car-card reveal" data-category="hatchbacks">
+            <div class="car-media">
+              <span class="badge"><i class="fa-solid fa-fire"></i> Hot Deal</span>
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5aa1569a558e.png" alt="Maruti Swift VXI hatchback in showroom lighting" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Maruti Swift VXI</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.2L Petrol</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">89 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">24.8 kmpl</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹6.49L</span>
+                <span class="price-note">EMI <strong>₹12,499</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="hatchbacks">
+            <div class="car-media">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d9c0e6e317b0.jpg" alt="Hyundai i20 Asta premium hatchback front view" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Hyundai i20 Asta</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.2L Petrol</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">82 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">19.6 kmpl</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹8.15L</span>
+                <span class="price-note">EMI <strong>₹15,600</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="suvs">
+            <div class="car-media">
+              <span class="badge badge--new"><i class="fa-solid fa-bolt"></i> New</span>
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/57e34fe4c3e5.jpg" alt="Tata Nexon XZ compact SUV on display" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Tata Nexon XZ</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.2L Turbo Petrol</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">118 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">17.4 kmpl</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹10.24L</span>
+                <span class="price-note">EMI <strong>₹19,400</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="sedans">
+            <div class="car-media">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2d708b7f5056.jpg" alt="Honda City ZX sedan in graphite showroom" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Honda City ZX</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.5L i-VTEC</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">121 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">18.4 kmpl</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹14.89L</span>
+                <span class="price-note">EMI <strong>₹27,900</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="suvs">
+            <div class="car-media">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d91386f206e5.jpg" alt="Mahindra XUV700 AX7 SUV in dark showroom" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Mahindra XUV700 AX7</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">2.0L Turbo Petrol</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">197 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">13.2 kmpl</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹24.95L</span>
+                <span class="price-note">EMI <strong>₹46,200</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="electric">
+            <div class="car-media">
+              <span class="badge badge--ev"><i class="fa-solid fa-charging-station"></i> Electric</span>
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ae39346d498c.jpg" alt="Tata Punch EV electric car on charge point display" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Tata Punch EV</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">Electric · 26 kWh</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">60 kW Motor</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">315 km Range</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹10.99L</span>
+                <span class="price-note">EMI <strong>₹20,500</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <p style="margin-top:22px;color:var(--muted);font-size:.85rem;"><i class="fa-solid fa-circle-info" style="color:var(--red);"></i> On-road prices Gurugram · ex-showroom + RTO + insurance · EMI indicative for 7-yr tenure @ 8.5% with 10% down payment.</p>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section section--light" id="services">
+      <div class="container">
+        <p class="kicker">Sales · Service · Spares</p>
+        <h2 class="section-title">Everything Your Car Needs, Under One Roof</h2>
+        <p class="section-sub">From the first test drive to the fifth service — one team handles it all at Golf Course Road.</p>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-car-side"></i></div>
+            <h3>Car Sales</h3>
+            <p>New cars from 12 brands plus certified pre-owned stock — exchange your old car and drive out the same day.</p>
+          </div>
+          <div class="service-card reveal" data-delay="1">
+            <div class="service-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+            <h3>Finance &amp; Insurance</h3>
+            <p>Loan approval in 24 hrs with EMI plans starting at 8.5%* and instant insurance renewal at the counter.</p>
+          </div>
+          <div class="service-card reveal" data-delay="2">
+            <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
+            <h3>Genuine Spare Parts</h3>
+            <p>Only OEM parts with a printed bill — from brake pads to infotainment units, fitted the same day.</p>
+          </div>
+          <div class="service-card reveal" data-delay="3">
+            <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3>Service &amp; Detailing</h3>
+            <p>12-bay workshop with free pickup-drop anywhere in Gurugram and denting, AC and detailing under one roof.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFIED PRE-OWNED ================= -->
+    <section class="section" id="certified">
+      <div class="container">
+        <div class="cpo-banner reveal">
+          <div>
+            <h3>Certified Pre-Owned, Zero Worries</h3>
+            <p>Every used car on our floor passes the same checks a new one does — and comes with a warranty a new one doesn't.</p>
+            <div class="cpo-checklist">
+              <span><i class="fa-solid fa-list-check"></i> 160-point check</span>
+              <span><i class="fa-solid fa-shield-halved"></i> 1-yr warranty</span>
+              <span><i class="fa-solid fa-right-left"></i> Exchange your old car at best price</span>
+            </div>
+          </div>
+          <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--light">Book a Certified Car <i class="fa-solid fa-arrow-right"></i></a></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section section--panel" id="testimonials">
+      <div class="container">
+        <p class="kicker">4.9★ · 2,300+ Reviews</p>
+        <h2 class="section-title">What Owners Say</h2>
+        <p class="section-sub">Gurugram families who bought, serviced or exchanged with Velocity Motors.</p>
+        <div class="testi-grid">
+          <div class="testi reveal">
+            <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>Booked a test drive at 11 am and drove the XUV700 home the same week. No hidden charges — the on-road price they quoted on day one was the cheque I wrote on day five.</p>
+            <div class="testi-who">
+              <div class="testi-avatar">AV</div>
+              <div><div class="testi-name">Arjun Verma</div><div class="testi-meta">XUV700 AX7 · Sector 45</div></div>
+            </div>
+          </div>
+          <div class="testi reveal" data-delay="1">
+            <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>The free pickup-drop for servicing is a working parent's dream. Car was collected from my office, serviced, and back in my basement by 6 pm with an OEM-parts bill.</p>
+            <div class="testi-who">
+              <div class="testi-avatar">SK</div>
+              <div><div class="testi-name">Sneha Kapoor</div><div class="testi-meta">Swift · Service customer</div></div>
+            </div>
+          </div>
+          <div class="testi reveal" data-delay="2">
+            <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p>Exchanged my old i10 against a certified pre-owned City. Valuation was done in half an hour, transfer paperwork handled entirely by their RTO desk. Fair price, zero haggling.</p>
+            <div class="testi-who">
+              <div class="testi-avatar">RS</div>
+              <div><div class="testi-name">Rakesh Sharma</div><div class="testi-meta">Certified pre-owned buyer</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA BAND ================= -->
+    <section class="section" id="cta">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h3><i class="fa-solid fa-umbrella"></i> Monsoon Service Camp</h3>
+            <p>20% off labour till 31 Dec 2026 — wiper, brake and electrical check-up included with every paid service.</p>
+          </div>
+          <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--light">Book a Service Slot <i class="fa-solid fa-arrow-right"></i></a></label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section><section class="sf-page" id="page-about">
+<!-- ================= HEADER ================= -->
+  
+
+  <main>
+
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label><span class="sep">/</span><span>About</span></nav>
+        <h1>Thirteen Years on Golf Course Road</h1>
+        <p class="lead">One family, one floor, twelve brands — how Velocity Motors became Gurugram's favourite place to buy and keep a car.</p>
+      </div>
+    </section>
+
+    <!-- ================= STORY ================= -->
+    <section class="section" id="story">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <p class="kicker">Our Story</p>
+          <h2 class="section-title">From One Brand to Twelve, One Customer at a Time</h2>
+          <p><strong>Velocity Motors opened in 2013</strong> as a single-brand dealership — a modest 3-bay floor where founder <strong>Rajat Malhotra</strong> personally handed over every set of keys. The promise then was simple: quote the true on-road price, deliver on the date committed, and pick up the phone after the sale.</p>
+          <p>By 2018, customers who trusted us with one brand started asking for another — an i20 alongside the Swift they had bought, an XUV700 after their City. So we knocked through to the unit next door and became a <strong>multi-brand showroom with 12 brands under one roof</strong>: Maruti Suzuki, Hyundai, Tata, Honda, Mahindra, MG, Toyota, Kia, Skoda, Volkswagen, Renault and Nissan.</p>
+          <p>Today the same floor stocks 30+ cars, a 12-bay workshop sits behind it, and the spares counter sells only OEM parts with a printed bill. The handshake promise of 2013 hasn't changed — the floor just got a lot bigger.</p>
+        </div>
+        <div class="about-img reveal" data-delay="1">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c34e0656503c.jpg" alt="Velocity Motors showroom floor with cars arranged under spotlights" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="section section--panel">
+      <div class="container">
+        <div class="stats-band reveal">
+          <div class="stat"><div class="stat-num"><span data-count="13">13</span><span class="suffix">+</span></div><div class="stat-label">Years in Business</div></div>
+          <div class="stat"><div class="stat-num"><span data-count="4800">4,800</span><span class="suffix">+</span></div><div class="stat-label">Cars Delivered</div></div>
+          <div class="stat"><div class="stat-num"><span data-count="25000">25,000</span><span class="suffix">+</span></div><div class="stat-label">Services Done</div></div>
+          <div class="stat"><div class="stat-num"><span data-count="98">98</span><span class="suffix">%</span></div><div class="stat-label">On-time Delivery</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEADERSHIP ================= -->
+    <section class="section" id="leadership">
+      <div class="container">
+        <p class="kicker">The Pit Crew</p>
+        <h2 class="section-title">Leadership</h2>
+        <p class="section-sub">Three people whose names customers still remember on delivery day.</p>
+        <div class="lead-grid">
+          <div class="lead-card reveal">
+            <div class="lead-photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/526496f93442.jpg" alt="Rajat Malhotra, Founder and Managing Director" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+            <h3>Rajat Malhotra</h3>
+            <div class="lead-role">Founder &amp; MD</div>
+            <p>Opened the doors in 2013. Still signs off on every certified pre-owned car that enters the floor and every exchange valuation that leaves it.</p>
+          </div>
+          <div class="lead-card reveal" data-delay="1">
+            <div class="lead-photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/643e0a11a2f8.jpg" alt="Priya Malhotra, Director — Sales and Finance" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+            <h3>Priya Malhotra</h3>
+            <div class="lead-role">Director — Sales &amp; Finance</div>
+            <p>Runs the finance desk: 24-hr loan approvals, EMI plans from 8.5%*, and the no-hidden-charges on-road price quote Velocity is known for.</p>
+          </div>
+          <div class="lead-card reveal" data-delay="2">
+            <div class="lead-photo"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/51436b0d24f0.jpg" alt="Sunil Dahiya, Workshop Manager" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"></div>
+            <h3>Sunil Dahiya</h3>
+            <div class="lead-role">Workshop Manager</div>
+            <p>Keeps the 12 bays honest: OEM-trained technicians, transparent labour estimates, and the 98% on-time delivery record we advertise.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY BUY ================= -->
+    <section class="section section--light" id="why-us">
+      <div class="container">
+        <p class="kicker">Why Buy From Us</p>
+        <h2 class="section-title">Four Reasons Gurugram Keeps Coming Back</h2>
+        <p class="section-sub">The boring paperwork done brilliantly — so the fun part stays fun.</p>
+        <div class="why-grid">
+          <div class="why-card reveal">
+            <div class="why-num">01</div>
+            <h3>RTO Paperwork Handled</h3>
+            <p>Registration, transfer, hypothecation entry and NOC — our RTO desk files it all. You sign once and get the smart card at your doorstep.</p>
+          </div>
+          <div class="why-card reveal" data-delay="1">
+            <div class="why-num">02</div>
+            <h3>On-Road Price Transparency</h3>
+            <p>One written quote with ex-showroom, RTO, insurance and accessories itemised. The number you see on day one is the cheque you write on day five.</p>
+          </div>
+          <div class="why-card reveal" data-delay="2">
+            <div class="why-num">03</div>
+            <h3>5-Day Delivery Promise</h3>
+            <p>In-stock colours delivered within five working days of full payment — accessories fitted, PDI done, tank full. Missed the date and we pay your first EMI.</p>
+          </div>
+          <div class="why-card reveal" data-delay="3">
+            <div class="why-num">04</div>
+            <h3>Exchange Valuation in 30 Min</h3>
+            <p>Drive in with your old car, drink our coffee while we inspect it, and leave with a written valuation in thirty minutes — no follow-up calls needed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORKSHOP ================= -->
+    <section class="section section--panel" id="workshop">
+      <div class="container">
+        <p class="kicker">Behind the Showroom</p>
+        <h2 class="section-title">Workshop Capabilities</h2>
+        <p class="section-sub">Twelve bays, factory-trained hands, and equipment most standalone garages only rent.</p>
+        <div class="workshop-grid">
+          <div class="workshop-media reveal">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/71a45361f9f2.png" alt="Technician inspecting a car on the hydraulic lift in service bay" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+          <div class="reveal" data-delay="1">
+            <ul class="check-list">
+              <li><i class="fa-solid fa-circle-check"></i><span><strong>12 service bays</strong> with hydraulic lifts — scheduled servicing without week-long waits, even on Saturdays.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span><strong>OEM-trained technicians</strong> certified per brand, refreshed every year on new platforms and EV high-voltage safety.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span><strong>Computerised wheel alignment</strong> and balancing on a 3D rig — steering pull and uneven tyre wear diagnosed in 20 minutes.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span><strong>AC service station</strong> — gas recovery, leak detection and compressor repair for all 12 brands we sell.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span><strong>Denting &amp; painting</strong> bays with oven-baked finishes, plus interior deep-cleaning and detailing.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span><strong>Free pickup-drop</strong> anywhere in Gurugram — your car is collected and returned the same day.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GENUINE PARTS ================= -->
+    <section class="section" id="parts">
+      <div class="container">
+        <div class="about-grid">
+          <div class="reveal">
+            <p class="kicker">Genuine Parts Promise</p>
+            <h2 class="section-title">Only OEM Parts. With a Bill. Always.</h2>
+            <p>Every part we fit — from a ₹90 wiper blade to a ₹90,000 gearbox — comes from the brand's own supply chain, carries the manufacturer's part number, and goes on a printed bill in your name.</p>
+            <p>If you can find the same part cheaper anywhere in Gurugram with a matching OEM part number, we refund the difference plus 10%.</p>
+            <ul class="check-list">
+              <li><i class="fa-solid fa-circle-check"></i><span>Manufacturer part number printed on every invoice line.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Old/failed parts returned to you in the boot — see exactly what was replaced.</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Counter sales for DIY owners, 9:30–19:30 Mon–Sun.</span></li>
+            </ul>
+          </div>
+          <div class="about-img reveal" data-delay="1">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/153cdeb358e5.jpg" alt="Genuine spare parts counter with shelves of OEM components" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY STRIP ================= -->
+    <section class="section section--panel" id="strip">
+      <div class="container">
+        <p class="kicker">A Walk Around the Floor</p>
+        <h2 class="section-title">Showroom &amp; Workshop, Up Close</h2>
+        <p class="section-sub">A quick look before you visit — more in our <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" style="color:var(--red);">gallery</a></label>.</p>
+        <div class="gallery-strip">
+          <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="strip-item reveal"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/260e0a86a8a2.jpg" alt="Cars lined up on the showroom display floor" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><span class="g-cap"><i class="fa-solid fa-car"></i> Display floor</span></a></label>
+          <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="strip-item reveal" data-delay="1"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/020572752498.jpg" alt="Technician working at a service bay with tools laid out" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><span class="g-cap"><i class="fa-solid fa-wrench"></i> Service bay</span></a></label>
+          <label class="sf-lw" for="sfp-gallery"><a href="#page-gallery" class="strip-item reveal" data-delay="2"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3cf4ca83d6f4.jpg" alt="Red car displayed under showroom spotlights" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;"><span class="g-cap"><i class="fa-solid fa-star"></i> Hot deals row</span></a></label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section><section class="sf-page" id="page-contact">
+<!-- ================= HEADER ================= -->
+  
+
+  <main>
+
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label><span class="sep">/</span><span>Contact</span></nav>
+        <h1>Let's Put You in the Driver's Seat</h1>
+        <p class="lead">Pick a car, a date and a slot — we'll have it fuelled, cleaned and waiting at the door with the paperwork ready.</p>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SPLIT ================= -->
+    <section class="section" id="book">
+      <div class="container contact-split">
+
+        <!-- ============ FORM ============ -->
+        <div class="form-card reveal">
+          <h2><i class="fa-solid fa-key" style="color:var(--red);"></i> Test Drive Booking</h2>
+          <p class="form-sub">Fields marked <span style="color:var(--red);">*</span> are required. Our advisor calls to confirm within 30 minutes of booking.</p>
+
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="name">Your Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="e.g. Arjun Verma" autocomplete="name">
+                <span class="err-msg"></span>
+              </div>
+
+              <div class="field">
+                <label for="phone">Mobile Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" maxlength="10">
+                <span class="err-msg"></span>
+              </div>
+
+              <div class="field">
+                <label for="prefDate">Preferred Date <span class="req">*</span> <span class="hint">(today or later)</span></label>
+                <input type="date" id="prefDate" name="prefDate">
+                <span class="err-msg"></span>
+              </div>
+
+              <div class="field field--full">
+                <label for="model">Model <span class="req">*</span></label>
+                <select id="model" name="model">
+                  <option value="" selected disabled>Choose a car…</option>
+                  <option>Maruti Swift VXI</option>
+                  <option>Hyundai i20 Asta</option>
+                  <option>Tata Altroz XZ</option>
+                  <option>Honda City ZX</option>
+                  <option>Hyundai Verna SX</option>
+                  <option>Tata Nexon XZ</option>
+                  <option>Mahindra XUV700 AX7</option>
+                  <option>Maruti Grand Vitara</option>
+                  <option>Tata Punch EV</option>
+                  <option>MG Comet EV</option>
+                  <option>Not sure yet</option>
+                </select>
+                <span class="err-msg"></span>
+              </div>
+
+              <div class="field field--full">
+                <label for="slot">Time Slot <span class="req">*</span></label>
+                <select id="slot" name="slot">
+                  <option value="" selected disabled>Choose a slot…</option>
+                  <option>10:00 – 13:00</option>
+                  <option>14:00 – 17:00</option>
+                  <option>17:00 – 19:30</option>
+                </select>
+                <span class="err-msg"></span>
+              </div>
+
+              <div class="field field--full">
+                <label class="checkbox-row" style="cursor:pointer;">
+                  <input type="checkbox" id="homeTD" name="homeTD">
+                  <span>Home test drive <span class="hint">(we bring the car to your address, within 5 km of the showroom)</span></span>
+                </label>
+              </div>
+
+              <div class="field field--full">
+                <label for="message">Message <span class="hint">(optional — exchange, finance, colour preference…)</span></label>
+                <textarea id="message" name="message" placeholder="Anything we should prepare before you arrive?"></textarea>
+                <span class="err-msg"></span>
+              </div>
+            </div>
+
+            <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn--red"><i class="fa-solid fa-paper-plane"></i> Book Test Drive</button>
+              <button type="reset" class="btn btn--ghost"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+
+            <div class="form-success" role="status">
+              <i class="fa-solid fa-circle-check" style="margin-top:3px;"></i>
+              <span>Test drive booked! Our advisor will call to confirm the slot.</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- ============ SIDE ============ -->
+        <div class="side-stack">
+          <div class="info-card reveal" data-delay="1">
+            <h3><i class="fa-solid fa-location-dot"></i> Showroom</h3>
+            <ul class="info-list">
+              <li><i class="fa-solid fa-map-pin"></i><span><strong>Plot 22, Golf Course Road, Sector 43, Gurugram 122002</strong></span></li>
+              <li><i class="fa-solid fa-phone"></i><span>Sales: <a href="tel:+919811033445"><strong>+91 98110 33445</strong></a></span></li>
+              <li><i class="fa-solid fa-envelope"></i><span><a href="mailto:sales@velocitymotors.in">sales@velocitymotors.in</a></span></li>
+              <li><i class="fa-solid fa-clock"></i><span>Open <strong>Mon–Sun, 9:30–19:30</strong></span></li>
+            </ul>
+          </div>
+
+          <div class="note-strip reveal" data-delay="2">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span><strong>Same-day test drive slots</strong> — book before 15:00 and drive today. <strong>Home test drive within 5 km</strong> of Golf Course Road, free.</span>
+          </div>
+
+          <div class="info-card reveal" data-delay="3">
+            <h3><i class="fa-solid fa-screwdriver-wrench"></i> Service Booking</h3>
+            <ul class="info-list">
+              <li><i class="fa-solid fa-phone"></i><span>Service: <a href="tel:+919811033446"><strong>+91 98110 33446</strong></a></span></li>
+              <li><i class="fa-solid fa-van-shuttle"></i><span>Pickup-drop <strong>free in Gurugram</strong> — we collect and return the car the same day.</span></li>
+              <li><i class="fa-solid fa-tag"></i><span>Monsoon camp: <strong>20% off labour</strong> till 31 Dec 2026.</span></li>
+            </ul>
+          </div>
+
+          <div class="info-card reveal" data-delay="4">
+            <h3><i class="fa-solid fa-file-invoice-dollar"></i> Finance</h3>
+            <ul class="info-list">
+              <li><i class="fa-solid fa-bolt"></i><span><strong>Loan approval in 24 hrs</strong> with our partner banks.</span></li>
+              <li><i class="fa-solid fa-calculator"></i><span>EMI calculator at the showroom — plans from <strong>8.5%*</strong> for 7-yr tenure.</span></li>
+            </ul>
+          </div>
+
+          <div class="map-frame reveal" data-delay="5">
+            <iframe title="Velocity Motors location — Golf Course Road, Gurugram" src="https://www.google.com/maps?q=Golf+Course+Road+Gurugram&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section><section class="sf-page" id="page-gallery">
+<!-- ================= HEADER ================= -->
+  
+
+  <main>
+
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label><span class="sep">/</span><span>Gallery</span></nav>
+        <h1>Delivery Days &amp; Open Bays</h1>
+        <p class="lead">Ten frames from our floor and workshop — shot between handovers, alignments and coffee refills. Follow <strong style="color:var(--red);">@velocitymotors.ggn</strong> for daily stock.</p>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY GRID ================= -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="gallery-grid">
+
+          <figure class="g-item reveal" data-caption="Delivery day — XUV700 handed over to the Verma family, Sector 45" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d91386f206e5.jpg" alt="Mahindra XUV700 delivery day with customer and advisor beside the car" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-key"></i> Delivery day — XUV700 <span class="tag">Showroom</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="Bay 4: brake service — pads measured, discs skimmed, OEM parts fitted same day" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/71a45361f9f2.png" alt="Technician performing brake service on a lifted car in service bay 4" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-wrench"></i> Bay 4: brake service <span class="tag">Workshop</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="Hot deals row — this week's Swift, i20 and Nexon under the spotlights" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3cf4ca83d6f4.jpg" alt="Red hot-deal car displayed under showroom spotlights" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-star"></i> Hot deals row <span class="tag">Showroom</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="Spares counter — OEM parts with printed bills, 9:30–19:30 Mon–Sun" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/153cdeb358e5.jpg" alt="Genuine spare parts counter with shelves of OEM components" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-gears"></i> Spares counter <span class="tag">Workshop</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="Display floor at dusk — 30+ cars across 12 brands under one roof" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/260e0a86a8a2.jpg" alt="Cars lined up on the showroom display floor at dusk" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-warehouse"></i> Display floor at dusk <span class="tag">Showroom</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="Alignment rig — 3D wheel alignment on the XUV700 after new tyres" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/020572752498.jpg" alt="Technician using alignment equipment on a car in the workshop" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-crosshairs"></i> Alignment rig <span class="tag">Workshop</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="EV corner — Punch EV and Comet EV on charge, ready for test drives" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1b73673f8fd5.jpeg" alt="Electric car parked at charging station in the showroom EV corner" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-charging-station"></i> EV corner <span class="tag">Showroom</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="Asta in the light — i20 detail before the evening handover" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d9c0e6e317b0.jpg" alt="Hyundai i20 Asta polished under showroom lights before delivery" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-car"></i> Asta in the light <span class="tag">Showroom</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="Bay 4: brake service — pads measured, discs skimmed, OEM parts fitted same day" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/526496f93442.jpg" alt="Mechanic inspecting brake disc and wheel hub during a service" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-wrench"></i> Bay 4: brake service <span class="tag">Workshop</span></figcaption>
+          </figure>
+
+          <figure class="g-item reveal" data-caption="Twelve bays, one shift — workshop running flat-out on a Saturday" tabindex="0">
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/643e0a11a2f8.jpg" alt="Technician working at a service bay with tools laid out" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption class="g-cap"><i class="fa-solid fa-screwdriver-wrench"></i> Twelve bays, one shift <span class="tag">Workshop</span></figcaption>
+          </figure>
+
+        </div>
+
+        <!-- ============ LIGHTBOX ============ -->
+        <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+          <button class="lb-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+          <button class="lb-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <figure>
+            <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d91386f206e5.jpg" alt="Gallery image preview" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            <figcaption>Delivery day — XUV700</figcaption>
+          </figure>
+          <button class="lb-next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA BAND ================= -->
+    <section class="section section--panel">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h3><i class="fa-solid fa-camera"></i> Want Your Car in the Next Frame?</h3>
+            <p>Every delivery here ends the same way — you behind the wheel, us waving from the door. Book a slot this week.</p>
+          </div>
+          <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--light">Book Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section><section class="sf-page" id="page-showroom">
+<!-- ================= HEADER ================= -->
+  
+
+  <main>
+
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label><span class="sep">/</span><span>Showroom</span></nav>
+        <h1>The Floor, Filtered Your Way</h1>
+        <p class="lead">Ten cars in stock today — hatchbacks to EVs — every card with a full spec sheet, on-road price for Gurugram and a starting EMI. Test drives same-day.</p>
+      </div>
+    </section>
+
+    <!-- ================= SHOWROOM GRID ================= -->
+    <section class="section" id="cars">
+      <div class="container">
+        <div class="filter-bar" role="tablist" aria-label="Filter cars by body type">
+          <button class="pill active" data-filter="all">All <span class="count">10</span></button>
+          <button class="pill" data-filter="hatchbacks">Hatchbacks <span class="count">3</span></button>
+          <button class="pill" data-filter="sedans">Sedans <span class="count">2</span></button>
+          <button class="pill" data-filter="suvs">SUVs <span class="count">3</span></button>
+          <button class="pill" data-filter="electric">Electric <span class="count">2</span></button>
+        </div>
+
+        <div class="grid-cars">
+
+          <!-- ============ HATCHBACKS ============ -->
+          <article class="car-card reveal" data-category="hatchbacks">
+            <div class="car-media">
+              <span class="badge"><i class="fa-solid fa-fire"></i> Hot Deal</span>
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5aa1569a558e.png" alt="Maruti Swift VXI hatchback in showroom lighting" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Maruti Swift VXI</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.2L Petrol</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">89 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">24.8 kmpl</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">5MT / AMT</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹6.49L</span>
+                <span class="price-note">EMI from <strong>₹12,499</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="hatchbacks">
+            <div class="car-media">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d9c0e6e317b0.jpg" alt="Hyundai i20 Asta premium hatchback front view" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Hyundai i20 Asta</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.2L Petrol</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">82 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">19.6 kmpl</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">5MT / IVT</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹8.15L</span>
+                <span class="price-note">EMI from <strong>₹15,600</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="hatchbacks">
+            <div class="car-media">
+              <span class="badge badge--cert"><i class="fa-solid fa-award"></i> Certified</span>
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3e25febbd2cb.jpg" alt="Tata Altroz XZ premium hatchback displayed in dark showroom" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Tata Altroz XZ</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.2L Revotron</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">86 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">19.5 kmpl</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">5MT / DCT</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹7.90L</span>
+                <span class="price-note">EMI from <strong>₹15,100</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <!-- ============ SEDANS ============ -->
+          <article class="car-card reveal" data-category="sedans">
+            <div class="car-media">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2d708b7f5056.jpg" alt="Honda City ZX sedan in graphite showroom" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Honda City ZX</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.5L i-VTEC</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">121 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">18.4 kmpl</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">6MT / CVT</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹14.89L</span>
+                <span class="price-note">EMI from <strong>₹27,900</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="sedans">
+            <div class="car-media">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ae39346d498c.jpg" alt="Hyundai Verna SX sedan side profile under showroom lights" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Hyundai Verna SX</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.5L Turbo GDi</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">158 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">17.5 kmpl</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">6MT / DCT</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹16.20L</span>
+                <span class="price-note">EMI from <strong>₹30,300</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <!-- ============ SUVs ============ -->
+          <article class="car-card reveal" data-category="suvs">
+            <div class="car-media">
+              <span class="badge badge--new"><i class="fa-solid fa-bolt"></i> New</span>
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/57e34fe4c3e5.jpg" alt="Tata Nexon XZ compact SUV on display" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Tata Nexon XZ</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.2L Turbo Petrol</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">118 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">17.4 kmpl</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">6MT / AMT</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹10.24L</span>
+                <span class="price-note">EMI from <strong>₹19,400</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="suvs">
+            <div class="car-media">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d91386f206e5.jpg" alt="Mahindra XUV700 AX7 SUV in dark showroom" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Mahindra XUV700 AX7</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">2.0L Turbo Petrol</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">197 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">13.2 kmpl</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">6MT / AT</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹24.95L</span>
+                <span class="price-note">EMI from <strong>₹46,200</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="suvs">
+            <div class="car-media">
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3cf4ca83d6f4.jpg" alt="Maruti Grand Vitara SUV displayed under spotlights" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Maruti Grand Vitara</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">1.5L Smart Hybrid</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">102 bhp</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">21.1 kmpl</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">5MT / AT</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹19.50L</span>
+                <span class="price-note">EMI from <strong>₹36,500</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <!-- ============ ELECTRIC ============ -->
+          <article class="car-card reveal" data-category="electric">
+            <div class="car-media">
+              <span class="badge badge--ev"><i class="fa-solid fa-charging-station"></i> Electric</span>
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1b73673f8fd5.jpeg" alt="Tata Punch EV electric car at display charge point" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">Tata Punch EV</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">Electric · 26 kWh</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">60 kW Motor</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">315 km Range</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">Single-speed</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹10.99L</span>
+                <span class="price-note">EMI from <strong>₹20,500</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="car-card reveal" data-category="electric">
+            <div class="car-media">
+              <span class="badge badge--ev"><i class="fa-solid fa-charging-station"></i> Electric</span>
+              <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4b182ee813a8.jpg" alt="MG Comet EV compact electric car in showroom" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='600'%20viewBox='0%200%20800%20600'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Crect%20width='800'%20height='600'%20fill='%23e8ecf2'/%3E%3Crect%20width='800'%20height='600'%20fill='%2317181c'%20fill-opacity='.22'/%3E%3Cg%20transform='translate(400,265)'%3E%3Ccircle%20r='86'%20fill='%23ffffff'%20fill-opacity='.92'/%3E%3Cg%20fill='none'%20stroke='%2317181c'%20stroke-width='9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='-46'%20y='-38'%20width='92'%20height='70'%20rx='10'/%3E%3Cpath%20d='M-36%2022l24-22%2016%2014%2020-18%2022%2022'/%3E%3Ccircle%20cx='-20'%20cy='-14'%20r='9'%20fill='%2317181c'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3Ctext%20x='400'%20y='412'%20font-family='Arial,%20sans-serif'%20font-size='26'%20font-weight='bold'%20fill='%2317181c'%20text-anchor='middle'%3EIMAGE%20PREVIEW%3C/text%3E%3Ctext%20x='400'%20y='444'%20font-family='Arial,%20sans-serif'%20font-size='18'%20fill='%2317181c'%20fill-opacity='.8'%20text-anchor='middle'%3Econnect%20internet%20to%20view%3C/text%3E%3C/svg%3E&quot;">
+            </div>
+            <div class="car-body">
+              <h3 class="car-name">MG Comet EV</h3>
+              <div class="spec-list">
+                <div class="spec-row"><span class="spec-key">Engine</span><span class="spec-val">Electric · 17.3 kWh</span></div>
+                <div class="spec-row"><span class="spec-key">Power</span><span class="spec-val">42 PS Motor</span></div>
+                <div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">230 km Range</span></div>
+                <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">Single-speed</span></div>
+              </div>
+              <div class="car-price-row">
+                <span class="price">₹9.99L</span>
+                <span class="price-note">EMI from <strong>₹18,700</strong>/mo</span>
+              </div>
+              <div class="car-actions">
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--ghost">Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+                <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--red">Get Best Price</a></label>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p style="margin-top:26px;color:var(--muted);font-size:.85rem;"><i class="fa-solid fa-circle-info" style="color:var(--red);"></i> On-road prices Gurugram · ex-showroom + RTO + insurance · festive offers as applicable. EMI indicative for 7-yr tenure @ 8.5% with 10% down payment; final rate subject to bank approval.</p>
+      </div>
+    </section>
+
+    <!-- ================= CTA BAND ================= -->
+    <section class="section section--panel">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h3><i class="fa-solid fa-car"></i> Can't Shortlist? Come Drive Two.</h3>
+            <p>Book a back-to-back test drive of any two cars — same advisor, same evening, coffee on us.</p>
+          </div>
+          <label class="sf-lw" for="sfp-contact"><a href="#page-contact" class="btn btn--light">Book Test Drive <i class="fa-solid fa-arrow-right"></i></a></label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  
+
+  <button class="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+</section>
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <span class="logo-mark"><i class="fa-solid fa-car-side"></i></span>
+            VELOCITY <span style="color:var(--red);">MOTORS</span>
+          </div>
+          <p>Multi-brand car showroom, service workshop and spares counter on Golf Course Road since 2013. Drive Home Your Dream — we handle everything after the handshake.</p>
+          <div class="footer-social">
+            <a href="https://facebook.com" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://youtube.com" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://x.com" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><label class="sf-lw" for="sfp-home"><a href="#page-home">Home</a></label></li>
+            <li><label class="sf-lw" for="sfp-about"><a href="#page-about">About Us</a></label></li>
+            <li><label class="sf-lw" for="sfp-showroom"><a href="#page-showroom">Showroom</a></label></li>
+            <li><label class="sf-lw" for="sfp-gallery"><a href="#page-gallery">Gallery</a></label></li>
+            <li><label class="sf-lw" for="sfp-contact"><a href="#page-contact">Contact</a></label></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Reach Us</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot"></i><span>Plot 22, Golf Course Road, Sector 43, Gurugram 122002</span></li>
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+919811033445">+91 98110 33445</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:sales@velocitymotors.in">sales@velocitymotors.in</a></li>
+            <li><i class="fa-solid fa-clock"></i><span>Mon–Sun · 9:30–19:30</span></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours &amp; Service</h4>
+          <ul>
+            <li><i class="fa-solid fa-van-shuttle"></i><span>Free pickup-drop in Gurugram</span></li>
+            <li><i class="fa-solid fa-gauge-high"></i><span>Same-day test drive slots</span></li>
+            <li><i class="fa-solid fa-screwdriver-wrench"></i><span>Service: +91 98110 33446</span></li>
+            <li><i class="fa-solid fa-file-signature"></i><span>Loan approval in 24 hrs</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Velocity Motors Pvt Ltd. All rights reserved.</span>
+        <span>Made with <i class="fa-solid fa-heart"></i> on Golf Course Road</span>
+      </div>
+    </div>
+  </footer>
+<span class="sf-vbadge" aria-hidden="true">V5</span>
+<script>
+/* ===== inlined from assets/js/main.js ===== */
+/* Velocity Motors — main.js
+   Mobile nav · header scroll state · reveal stagger · animated counters
+   Showroom filter · gallery lightbox · booking form validation · back-to-top */
+(function () {
+  try{document.documentElement.classList.add('js')}catch(e){}
+
+  'use strict';
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = document.querySelector('.nav-toggle');
+  var navLinks = document.querySelector('.nav-links');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+  }
+
+  /* ---------- Header shadow on scroll + back-to-top ---------- */
+  var header = document.querySelector('.site-header');
+  var backTop = document.querySelector('.back-top');
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle('scrolled', y > 10);
+    if (backTop) backTop.classList.toggle('show', y > 420);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- Footer year ---------- */
+  document.querySelectorAll('#year').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- Reveal on scroll (staggered) ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var siblings = el.parentElement ? Array.prototype.slice.call(el.parentElement.children).filter(function (c) { return c.classList && c.classList.contains('reveal'); }) : [];
+          var idx = Math.max(0, siblings.indexOf(el));
+          el.style.transitionDelay = Math.min(idx, 5) * 0.09 + 's';
+          el.classList.add('visible');
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* ---------- Animated counters (data-count) ---------- */
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var decimals = (el.getAttribute('data-count').split('.')[1] || '').length;
+    var suffix = el.getAttribute('data-suffix') || '';
+    var dur = 1800;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-IN')) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = (decimals ? target.toFixed(decimals) : Math.round(target).toLocaleString('en-IN')) + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && counters.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { animateCount(entry.target); cio.unobserve(entry.target); }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* ---------- Showroom filter (showroom.html) ---------- */
+  var filterBar = document.querySelector('.filter-bar');
+  if (filterBar) {
+    var pills = filterBar.querySelectorAll('.pill');
+    var cards = document.querySelectorAll('.car-card[data-category]');
+    var emptyMsg = document.querySelector('.filter-empty');
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        pills.forEach(function (p) { p.classList.remove('active'); });
+        pill.classList.add('active');
+        var cat = pill.getAttribute('data-filter');
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = cat === 'all' || card.getAttribute('data-category') === cat;
+          if (match) {
+            card.style.display = '';
+            card.classList.remove('visible');
+            card.classList.add('reveal');
+            shown++;
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () { card.classList.add('visible'); });
+            });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        if (emptyMsg) emptyMsg.style.display = shown ? 'none' : 'block';
+      });
+    });
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  var lightbox = document.querySelector('.lightbox');
+  if (lightbox) {
+    var lbImg = lightbox.querySelector('img');
+    var lbCap = lightbox.querySelector('figcaption');
+    var items = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+    var current = 0;
+
+    function openLb(i) {
+      current = i;
+      var src = items[i].querySelector('img').getAttribute('src');
+      var capEl = items[i].querySelector('.g-cap');
+      var cap = items[i].getAttribute('data-caption') || (capEl ? capEl.textContent.trim() : '');
+      lbImg.setAttribute('src', src);
+      lbImg.setAttribute('alt', cap || 'Velocity Motors gallery image');
+      if (lbCap) lbCap.textContent = cap;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function move(dir) {
+      current = (current + dir + items.length) % items.length;
+      openLb(current);
+    }
+    items.forEach(function (item, i) {
+      item.addEventListener('click', function () { openLb(i); });
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); }
+      });
+    });
+    lightbox.querySelector('.lb-close').addEventListener('click', closeLb);
+    lightbox.querySelector('.lb-prev').addEventListener('click', function () { move(-1); });
+    lightbox.querySelector('.lb-next').addEventListener('click', function () { move(1); });
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === 'ArrowRight') move(1);
+    });
+  }
+
+  /* ---------- Booking form validation (contact.html) ---------- */
+  var form = document.getElementById('bookingForm');
+  if (form) {
+    var dateInput = form.querySelector('#prefDate');
+    if (dateInput) {
+      var today = new Date();
+      var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      dateInput.setAttribute('min', iso);
+    }
+
+    function setError(input, msg) {
+      var field = input.closest('.field');
+      if (!field) return;
+      var err = field.querySelector('.err-msg');
+      field.classList.add('error');
+      if (err) err.textContent = msg;
+    }
+    function clearError(input) {
+      var field = input.closest('.field');
+      if (field) field.classList.remove('error');
+    }
+
+    var phone = form.querySelector('#phone');
+    if (phone) {
+      phone.addEventListener('input', function () {
+        this.value = this.value.replace(/[^\d]/g, '').slice(0, 10);
+      });
+    }
+
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      el.addEventListener('input', function () { clearError(el); });
+      el.addEventListener('change', function () { clearError(el); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      var name = form.querySelector('#name');
+      var model = form.querySelector('#model');
+      var slot = form.querySelector('#slot');
+      var msgEl = form.querySelector('.form-success');
+
+      if (!name.value.trim() || name.value.trim().length < 3) {
+        setError(name, 'Please enter your full name (min 3 characters).'); ok = false;
+      }
+      if (!/^[6-9]\d{9}$/.test(phone.value)) {
+        setError(phone, 'Enter a valid 10-digit mobile number.'); ok = false;
+      }
+      if (!model.value) { setError(model, 'Please pick a model (or "Not sure yet").'); ok = false; }
+      if (!dateInput || !dateInput.value) {
+        if (dateInput) { setError(dateInput, 'Pick a preferred date (today or later).'); ok = false; }
+      }
+      if (!slot.value) { setError(slot, 'Choose a time slot.'); ok = false; }
+
+      if (!ok) {
+        var firstErr = form.querySelector('.field.error input, .field.error select, .field.error textarea');
+        if (firstErr) firstErr.focus();
+        return;
+      }
+
+      if (msgEl) {
+        msgEl.classList.add('show');
+        msgEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      form.reset();
+      if (dateInput && dateInput.getAttribute('min')) dateInput.value = '';
+    });
+  }
+})();
+
+</script>
+<button class="sf-edit-btn" id="sfEditBtn" type="button">✏️ Edit Site</button>
+<div class="sf-editbar" id="sfEditBar" hidden>
+  <span class="sf-eb-page"><button id="sfEbPrev" type="button" title="Previous page">◀</button><strong id="sfEbPageName">Home</strong><button id="sfEbNext" type="button" title="Next page">▶</button></span>
+  <span class="sf-eb-hint">Click any text to edit it; click an image to replace it</span>
+  <span id="sfEbColors" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span style="flex:1"></span>
+  <button id="sfEbSave" type="button" class="sf-eb-main">⬇ Save Website</button>
+  <button id="sfEbSaveE" type="button">⬇ Editable Copy</button>
+  <button id="sfEbReset" type="button">↺ Reset</button>
+  <button id="sfEbDone" type="button">✔ Done</button>
+</div>
+<div class="sf-imgpop" id="sfImgPop" hidden>
+  <div class="sf-ip-t">🖼 Replace this image</div>
+  <input type="file" accept="image/*" id="sfImgFile" hidden>
+  <button type="button" class="sf-ip-up" id="sfImgFileBtn">📁 Upload from device</button>
+  <input type="text" id="sfImgUrl" placeholder="…or paste image URL">
+  <div class="sf-ip-row"><button type="button" id="sfImgApply">✔ Use this image</button><button type="button" class="sf-ip-x" id="sfImgCancel">✕</button></div>
+</div>
+<script id="sf-edit-js">
+(function () {
+  'use strict';
+  var editing = false, imgMode = true;
+  var btn = document.getElementById('sfEditBtn');
+  var bar = document.getElementById('sfEditBar');
+  var pop = document.getElementById('sfImgPop');
+  var curImg = null;
+  var TEXT_SEL = 'h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,dt,dd,figcaption,blockquote,button,strong,em,b,i,small,cite,code';
+  function uiEl(el) {
+    return !!(el && el.closest && (el.closest('#sfEditBar') || el.closest('#sfEditBtn') || el.closest('#sf-img-pop') || el.closest('.sf-imgpop')));
+  }
+  function editableEls() {
+    return Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function (el) {
+      if (uiEl(el)) return false;
+      if (el.closest('.sf-nav-note') || el.closest('.sf-vbadge')) return false;
+      return true;
+    });
+  }
+  /* ---------- theme colors ---------- */
+  function toHex(v) {
+    var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(v);
+    if (m) { function h(x){var s=(+x).toString(16);return s.length<2?'0'+s:s;} return '#'+h(m[1])+h(m[2])+h(m[3]); }
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    var d = document.createElement('div'); d.style.color = v;
+    return /^#[0-9a-f]{6}$/i.test(d.style.color) ? d.style.color : null;
+  }
+  function buildColors() {
+    var host = document.getElementById('sfEbColors');
+    if (host.childElementCount) return;
+    try {
+      var cs = getComputedStyle(document.documentElement), names = [];
+      for (var i = 0; i < cs.length; i++) {
+        var p = cs[i];
+        if (p.indexOf('--') !== 0) continue;
+        if (/(shadow|radius|font|header-h|border|space|size|width|height|top|left)/i.test(p)) continue;
+        var v = cs.getPropertyValue(p).trim();
+        if (!toHex(v)) continue;
+        names.push(p);
+      }
+      var PRI = /(primary|accent|brand|main|theme|ocean|navy|teal|ink|gold|green|blue|red|purple|plum|wine|rose|indigo|sky|forest|charcoal|dark|grad)/;
+      names.sort(function (a, b) { return (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0); });
+      names = names.slice(0, 6);
+      for (var j = 0; j < names.length; j++) {
+        (function (p) {
+          var wrap = document.createElement('label');
+          wrap.className = 'sf-eb-cl';
+          wrap.title = 'Theme colour ' + p;
+          var inp = document.createElement('input');
+          inp.type = 'color';
+          inp.value = toHex(cs.getPropertyValue(p).trim());
+          var sp = document.createElement('span');
+          sp.textContent = p.replace(/^--/, '');
+          sp.style.cssText = 'max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+          wrap.appendChild(inp); wrap.appendChild(sp);
+          inp.addEventListener('input', function () {
+            document.documentElement.style.setProperty(p, inp.value);
+          });
+          host.appendChild(wrap);
+        })(names[j]);
+      }
+      if (!names.length) host.style.display = 'none';
+    } catch (e) { host.style.display = 'none'; }
+  }
+  /* ---------- pages ---------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('input.sf-r'));
+  function curIdx() { for (var i = 0; i < pages.length; i++) if (pages[i].checked) return i; return 0; }
+  function pageLabel(i) {
+    var name = pages[i].id.replace(/^sfp-/, '');
+    var l = document.querySelector('header label.sf-lw[for="' + pages[i].id + '"] a');
+    return (l && l.textContent.trim()) || (name === 'home' ? 'Home' : name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  function goIdx(i) {
+    i = ((i % pages.length) + pages.length) % pages.length;
+    pages[i].checked = true;
+    document.getElementById('sfEbPageName').textContent = pageLabel(i);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function syncPage() { document.getElementById('sfEbPageName').textContent = pageLabel(curIdx()); }
+  /* ---------- image popover ---------- */
+  function openImgPop(img) {
+    curImg = img;
+    var r = img.getBoundingClientRect();
+    pop.hidden = false;
+    var x = Math.max(8, Math.min(window.innerWidth - 252, r.left));
+    var y = r.top > 160 ? r.top - 150 : Math.min(window.innerHeight - 190, r.bottom + 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.getElementById('sfImgUrl').value = '';
+  }
+  function closeImgPop() { pop.hidden = true; curImg = null; }
+  /* ---------- edit toggle ---------- */
+  function setEditing(on) {
+    editing = on;
+    document.documentElement.classList.toggle('sf-editing', on);
+    var els = editableEls();
+    for (var i = 0; i < els.length; i++) {
+      if (on) els[i].setAttribute('contenteditable', 'true');
+      else els[i].removeAttribute('contenteditable');
+    }
+    bar.hidden = !on;
+    closeImgPop();
+    if (on) { syncPage(); buildColors(); }
+  }
+  btn.addEventListener('click', function () { setEditing(!editing); });
+  document.getElementById('sfEbDone').addEventListener('click', function () { setEditing(false); });
+  document.getElementById('sfEbReset').addEventListener('click', function () { location.reload(); });
+  document.getElementById('sfEbPrev').addEventListener('click', function () { goIdx(curIdx() - 1); });
+  document.getElementById('sfEbNext').addEventListener('click', function () { goIdx(curIdx() + 1); });
+  document.getElementById('sfImgCancel').addEventListener('click', closeImgPop);
+  document.getElementById('sfImgFileBtn').addEventListener('click', function () { document.getElementById('sfImgFile').click(); });
+  document.getElementById('sfImgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f || !curImg) return;
+    var fr = new FileReader();
+    fr.onload = function () { curImg.src = fr.result; closeImgPop(); };
+    fr.readAsDataURL(f);
+  });
+  document.getElementById('sfImgApply').addEventListener('click', function () {
+    var u = document.getElementById('sfImgUrl').value.trim();
+    if (u && curImg) { curImg.src = u; closeImgPop(); }
+  });
+  /* click routing in edit mode */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (uiEl(t)) return;
+    if (imgMode && t && t.tagName === 'IMG' && t.getAttribute('src')) {
+      e.preventDefault(); e.stopPropagation();
+      openImgPop(t); return;
+    }
+    if (t.closest && t.closest('label.sf-lw')) { e.preventDefault(); e.stopPropagation(); return; }
+    if (t.closest && t.closest('[contenteditable="true"]')) { e.stopPropagation(); return; }
+    closeImgPop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !editing) return;
+    if (!pop.hidden) closeImgPop(); else setEditing(false);
+  });
+  /* ---------- export ---------- */
+  function exportHTML(includeEditor) {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove('sf-editing');
+    var ce = clone.querySelectorAll('[contenteditable]');
+    for (var i = 0; i < ce.length; i++) ce[i].removeAttribute('contenteditable');
+    var ops = clone.querySelectorAll('.open');
+    for (i = 0; i < ops.length; i++) ops[i].classList.remove('open');
+    var rs = clone.querySelectorAll('input.sf-r');
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].id === 'sfp-home') rs[i].setAttribute('checked', '');
+      else rs[i].removeAttribute('checked');
+    }
+    if (includeEditor) {
+      var b1 = clone.querySelector('#sfEditBar'); if (b1) b1.setAttribute('hidden', '');
+      var p1 = clone.querySelector('#sfImgPop'); if (p1) p1.setAttribute('hidden', '');
+    } else {
+      var kill = ['#sfEditBar', '#sfImgPop', '#sfEditBtn', '#sf-edit-css', '#sf-edit-js', '.sf-vbadge'];
+      for (var k = 0; k < kill.length; k++) {
+        var x = clone.querySelector(kill[k]); if (x) x.parentNode.removeChild(x);
+      }
+    }
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var base = (document.title.split('—')[0] || 'website').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'website';
+    a.download = base + (includeEditor ? '-editable.html' : '.html');
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 800);
+  }
+  document.getElementById('sfEbSave').addEventListener('click', function () { exportHTML(false); });
+  document.getElementById('sfEbSaveE').addEventListener('click', function () { exportHTML(true); });
+})();
+</script>
+</body>
+</html>
