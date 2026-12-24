@@ -3267,3 +3267,40 @@ export function pickPremiumTemplate(input: {
   }
   return best
 }
+
+/** Every template category in catalogue order (one premium template each). */
+export const PREMIUM_TEMPLATE_CATEGORIES: string[] = PREMIUM_TEMPLATES.map((tpl) => tpl.category)
+
+/** Category label for a template id, or an empty string for legacy templates. */
+export function premiumTemplateCategory(id: string | null | undefined): string {
+  return premiumTemplateMeta(id)?.category || ''
+}
+
+/**
+ * Templates that belong to a chosen category. Accepts either a template
+ * category (exact, case-insensitive) or a marketplace business category
+ * (resolved through the same mapping the AI director uses).
+ */
+export function premiumTemplatesForCategory(category: string | null | undefined): PremiumTemplateMeta[] {
+  const key = normKey(String(category || ''))
+  if (!key) return PREMIUM_TEMPLATES
+  const exact = PREMIUM_TEMPLATES.filter((tpl) => normKey(tpl.category) === key)
+  if (exact.length > 0) return exact
+  const mappedId = PREMIUM_CATEGORY_MAP[key]
+  if (mappedId) {
+    const meta = premiumTemplateMeta(mappedId)
+    if (meta) return [meta]
+  }
+  return []
+}
+
+/** Template category that best fits a business's own category/details. */
+export function premiumCategoryForBusiness(input: {
+  name?: string | null
+  category?: string | null
+  subcategory?: string | null
+  tags?: string | null
+  description?: string | null
+}): string {
+  return premiumTemplateCategory(pickPremiumTemplate(input))
+}

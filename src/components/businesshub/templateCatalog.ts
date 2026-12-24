@@ -7,6 +7,8 @@ export interface TemplateChoice {
   /** Translation key for the base layouts, plain label for designer skins. */
   name: string
   desc: string
+  /** Industry/category the template is built for. */
+  category: string
   color: string
   emoji: string
   premium: boolean
@@ -25,6 +27,7 @@ export const TEMPLATES: TemplateChoice[] = PREMIUM_TEMPLATES.map((tpl) => ({
   icon: Sparkles,
   name: tpl.name,
   desc: tpl.desc,
+  category: tpl.category,
   color: tpl.color,
   emoji: tpl.emoji,
   premium: true,

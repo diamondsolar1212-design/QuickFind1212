@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   Star, Phone, MessageCircle, Mail, Globe, MapPin, Clock, ShieldCheck, Crown,
   Navigation, Share2, ChevronLeft, Store, UtensilsCrossed, Wrench, Sparkles,
@@ -64,6 +65,7 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
   const [reviewRating, setReviewRating] = useState(5)
   const [reviewComment, setReviewComment] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [templateCategory, setTemplateCategory] = useState('')
 
   // Keep the review name in sync when the visitor signs in or out.
   const [nameOwner, setNameOwner] = useState(`${user?.id || ''}|${user?.name || ''}`)
@@ -76,6 +78,24 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
   // hero picks and catalogue, so each card is the site the owner would get.
   const thumbSeed = useMemo(() => toBusinessData(business ?? {}), [business])
 
+  const templateCategories = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const tpl of SITE_TEMPLATES) {
+      counts.set(tpl.category, (counts.get(tpl.category) || 0) + 1)
+    }
+    return Array.from(counts.entries()).map(([category, count]) => ({ category, count }))
+  }, [])
+
+  const visibleTemplates = useMemo(
+    () =>
+      templateCategory
+        ? SITE_TEMPLATES.filter(
+            (tpl) => tpl.category.trim().toLowerCase() === templateCategory.trim().toLowerCase()
+          )
+        : SITE_TEMPLATES,
+    [templateCategory]
+  )
+
   if (!business) return null
 
   const canEdit = !!user && (user.isAdmin || (!!business.ownerId && business.ownerId === user.id))
@@ -83,7 +103,7 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
   const activeTemplate = business.template || '59-housewares'
   const premiumMeta = isPremiumTemplate(activeTemplate) ? premiumTemplateMeta(activeTemplate) : null
   const template = premiumMeta
-    ? { icon: Sparkles, accent: premiumMeta.color, label: premiumMeta.name }
+    ? { icon: Sparkles, accent: premiumMeta.color, label: `${premiumMeta.category} (${premiumMeta.name})` }
     : TEMPLATE_META[activeTemplate] || TEMPLATE_META.retail
   const TemplateIcon = template.icon
 
@@ -407,38 +427,77 @@ export function BusinessDetailModal({ business, open, onClose }: Props) {
                       <p className="text-xs text-muted-foreground mb-3">
                         Choose from 61 premium websites. Visitors see it when they open your shared link — only you can change it. Each preview runs the same build on your own photos, products and details.
                       </p>
+                      <div className="flex flex-wrap items-end gap-2 mb-3">
+                        <div className="min-w-[220px] flex-1">
+                          <Label className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                            Template Category
+                          </Label>
+                          <Select
+                            value={templateCategory || '__all__'}
+                            onValueChange={(value) => setTemplateCategory(value === '__all__' ? '' : value)}
+                          >
+                            <SelectTrigger className="mt-1 h-9 bg-background text-xs">
+                              <SelectValue placeholder="All categories" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="__all__">All categories ({SITE_TEMPLATES.length} templates)</SelectItem>
+                              {templateCategories.map(({ category, count }) => (
+                                <SelectItem key={category} value={category}>
+                                  {category} ({count})
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <span className="text-[10px] text-muted-foreground pb-2">
+                          Showing {visibleTemplates.length} of {SITE_TEMPLATES.length}
+                        </span>
+                      </div>
                       {!isPremiumTemplate(business.template) && (
                         <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5 mb-3">
                           Your current published site uses an older template. Pick one of the 61 premium templates below to switch it.
                         </p>
                       )}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-                        {SITE_TEMPLATES.map((tpl) => {
-                          const isActive = activeTemplate === tpl.id
-                          return (
-                            <button
-                              key={tpl.id}
-                              onClick={() => handleTemplateChange(tpl.id)}
-                              className={`rounded-lg overflow-hidden border-2 transition-all text-left ${
-                                isActive ? 'border-brand shadow-md' : 'border-border hover:border-brand/40'
-                              }`}
-                            >
-                              <div className="h-28 relative bg-white">
-                                <TemplateThumb seed={thumbSeed} id={tpl.id} color={tpl.color} />
-                                {isActive && (
-                                  <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-brand text-brand-foreground flex items-center justify-center shadow">
-                                    <Check className="w-3 h-3" />
-                                  </span>
-                                )}
-                              </div>
-                              <div className="p-2 bg-card">
-                                <div className="font-bold text-xs">{tpl.emoji} {t(tpl.name as any)}</div>
-                                <div className="text-[10px] text-muted-foreground">{t(tpl.desc as any)}</div>
-                              </div>
-                            </button>
-                          )
-                        })}
-                      </div>
+                      {visibleTemplates.length === 0 ? (
+                        <div className="rounded-lg border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
+                          No templates found for <b>{templateCategory}</b>.{' '}
+                          <button
+                            type="button"
+                            onClick={() => setTemplateCategory('')}
+                            className="font-semibold text-brand hover:underline"
+                          >
+                            Show all {SITE_TEMPLATES.length} templates
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                          {visibleTemplates.map((tpl) => {
+                            const isActive = activeTemplate === tpl.id
+                            return (
+                              <button
+                                key={tpl.id}
+                                onClick={() => handleTemplateChange(tpl.id)}
+                                className={`rounded-lg overflow-hidden border-2 transition-all text-left ${
+                                  isActive ? 'border-brand shadow-md' : 'border-border hover:border-brand/40'
+                                }`}
+                              >
+                                <div className="h-28 relative bg-white">
+                                  <TemplateThumb seed={thumbSeed} id={tpl.id} color={tpl.color} />
+                                  {isActive && (
+                                    <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-brand text-brand-foreground flex items-center justify-center shadow">
+                                      <Check className="w-3 h-3" />
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="p-2 bg-card">
+                                  <div className="font-bold text-xs leading-tight">{tpl.emoji} {tpl.category}</div>
+                                  <div className="text-[10px] text-muted-foreground truncate">{tpl.name}</div>
+                                </div>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      )}
                     </div>
                   </>
                 )}
