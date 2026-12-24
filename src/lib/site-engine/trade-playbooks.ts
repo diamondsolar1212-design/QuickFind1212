@@ -930,7 +930,7 @@ export const TRADE_PLAYBOOKS: Record<string, TradePlaybook> = {
       extra('Temporary Staffing', 'On request', 'Short-term workers for events, shifts and projects.', '👥', ['temporary', 'staffing', 'staff', 'recruitment', 'placement', 'labour', 'worker']),
       extra('Facility Housekeeping', 'On request', 'Trained cleaning teams with supervision.', '🧹', ['housekeeping', 'facility', 'cleaning staff', 'caretaker'])
     ],
-    keywords: ['security', 'security agency', 'security services', 'security guard', 'guard', 'guards', 'watchman', 'manpower', 'manpower services', 'staffing', 'recruitment', 'placement agency', 'facility management', 'facility services', 'housekeeping agency', 'labour supply']
+    keywords: ['security', 'security agency', 'security services', 'security guard', 'guard', 'guards', 'watchman', 'manpower', 'men power', 'man power', 'menpower', 'manpower services', 'manpower supply', 'man power supply', 'men power supply', 'menpower supply', 'staffing', 'staffing agency', 'staff supply', 'worker supply', 'workforce', 'recruitment', 'placement agency', 'facility management', 'facility services', 'housekeeping agency', 'labour supply', 'labor supply', 'labour contractor', 'contract labour']
   },
 
   'ngo-social': {

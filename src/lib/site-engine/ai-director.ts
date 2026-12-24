@@ -1581,8 +1581,14 @@ const REQUIREMENT_ARCHETYPE_KEYWORDS: Record<string, string[]> = {
     'hobby'
   ],
   'security-manpower': [
-    'security', 'security guard', 'guards', 'manpower', 'staffing', 'recruitment', 'placement',
-    'facility management', 'housekeeping agency', 'security agency', 'bouncer', 'security services'
+    'security', 'security guard', 'guards', 'manpower', 'men power', 'man power', 'menpower',
+    'manpower supply', 'man power supply', 'men power supply', 'menpower supply',
+    'manpower agency', 'manpower services', 'manpower contractor', 'manpower supplier',
+    'staffing', 'staffing agency', 'staff supply', 'worker supply', 'workers supply',
+    'employee supply', 'workforce', 'workforce supply', 'labour supply', 'labor supply',
+    'labour contractor', 'labor contractor', 'contract labour', 'contract labor',
+    'recruitment', 'placement', 'placement agency', 'facility management', 'housekeeping agency',
+    'security agency', 'bouncer', 'bouncers', 'watchman', 'security services'
   ],
   'ngo-social': [
     'ngo', 'trust', 'foundation', 'charity', 'social', 'welfare', 'religious', 'temple', 'mandir',
@@ -1637,7 +1643,7 @@ const REQUIREMENT_STRONG_SIGNALS: Record<string, RegExp> = {
   'wedding-events': /\b(wedding|shaadi|shadi|marriage|event planner|tent house|decoration|banquet|dj|anchor)\b/i,
   agriculture: /\b(agriculture|farming|farmer|kisan|kheti|dairy farm|poultry farm|fish farm|seeds|fertilizer|tractor|nursery|horticulture)\b/i,
   'packaging-printing': /\b(printing|printing press|packaging|photocopy|xerox|flex|banner|carton|label)\b/i,
-  'security-manpower': /\b(security|guard|manpower|staffing|recruitment|placement)\b/i,
+  'security-manpower': /\b(security|guards?|watchman|bouncers?|men[\s-]?power|man[\s-]?power|menpower|manpower|staffing|recruitment|placement|facility management|housekeeping agency|workforce|(?:labour|labor)\s*(?:supply|contractor|contract)|(?:staff|worker|workers|employee)\s*supply)\b/i,
   'laundry-cleaning': /\b(laundry|dry clean|dry cleaning|dhobi|ironing|housekeeping|deep clean|sanitization|home cleaning|house cleaning|office cleaning|sofa cleaning)\b/i,
   'software-digital': /\b(software|software company|it company|it services|app development|mobile app development|web development company|website development company|website design company|digital marketing agency|digital marketing company|seo services|erp|crm|call center|call centre|bpo|kpo)\b/i,
   'solar-energy': /\b(solar|inverter|battery|power backup|renewable energy)\b/i,

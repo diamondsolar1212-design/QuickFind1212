@@ -255,6 +255,15 @@ const CUE_RULES: CueRule[] = [
     highlightNote: (ctx) => `Tax, GST and compliance support — ${ctx.contact} to discuss your requirement.`,
     faqQuestion: 'Do you help with GST, tax filing and compliance?',
     faqAnswer: (ctx) => `Yes, tax, GST and compliance support is available. ${capitalize(ctx.contact)} to share your requirement.`
+  },
+  {
+    id: 'staffing',
+    pattern: /\b(manpower|men\s*power|man\s*power|menpower|staffing|staff\s*supply|worker\s*supply|workforce|(?:labour|labor)\s*(?:supply|contract|contractor))\b/i,
+    label: 'Manpower & staffing',
+    highlightTitle: 'Manpower & staffing',
+    highlightNote: (ctx) => `Trained staff supplied for offices, societies, shops and events — ${ctx.contact} to share your requirement.`,
+    faqQuestion: 'How do I request staff or manpower?',
+    faqAnswer: (ctx) => `${capitalize(ctx.contact)} with the role, headcount, shift timings and start date to get a staffing plan.`
   }
 ]
 

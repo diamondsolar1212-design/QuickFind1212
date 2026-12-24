@@ -3307,8 +3307,8 @@ const REQUIREMENT_TEMPLATE_REFINEMENTS: Record<string, Array<[RegExp, string]>> 
     [/\b(dental|clinic|doctor|hospital|physician|physio|physiotherapist)\b/i, '52-clinic']
   ],
   'security-manpower': [
-    [/\b(cctv|security|guards?|bouncers?|surveillance)\b/i, '28-security-systems'],
-    [/\b(hr|human\s*resources?|recruitment|staffing|placement|manpower)\b/i, '45-hr-recruitment']
+    [/\b(cctv|security|guards?|watchman|bouncers?|surveillance)\b/i, '28-security-systems'],
+    [/\b(hr|human\s*resources?|recruitment|placement|staffing|manpower|men[\s-]?power|man[\s-]?power|menpower|workforce|(?:labour|labor)|(?:staff|worker|workers|employee)\s*supply)\b/i, '45-hr-recruitment']
   ],
   automobile: [
     [/\b(two[\s-]?wheelers?|motor\s?cycles?|scooters?|bikes?|puncture|tyre|tire|denting|wheel\s*alignment)\b/i, '57-two-wheelers'],
