@@ -24,7 +24,7 @@ import { generateBusinessWebsite, withPreviewEditor, MIN_IMAGES, type BusinessDa
 import { isPremiumTemplate, pickPremiumTemplate, premiumTemplateCategory, premiumTemplatePages } from '@/lib/premium-templates/meta'
 import { usePremiumTemplateHtml } from '@/lib/premium-templates/client'
 import { profileFor } from '@/lib/site-engine/categories'
-import { directBusinessWebsite } from '@/lib/site-engine/ai-director'
+import { detectRequirementArchetype, directBusinessWebsite } from '@/lib/site-engine/ai-director'
 import { DEFAULT_HERO_IMAGES, defaultHeroImages } from '@/lib/templates/samples'
 import { detectCategoryFromName, suggestBusinessDetails } from '@/lib/business-details-suggestions'
 import {
@@ -373,10 +373,15 @@ export function ListBusinessModal({ open, onClose }: Props) {
   const subcategoryListId = useId()
   const subcategoryOptions = useMemo(() => subcategoriesFor(form.category), [form.category])
 
-  // Until the seller picks a category by hand, it follows the business name so
-  // the AI direction card, the listing filters and the generated site all agree
-  // ("Coastal Catch Seafood Kitchen" is a restaurant, not a grocery store).
-  const detectedCategory = !categoryPicked && form.name.trim() ? detectCategoryFromName(form.name) : null
+  // Until the seller picks a category by hand, it follows the requirement brief
+  // first and then the business name, so the AI direction card, the listing
+  // filters and the generated site all agree. A requirement like "dental clinic
+  // with appointment booking" or "saree boutique" is recognised for every kind
+  // of Indian business instead of staying on the default Grocery category.
+  const requirementCategory = !categoryPicked && contentRequirement.trim()
+    ? detectRequirementArchetype(contentRequirement)?.category || null
+    : null
+  const detectedCategory = requirementCategory || (!categoryPicked && form.name.trim() ? detectCategoryFromName(form.name) : null)
   if (detectedCategory && detectedCategory !== form.category) {
     setForm((f) => ({ ...f, category: detectedCategory }))
   }
@@ -406,10 +411,11 @@ export function ListBusinessModal({ open, onClose }: Props) {
         subcategory: form.subcategory,
         tags: form.tags,
         description: form.description,
+        requirement: contentRequirement,
         city: form.city,
         state: form.state
       }),
-    [form.name, form.category, form.subcategory, form.tags, form.description, form.city, form.state]
+    [form.name, form.category, form.subcategory, form.tags, form.description, contentRequirement, form.city, form.state]
   )
 
   // The best-matching premium template drives the recommendation as soon as
@@ -420,7 +426,8 @@ export function ListBusinessModal({ open, onClose }: Props) {
     category: form.category,
     subcategory: form.subcategory,
     tags: form.tags,
-    description: form.description
+    description: form.description,
+    requirement: contentRequirement
   })
   if (!templatePicked && form.template !== recommendedTemplate) {
     setForm((f) => (f.template === recommendedTemplate ? f : { ...f, template: recommendedTemplate }))
@@ -549,14 +556,15 @@ export function ListBusinessModal({ open, onClose }: Props) {
           description: form.description,
           phone: form.phone,
           email: form.email,
-          whatsapp: form.whatsapp
+          whatsapp: form.whatsapp,
+          requirement: contentRequirement
         },
         direction.content
       ),
     [
       form.name, form.category, form.subcategory, form.tags, form.city, form.state,
       form.address, form.description, form.phone, form.email, form.whatsapp,
-      direction.content
+      contentRequirement, direction.content
     ]
   )
 

@@ -13,6 +13,7 @@ import {
   type AutoContentLink,
   type AutoContentOptions
 } from './website-autocontent'
+import { detectRequirementArchetype, directBusinessWebsite } from './site-engine/ai-director'
 
 export interface RequirementContentInput extends AutoContentInput {
   /** Free-form brief typed by the provider (English or Hinglish). */
@@ -29,6 +30,8 @@ export interface RequirementContentOption {
   focus: string
   /** Requirement cues recognised in the provider's brief. */
   cues: string[]
+  /** Business type recognised from the requirement / details. */
+  detectedType?: string
   copy: SiteCopy
   ctaLabel: string
   ctaUrl: string
@@ -180,6 +183,78 @@ const CUE_RULES: CueRule[] = [
     highlightNote: (ctx) => `Helpful service and after-sales support — ${ctx.contact} for assistance.`,
     faqQuestion: 'Do you provide service and support?',
     faqAnswer: (ctx) => `Yes, service and support are available. ${capitalize(ctx.contact)} for assistance.`
+  },
+  {
+    id: 'home-visit',
+    pattern: /\b(home\s*visit|home\s*visits|on[\s-]?site|at\s+home|site\s*visit|doorstep\s+service|ghar\s*(par|pe|tak))\b/i,
+    label: 'Home / on-site visits',
+    highlightTitle: 'Home & on-site visits',
+    highlightNote: (ctx) => `Home and on-site visits can be arranged — ${ctx.contact} to schedule.`,
+    faqQuestion: 'Do you offer home or on-site visits?',
+    faqAnswer: (ctx) => `Yes, home and on-site visits are available. ${capitalize(ctx.contact)} to schedule a convenient time.`
+  },
+  {
+    id: 'warranty',
+    pattern: /\b(warranty|guarantee|genuine|original|authori[sz]ed|branded|spare\s*parts)\b/i,
+    label: 'Genuine parts & warranty',
+    highlightTitle: 'Genuine parts & warranty support',
+    highlightNote: (ctx) => `Genuine products and warranty support — ${ctx.contact} to know more.`,
+    faqQuestion: 'Are the products genuine and covered by warranty?',
+    faqAnswer: (ctx) => `Yes, genuine products with warranty support are available. ${capitalize(ctx.contact)} for details.`
+  },
+  {
+    id: 'experienced',
+    pattern: /\b(certified|experienced|qualified|expert|specialist|trained|professionals?|chartered\s+accountant|advocate|lawyer|doctor)\b/i,
+    label: 'Experienced professionals',
+    highlightTitle: 'Experienced & qualified team',
+    highlightNote: (ctx) => `Work with an experienced, qualified team — ${ctx.contact} to get started.`,
+    faqQuestion: 'Who will handle my requirement?',
+    faqAnswer: (ctx) => `An experienced team handles every requirement. ${capitalize(ctx.contact)} to discuss your needs.`
+  },
+  {
+    id: 'emi',
+    pattern: /\b(emi|emis|instal?l?ments?|easy\s*finance|no[\s-]?cost\s*emi)\b/i,
+    label: 'Easy EMI options',
+    highlightTitle: 'Easy EMI options',
+    highlightNote: (ctx) => `Ask about easy EMI and instalment options — ${ctx.contact} for details.`,
+    faqQuestion: 'Are EMI or instalment options available?',
+    faqAnswer: (ctx) => `${capitalize(ctx.contact)} to check the EMI and instalment options available for your requirement.`
+  },
+  {
+    id: 'free-consult',
+    pattern: /\b(free\s+(consultation|consult|demo|estimate|quote|trial|delivery|home\s*visit|pickup)|no\s*charge)\b/i,
+    label: 'Free consultation / estimate',
+    highlightTitle: 'Free consultation & estimate',
+    highlightNote: (ctx) => `Free consultation and estimate — ${ctx.contact} to share your requirement.`,
+    faqQuestion: 'Is the consultation or estimate free?',
+    faqAnswer: (ctx) => `${capitalize(ctx.contact)} to share your requirement and ask about the free consultation or estimate.`
+  },
+  {
+    id: 'online-class',
+    pattern: /\b(online\s+(class|classes|course|courses|tuition|training|coaching|session|sessions))\b/i,
+    label: 'Online classes & courses',
+    highlightTitle: 'Online classes available',
+    highlightNote: (ctx) => `Online classes and courses are available — ${ctx.contact} for details.`,
+    faqQuestion: 'Are online classes available?',
+    faqAnswer: (ctx) => `Yes, online classes are available. ${capitalize(ctx.contact)} to know the schedule and fees.`
+  },
+  {
+    id: 'rental',
+    pattern: /\b(rent|rental|rentals|lease|leasing|on\s+hire|hire)\b/i,
+    label: 'Rental & leasing',
+    highlightTitle: 'Rental & leasing options',
+    highlightNote: (ctx) => `Rental and leasing options are available — ${ctx.contact} for availability.`,
+    faqQuestion: 'Do you offer rental or leasing options?',
+    faqAnswer: (ctx) => `Yes, rental and leasing options are available. ${capitalize(ctx.contact)} to check availability.`
+  },
+  {
+    id: 'tax-compliance',
+    pattern: /\b(gst|tax\s*filing|itr|income\s*tax|bookkeeping|accounting|audit|compliance|company\s*registration)\b/i,
+    label: 'Tax & compliance support',
+    highlightTitle: 'Tax, GST & compliance support',
+    highlightNote: (ctx) => `Tax, GST and compliance support — ${ctx.contact} to discuss your requirement.`,
+    faqQuestion: 'Do you help with GST, tax filing and compliance?',
+    faqAnswer: (ctx) => `Yes, tax, GST and compliance support is available. ${capitalize(ctx.contact)} to share your requirement.`
   }
 ]
 
@@ -249,15 +324,20 @@ function extractOfferClause(requirement: string): string {
   return ''
 }
 
+const GENERIC_TOPIC_WORDS = new Set([
+  'firm', 'shop', 'store', 'clinic', 'company', 'business', 'services', 'service', 'centre', 'center',
+  'india', 'indian', 'local', 'near', 'area', 'customers', 'customer', 'online', 'contact', 'details'
+])
+
 function requirementTopics(requirement: string): string[] {
   if (!requirement) return []
+  const acronyms = requirement.match(/\b[A-Z]{2,5}\b/g) || []
+  const words = requirement.toLowerCase().match(/[a-z]{3,}/g) || []
   return Array.from(
-    new Set(
-      requirement
-        .toLowerCase()
-        .match(/[a-z]{4,}/g)
-        ?.filter((word) => !STOP_WORDS.has(word)) || []
-    )
+    new Set([
+      ...acronyms,
+      ...words.filter((word) => !STOP_WORDS.has(word) && !GENERIC_TOPIC_WORDS.has(word))
+    ])
   ).slice(0, 4)
 }
 
@@ -311,7 +391,8 @@ function optionFromBase(
   input: RequirementContentInput,
   cues: CueRule[],
   offerClause: string,
-  topics: string[]
+  topics: string[],
+  detectedType: string
 ): RequirementContentOption {
   const ctx = cueContext(input)
   const city = ctx.city
@@ -420,6 +501,7 @@ function optionFromBase(
     label,
     focus,
     cues: cueLabels,
+    ...(detectedType ? { detectedType } : {}),
     copy,
     ctaLabel: clean(ctaLabel, 40),
     ctaUrl: base.ctaUrl,
@@ -442,7 +524,30 @@ export function generateRequirementContent(
   baseContent?: AutoContent
 ): RequirementContentOption[] {
   const requirement = clean(input.requirement, 600)
-  const base = baseContent || autoSiteContent(input, options)
+  // Recognise the trade from the requirement itself. The wizard starts on
+  // "Grocery & Essentials", so without this every brief would inherit grocery
+  // copy, products and tone regardless of the business the provider described.
+  const requirementMatch = detectRequirementArchetype(requirement)
+  let effectiveInput: RequirementContentInput = input
+  let effectiveOptions: AutoContentOptions = options
+  if (requirementMatch) {
+    const direction = directBusinessWebsite({
+      name: input.name,
+      category: requirementMatch.category,
+      subcategory: input.subcategory,
+      tags: input.tags,
+      description: input.description,
+      requirement,
+      city: input.city,
+      state: input.state
+    })
+    effectiveInput = { ...input, category: requirementMatch.category }
+    effectiveOptions = { ...options, ...direction.content, kindLabel: direction.label }
+  }
+  const detectedType = requirementMatch?.label || clean(effectiveOptions.kindLabel, 80)
+  const base = requirementMatch
+    ? autoSiteContent(effectiveInput, effectiveOptions)
+    : (baseContent || autoSiteContent(effectiveInput, effectiveOptions))
   const cues = detectCues(requirement)
   const offerClause = extractOfferClause(requirement)
   const topics = requirementTopics(requirement)
@@ -452,30 +557,33 @@ export function generateRequirementContent(
     'Trust & Local',
     'Warm, local and confidence-building copy.',
     base,
-    input,
+    effectiveInput,
     cues,
     offerClause,
-    topics
+    topics,
+    detectedType
   )
   const action = optionFromBase(
     'action',
     'Offer & Action',
     'Direct, conversion-focused copy with stronger buttons.',
     base,
-    input,
+    effectiveInput,
     cues,
     offerClause,
-    topics
+    topics,
+    detectedType
   )
   const premium = optionFromBase(
     'premium',
     'Premium & Detail',
     'Polished, descriptive copy for a premium brand feel.',
     base,
-    input,
+    effectiveInput,
     cues,
     offerClause,
-    topics
+    topics,
+    detectedType
   )
 
   const premiumLead = cues.some((cue) => cue.id === 'premium') ||

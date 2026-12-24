@@ -21,6 +21,8 @@ export interface AutoContentInput {
   phone?: string | null
   email?: string | null
   whatsapp?: string | null
+  /** Free-form requirement brief typed in the inbuilt AI content writer. */
+  requirement?: string | null
 }
 
 export interface AutoContentLink {
@@ -68,6 +70,8 @@ export interface AutoContentOptions {
   highlights?: SiteStudioPoint[]
   process?: SiteStudioPoint[]
   faq?: SiteStudioFaq[]
+  /** Human-readable trade label recognised by the AI director. */
+  kindLabel?: string
 }
 
 // One rule per wizard category. These are deliberately plain and factual —
@@ -337,7 +341,7 @@ export function autoSiteContent(
   const email = clean(input.email, 160)
   const place = city ? ` in ${city}` : ''
   const serving = city ? ` Serving ${city}${state ? `, ${state}` : ''}.` : ''
-  const kind = (subcategory || category).toLowerCase()
+  const kind = clean(options.kindLabel, 80).toLowerCase() || (subcategory || category).toLowerCase()
   const offering = (options.offeringNoun?.plural || profile.offeringsNoun.plural).toLowerCase()
   const tags = tagList(input.tags)
   const description = clean(input.description, 1200)
@@ -365,7 +369,7 @@ export function autoSiteContent(
 
   // Footer ----------------------------------------------------------------
   const footerNote = [
-    `${name} · ${subcategory || category}`,
+    `${name} · ${clean(options.kindLabel, 80) || subcategory || category}`,
     city ? `in ${city}.` : '',
     phone ? `Call ${phone}.` : ''
   ].filter(Boolean).join(' ').slice(0, 240)

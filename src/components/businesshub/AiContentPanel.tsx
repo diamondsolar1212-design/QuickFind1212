@@ -56,7 +56,7 @@ export function AiContentPanel({
           id="ai-content-requirement"
           value={requirement}
           onChange={(e) => onRequirementChange(e.target.value)}
-          placeholder="e.g. Highlight home delivery, wholesale orders and Diwali 20% off. Keep the tone local and trustworthy."
+          placeholder="Describe your business and what to highlight — e.g. dental clinic with appointment booking, saree boutique with wedding collection, CA firm for GST & tax filing, or kirana store with home delivery."
           className="min-h-[64px] text-xs bg-background"
           maxLength={600}
         />
@@ -67,6 +67,12 @@ export function AiContentPanel({
 
       {options.length > 0 && (
         <>
+          {selected?.detectedType && (
+            <div className="mt-2 flex items-center gap-1.5 text-[10px]">
+              <span className="font-semibold uppercase tracking-wide text-muted-foreground">Recognised business type:</span>
+              <span className="rounded-full bg-brand/10 px-2 py-0.5 font-semibold text-brand">{selected.detectedType}</span>
+            </div>
+          )}
           <div className="mt-3 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <Label className="text-[10px] font-semibold uppercase tracking-wide">

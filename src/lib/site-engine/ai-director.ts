@@ -50,6 +50,8 @@ export interface DirectorInput {
   subcategory?: string | null
   tags?: string | null
   description?: string | null
+  /** Free-form requirement typed by the provider in the inbuilt AI writer. */
+  requirement?: string | null
   city?: string | null
   state?: string | null
 }
@@ -1380,6 +1382,329 @@ const DIRECTORY_ARCHETYPE_KEYWORDS: Record<string, string[]> = {
   'security-manpower': ['security', 'security systems', 'manpower', 'surveillance', 'safety']
 }
 
+// Extra recognition vocabulary for the free-form requirement brief. This is
+// deliberately kept separate from the existing name/subcategory scoring so
+// older listings classify exactly as before. It covers Indian business types
+// and Hinglish terms across all 38 trade archetypes.
+const REQUIREMENT_ARCHETYPE_KEYWORDS: Record<string, string[]> = {
+  grocery: [
+    'kirana', 'kirana store', 'grocery', 'groceries', 'supermarket', 'super market', 'general store',
+    'provision store', 'ration', 'ration shop', 'daily needs', 'vegetables', 'sabzi', 'fruits', 'phal',
+    'dairy', 'milk', 'doodh', 'paneer', 'ghee', 'staples', 'atta', 'dal', 'chawal', 'rice',
+    'flour mill', 'atta chakki', 'oil mill', 'masala', 'papad', 'pickle', 'achar', 'dry fruit',
+    'dry fruits', 'mini mart', 'mart', 'water supplier', 'water plant', 'mineral water', 'cold storage'
+  ],
+  restaurant: [
+    'restaurant', 'restro', 'dhaba', 'biryani', 'pizza', 'burger', 'dining', 'dine', 'eatery',
+    'food court', 'cuisine', 'thali', 'tiffin', 'tiffin service', 'canteen', 'mess', 'caterer',
+    'catering', 'kebab', 'tandoor', 'tandoori', 'north indian', 'south indian', 'chinese',
+    'punjabi', 'gujarati', 'rajasthani', 'seafood', 'fish', 'chicken', 'mutton', 'meat',
+    'street food', 'chaat', 'pani puri', 'roll', 'momos', 'chowmein', 'shawarma', 'mandi', 'khana'
+  ],
+  'cafe-bakery': [
+    'cafe', 'coffee', 'tea', 'chai', 'tea stall', 'tapri', 'juice', 'juice corner', 'bakery', 'bake',
+    'cake', 'cakes', 'pastry', 'ice cream', 'shake', 'milkshake', 'fast food', 'cloud kitchen',
+    'snacks', 'nashta', 'breakfast', 'sandwich', 'momos'
+  ],
+  sweets: [
+    'sweet shop', 'sweets', 'mithai', 'halwai', 'namkeen', 'confection', 'gift hamper', 'dry fruit',
+    'ladoo', 'barfi', 'peda', 'bakery sweets', 'bengali sweets', 'sweet stall', 'mithai shop',
+    'mithai ki dukan', 'sweet ki dukan'
+  ],
+  fashion: [
+    'boutique', 'saree', 'sari', 'garment', 'garments', 'readymade', 'cloth', 'clothes', 'kapda',
+    'kapde', 'fashion', 'textile', 'tailor', 'tailoring', 'darzi', 'silai', 'clothing', 'apparel',
+    'lehenga', 'kurta', 'suit', 'blouse', 'uniform', 'school uniform', 'shoe', 'shoes', 'footwear',
+    'chappal', 'sandal', 'bag', 'bags', 'purse', 'accessories', 'designer', 'embroidery', 'kadhai'
+  ],
+  jewellery: [
+    'jewellery', 'jewelry', 'jeweller', 'gold', 'sona', 'silver', 'chandi', 'diamond', 'heera',
+    'ornament', 'watch', 'imitation jewellery', 'artificial jewellery', 'bridal jewellery', 'gems',
+    'gemstone', 'ratna', 'kundan', 'polki', 'bangles', 'necklace', 'ring', 'astrologer', 'astrology',
+    'jyotish', 'kundli', 'horoscope', 'janam kundli', 'gem stone consultant'
+  ],
+  'beauty-salon': [
+    'salon', 'saloon', 'beauty parlour', 'beauty parlor', 'parlour', 'parlor', 'makeup', 'hair', 'haircut',
+    'nail', 'skin', 'facial', 'bridal makeup', 'mehendi', 'mehndi', 'barber', 'grooming',
+    'threading', 'waxing', 'salon studio', 'tattoo', 'nail art'
+  ],
+  'spa-wellness': [
+    'spa', 'massage', 'ayurveda', 'ayurvedic', 'wellness', 'yoga', 'meditation', 'naturopathy',
+    'steam', 'aroma therapy', 'nutrition', 'diet', 'panchakarma', 'wellness centre', 'wellness center'
+  ],
+  'gym-fitness': [
+    'gym', 'fitness', 'trainer', 'crossfit', 'zumba', 'aerobics', 'sports academy', 'martial arts',
+    'karate', 'boxing', 'personal training', 'weight loss', 'gymnasium'
+  ],
+  doctors: [
+    'clinic', 'doctor', 'daktar', 'hospital', 'aspatal', 'dental', 'dentist', 'medical', 'diagnostic',
+    'pathology', 'lab', 'blood test', 'scan', 'x-ray', 'physician', 'pediatric', 'child specialist',
+    'ortho', 'derma', 'gynae', 'ent', 'eye clinic', 'physiotherapy', 'physio', 'health checkup',
+    'ambulance', 'oxygen', 'hearing aid', 'blood bank', 'nursing home', 'maternity', 'ivf',
+    'ayurvedic doctor', 'homeopathy doctor', 'vaccination', 'dental clinic', 'dentist', 'physiotherapist',
+    'cardiologist', 'dermatologist', 'gynaecologist', 'gynecologist', 'paediatrician', 'pediatrician',
+    'orthopaedic', 'orthopedic', 'neurologist', 'eye specialist', 'surgeon', 'medical lab'
+  ],
+  pharmacy: [
+    'pharmacy', 'chemist', 'medical store', 'medicine', 'dawai', 'drug store', 'surgical',
+    'medical equipment', 'health supplement', 'ayurvedic store', 'generic medicine', 'medical shop',
+    'medicine shop', 'medical dukan', 'medical ki dukan', 'dawai ki dukan', 'dawai shop'
+  ],
+  'home-services': [
+    'plumber', 'plumbing', 'electrician', 'electrical', 'mistri', 'carpenter', 'carpentry', 'badhai',
+    'painter', 'painting', 'pest control', 'cleaning', 'house cleaning', 'sofa cleaning',
+    'appliance repair', 'ac repair', 'ac service', 'fridge repair', 'washing machine repair',
+    'ro repair', 'ro service', 'water purifier', 'handyman', 'home service', 'technician', 'repair',
+    'mobile repair', 'laptop repair', 'tv repair', 'gas stove repair', 'geyser repair',
+    'inverter repair', 'welding', 'fabrication', 'borewell', 'motor repair', 'on-site service'
+  ],
+  'interior-design': [
+    'interior', 'interior designer', 'interior decorator', 'architect', 'architecture', 'renovation',
+    'modular kitchen', 'wardrobe', 'false ceiling', 'home decorator', 'turnkey interior', 'vastu',
+    '3d design', 'interior design'
+  ],
+  'construction-materials': [
+    'construction', 'contractor', 'civil contractor', 'thekedar', 'raj mistri', 'cement', 'steel',
+    'sariya', 'bricks', 'eent', 'sand', 'reti', 'tiles', 'marble', 'granite', 'hardware',
+    'building material', 'paint', 'plywood', 'aluminium', 'glass', 'scaffolding', 'concrete', 'rmc'
+  ],
+  'real-estate': [
+    'real estate', 'property', 'property dealer', 'broker', 'dalal', 'realtor', 'builder',
+    'developer', 'flat', 'apartment', 'plot', 'land', 'zameen', 'makan', 'house', 'rent', 'rental',
+    'kiraya', 'pg', 'hostel', 'commercial space', 'shop', 'office space', 'site visit'
+  ],
+  automobile: [
+    'car', 'bike', 'bicycle', 'cycle', 'rickshaw', 'motor', 'automobile', 'vehicle', 'garage', 'gadi', 'gaadi', 'tyre', 'tire',
+    'puncture', 'showroom', 'scooter', 'motorcycle', 'car wash', 'detailing', 'spare parts',
+    'workshop', 'denter', 'denting', 'wheel alignment', 'car repair', 'bike repair', 'two wheeler',
+    'cycle repair', 'bicycle repair'
+  ],
+  electronics: [
+    'electronic', 'electronics', 'mobile', 'mobile shop', 'smartphone', 'laptop', 'computer', 'tv',
+    'television', 'appliance', 'fridge', 'washing machine', 'ac', 'cooler', 'gadget', 'inverter',
+    'camera', 'printer', 'scanner', 'cctv', 'ac dealer', 'audio', 'video', 'speaker', 'mixer',
+    'mobile recharge', 'computer sales', 'mobile accessories', 'home appliances'
+  ],
+  'software-digital': [
+    'software', 'website', 'web design', 'web development', 'app development', 'digital marketing',
+    'seo', 'social media', 'it company', 'erp', 'crm', 'cloud', 'hosting', 'cyber cafe',
+    'billing software', 'graphic design', 'website design', 'it services', 'call center',
+    'call centre', 'bpo', 'kpo', 'data entry', 'back office'
+  ],
+  'b2b-industrial': [
+    'wholesale', 'wholesaler', 'supplier', 'distributor', 'manufacturer', 'factory', 'industrial',
+    'machinery', 'machine', 'parts', 'spares', 'tools', 'chemical', 'chemicals', 'plastic', 'metal',
+    'steel supplier', 'exporter', 'importer', 'raw material', 'bulk', 'trading', 'trading company',
+    'mill', 'plant', 'power tools', 'hardware supplier', 'manufacturing', 'dyes', 'solvents',
+    'mechanical parts', 'bearings', 'gears', 'fasteners', 'lab equipment', 'laboratory equipment',
+    'scientific instruments', 'telecom equipment', 'router', 'paper mill', 'paper products',
+    'metals', 'alloys', 'minerals', 'iron ore', 'hand tools', 'machine tools', 'cnc', 'lathe',
+    'fabrication', 'welding', 'engineering services', 'leather', 'leather goods', 'product rental',
+    'equipment rental', 'rental service', 'rail', 'shipping', 'aviation', 'airline', 'r&d',
+    'testing lab', 'research lab', 'media', 'advertising', 'publishing', 'newspaper', 'public relations',
+    'packaging machine', 'packaging machinery'
+  ],
+  'packaging-printing': [
+    'packaging', 'packaging box', 'packaging boxes', 'printing', 'printing press', 'printer', 'corrugated', 'box', 'carton', 'label', 'stationery',
+    'signage', 'flex', 'flex printing', 'brochure', 'visiting card', 'offset', 'screen printing',
+    'digital printing', 'photocopy', 'xerox', 'paper', 'banner', 'hoarding', 't-shirt printing',
+    'mug printing', 'printing press'
+  ],
+  agriculture: [
+    'agriculture', 'farmer', 'kisan', 'kheti', 'farming', 'seeds', 'beej', 'fertilizer', 'khad',
+    'pesticide', 'tractor', 'irrigation', 'nursery', 'plant', 'plants', 'garden', 'agro',
+    'farm equipment', 'dairy farm', 'poultry', 'poultry farm', 'fish farm', 'horticulture',
+    'harvesting', 'harvester', 'sprinkler', 'drip irrigation'
+  ],
+  logistics: [
+    'transport', 'transporter', 'logistics', 'courier', 'packers', 'movers', 'packers and movers',
+    'cargo', 'shipping', 'taxi', 'cab', 'car rental', 'fleet', 'warehouse', 'delivery service',
+    'truck', 'tempo', 'goods transport', 'express delivery', 'freight', 'air cargo', 'sea freight'
+  ],
+  education: [
+    'school', 'academy', 'coaching', 'tuition', 'tuition classes', 'institute', 'college', 'learning',
+    'classes', 'tutorial', 'tution', 'spoken english', 'ielts', 'coding class', 'music class', 'dance class',
+    'art class', 'play school', 'preschool', 'daycare', 'kindergarten', 'vidyalaya', 'pathshala',
+    'university', 'computer classes', 'computer institute', 'driving school', 'stitching classes',
+    'tailoring classes', 'exam prep', 'neet', 'jee', 'upsc', 'board exam', 'study centre'
+  ],
+  'travel-hotel': [
+    'travel', 'tourism', 'tour', 'holiday', 'trip', 'visa', 'ticket', 'flight', 'honeymoon',
+    'tour package', 'travel agency', 'itinerary', 'travel agent', 'cab booking', 'bus booking',
+    'pilgrimage', 'yatra'
+  ],
+  'wedding-events': [
+    'wedding', 'shaadi', 'shadi', 'marriage', 'event', 'decorator', 'decoration', 'tent house',
+    'tent', 'caterer', 'catering', 'planner', 'event planner', 'invitation', 'birthday', 'party',
+    'anchor', 'dj', 'sound', 'light', 'banquet hall', 'venue', 'mehendi', 'haldi', 'engagement',
+    'reception', 'anniversary', 'stage decoration', 'balloon decoration'
+  ],
+  photography: [
+    'photography', 'photographer', 'photo studio', 'videography', 'videographer', 'drone', 'album',
+    'cinematic', 'pre wedding', 'pre-wedding', 'product shoot', 'portrait studio',
+    'wedding photographer', 'video editing'
+  ],
+  'professional-services': [
+    'chartered accountant', 'ca firm', 'ca', 'accountant', 'accounting', 'tax consultant', 'tax',
+    'gst', 'audit', 'lawyer', 'advocate', 'vakil', 'legal', 'consultant', 'consulting',
+    'company registration', 'compliance', 'company secretary', 'notary', 'immigration', 'typing',
+    'dtp', 'translation', 'hr', 'human resource', 'human resources', 'recruitment agency',
+    'staffing agency', 'placement agency', 'job consultancy', 'manpower consultancy',
+    'recruitment', 'staffing', 'placement'
+  ],
+  'finance-insurance': [
+    'finance', 'loan', 'insurance', 'insurance agent', 'car insurance', 'bike insurance',
+    'life insurance', 'health insurance', 'general insurance', 'mutual fund', 'investment', 'bank',
+    'credit', 'stock broker', 'financial advisor', 'wealth', 'chit fund', 'emi', 'credit card',
+    'gold loan', 'home loan', 'car loan', 'personal loan'
+  ],
+  'furniture-decor': [
+    'furniture', 'sofa', 'bed', 'mattress', 'home decor', 'curtain', 'carpet', 'lighting', 'decor',
+    'handicraft', 'handicrafts', 'handmade', 'pottery', 'painting', 'artisan', 'wood work',
+    'wall painting', 'mirror', 'photo frame', 'clock', 'showpiece', 'jute', 'cane', 'bamboo',
+    'wooden furniture', 'office furniture'
+  ],
+  'laundry-cleaning': [
+    'laundry', 'dry clean', 'dry cleaning', 'washing', 'ironing', 'dhobi', 'cleaning', 'cleaning service',
+    'home cleaning', 'house cleaning', 'office cleaning', 'housekeeping', 'sanitization', 'deep clean',
+    'laundry service', 'steam ironing', 'carpet cleaning', 'water tank cleaning', 'sofa shampoo',
+    'sofa cleaning'
+  ],
+  pets: [
+    'pet', 'pets', 'pet shop', 'dog', 'cat', 'veterinary', 'vet', 'veterinarian', 'pet clinic',
+    'pet grooming', 'dog grooming', 'cat grooming', 'aquarium', 'pet food', 'bird shop',
+    'pet accessories'
+  ],
+  'books-sports': [
+    'book store', 'book shop', 'books', 'stationery', 'stationery shop', 'sports', 'sports shop',
+    'sports equipment', 'toy', 'toys', 'toy shop', 'music instrument', 'musical instruments',
+    'hobby'
+  ],
+  'security-manpower': [
+    'security', 'security guard', 'guards', 'manpower', 'staffing', 'recruitment', 'placement',
+    'facility management', 'housekeeping agency', 'security agency', 'bouncer', 'security services'
+  ],
+  'ngo-social': [
+    'ngo', 'trust', 'foundation', 'charity', 'social', 'welfare', 'religious', 'temple', 'mandir',
+    'church', 'mosque', 'masjid', 'gurudwara', 'community', 'ashram', 'club', 'society',
+    'ngo registration'
+  ],
+  'hotel-stay': [
+    'hotel', 'hotels', 'resort', 'guest house', 'guesthouse', 'homestay', 'lodge', 'rooms', 'stay',
+    'accommodation', 'dharamshala', 'service apartment', 'banquet', 'banquet hall', 'wedding venue',
+    'convention', 'lodge rooms'
+  ],
+  'solar-energy': [
+    'solar', 'solar panel', 'solar panels', 'rooftop solar', 'solar installation', 'inverter',
+    'battery', 'renewable energy', 'ev charger', 'solar water heater', 'net metering', 'solar company',
+    'ups', 'battery shop', 'power backup'
+  ],
+  'florist-gifts': [
+    'florist', 'flower shop', 'flowers', 'phool', 'bouquet', 'flower decoration', 'wedding flowers',
+    'gift', 'gift shop', 'gift store', 'gifts', 'gift hamper', 'gift hampers', 'hampers', 'balloons',
+    'gift items'
+  ]
+}
+
+// High-confidence service words that should beat a product word mentioned in
+// the same brief ("car and bike insurance" is an insurance business, not a
+// garage; "car loan" is finance, not an automobile showroom).
+const REQUIREMENT_STRONG_SIGNALS: Record<string, RegExp> = {
+  grocery: /\b(kirana|grocery|groceries|supermarket|provision store|general store|ration shop|sabzi|daily needs)\b/i,
+  restaurant: /\b(restaurant|restro|dhaba|biryani|dining|dine|eatery|thali|tiffin|food court|north indian|south indian|chinese food)\b/i,
+  'cafe-bakery': /\b(cafe|coffee shop|bakery|bakehouse|pastry|ice cream parlour|ice cream parlor|juice corner|tea stall)\b/i,
+  sweets: /\b(sweet shop|mithai|halwai|namkeen shop|confectionery)\b/i,
+  fashion: /\b(boutique|saree|sari|sarees|garments?|tailor|tailoring|darzi|silai|fashion|textile|lehenga|kurta|readymade|clothes|kapda|kapde|uniform|footwear)\b/i,
+  jewellery: /\b(jewellery|jewelry|jeweller|gold shop|silver shop|gold jewellery|silver jewellery|ornament|kundan|polki|bangles|diamond ring|astrologer|astrology|kundli|horoscope)\b/i,
+  'beauty-salon': /\b(salon|saloon|beauty parlour|beauty parlor|parlour|parlor|makeup|bridal makeup|mehendi|mehndi|barber)\b/i,
+  'spa-wellness': /\b(spa|massage|yoga|wellness|ayurveda|ayurvedic|panchakarma)\b/i,
+  'gym-fitness': /\b(gym|fitness|workout|crossfit|zumba|personal training|weight loss)\b/i,
+  doctors: /\b(clinic|doctor|dental|dentist|hospital|physician|physio|physiotherapist|cardiologist|dermatologist|gynaecologist|gynecologist|paediatrician|pediatrician|orthopaedic|orthopedic|neurologist|eye specialist|surgeon)\b/i,
+  pharmacy: /\b(pharmacy|chemist|medical store|medical shop|medical dukan|medical ki dukan|dawai|dawai shop|medicine shop|drug store)\b/i,
+  'home-services': /\b(plumber|plumbing|electrician|carpenter|painter|painting|welding|borewell|pest control|ac repair|ac service|fridge repair|washing machine repair|ro service|ro repair|water purifier|mobile repair|laptop repair|tv repair|watch repair|shoe repair|umbrella repair|home service|handyman|repair service|technician)\b/i,
+  'interior-design': /\b(interior designer|interior decorator|interior design|architect|architecture|modular kitchen)\b/i,
+  'construction-materials': /\b(construction|contractor|cement|steel|sariya|bricks|building material|hardware|plywood|thekedar)\b/i,
+  'real-estate': /\b(real estate|property dealer|property broker|property|flat|apartment|plot|rental property|house rent|shop rent|home rental|flat rent|broker|dalal|site visit)\b/i,
+  automobile: /\b(car showroom|car dealer|car repair|car service|car wash|garage|automobile|vehicle|tyre|tire|puncture|denting|wheel alignment|bike showroom|bike service|bike repair|two[\s-]?wheeler|motorcycle|scooter|bicycle|cycles?|rickshaw)\b/i,
+  electronics: /\b(electronics|mobile shop|smartphone|laptop shop|computer shop|appliance|television|home theatre|gadget)\b/i,
+  'finance-insurance': /\b(insurance|loan|mutual fund|stock broker|credit card|chit fund|finance|emi)\b/i,
+  'professional-services': /\b(gst|tax filing|income tax|itr|audit|accounting|bookkeeping|lawyer|advocate|vakil|legal|compliance|company registration|chartered accountant|ca firm|human resources?|hr consultancy|recruitment agency|staffing agency|placement agency|job consultancy)\b/i,
+  logistics: /\b(courier|transport|logistics|packers|movers|cargo|shipping|taxi|cab|car rental|bike rental|truck|freight|warehouse)\b/i,
+  photography: /\b(photographer|photography|videographer|videography|photo studio|video editing)\b/i,
+  'travel-hotel': /\b(travel|tour operator|tour package|holiday|visa|ticket|flight|honeymoon|yatra|pilgrimage|itinerary)\b/i,
+  'hotel-stay': /\b(hotel|resort|homestay|guest house|lodge|accommodation|rooms|stay)\b/i,
+  education: /\b(coaching|tuition|tution|classes|school|college|academy|institute|training|education|driving school|study centre|study center)\b/i,
+  'wedding-events': /\b(wedding|shaadi|shadi|marriage|event planner|tent house|decoration|banquet|dj|anchor)\b/i,
+  agriculture: /\b(agriculture|farming|farmer|kisan|kheti|dairy farm|poultry farm|fish farm|seeds|fertilizer|tractor|nursery|horticulture)\b/i,
+  'packaging-printing': /\b(printing|printing press|packaging|photocopy|xerox|flex|banner|carton|label)\b/i,
+  'security-manpower': /\b(security|guard|manpower|staffing|recruitment|placement)\b/i,
+  'laundry-cleaning': /\b(laundry|dry clean|dry cleaning|dhobi|ironing|housekeeping|deep clean|sanitization|home cleaning|house cleaning|office cleaning|sofa cleaning)\b/i,
+  'software-digital': /\b(software|software company|it company|it services|app development|mobile app development|web development company|website development company|website design company|digital marketing agency|digital marketing company|seo services|erp|crm|call center|call centre|bpo|kpo)\b/i,
+  'solar-energy': /\b(solar|inverter|battery|power backup|renewable energy)\b/i,
+  'florist-gifts': /\b(florist|flower|flowers|bouquet|gift hamper|balloons|phool)\b/i,
+  'books-sports': /\b(book store|book shop|books shop|stationery shop|stationery store|sports shop|sports store|sports goods|sports equipment|cricket bat|football|badminton|toy shop|toys shop)\b/i,
+  pets: /\b(pet|pets|veterinary|vet|dog grooming|cat grooming|aquarium)\b/i
+}
+
+// Every requirement mentions "website" or "site"; those words must never make
+// the brief look like an IT/software business on their own.
+const IGNORED_REQUIREMENT_KEYWORDS = new Set([
+  'website', 'site', 'web', 'online', 'app', 'digital', 'service', 'services',
+  'business', 'company', 'shop', 'store', 'india', 'indian', 'local'
+])
+
+function requirementArchetypeScore(archetype: Archetype, requirement: string): number {
+  if (!requirement) return 0
+  const keywords = new Set([
+    ...archetype.keywords,
+    ...playbookKeywords(archetype.id),
+    ...(REQUIREMENT_ARCHETYPE_KEYWORDS[archetype.id] || [])
+  ])
+  let score = 0
+  for (const keyword of keywords) {
+    const k = keyword.toLowerCase()
+    if (!k || IGNORED_REQUIREMENT_KEYWORDS.has(k)) continue
+    if (keywordHit(requirement, k)) score += k.includes(' ') ? 8 : 5
+  }
+  const strong = REQUIREMENT_STRONG_SIGNALS[archetype.id]
+  if (strong) {
+    const strongMatch = strong.exec(requirement)
+    if (strongMatch) {
+      score += 16
+      // The trade written first in the brief is usually its main subject
+      // ("mithai ki dukan aur gift hamper" is a sweet shop, not a gift shop).
+      if (strongMatch.index === 0) score += 3
+    }
+  }
+  return score
+}
+
+export interface RequirementArchetypeMatch {
+  id: string
+  label: string
+  category: string
+  score: number
+}
+
+/**
+ * Recognises the business type from a free-form requirement brief alone.
+ * Used by the wizard and the inbuilt AI content writer so grocery (the default
+ * category) never leaks into a clinic, boutique, CA firm or any other trade.
+ */
+export function detectRequirementArchetype(requirement: string | null | undefined): RequirementArchetypeMatch | null {
+  const text = String(requirement || '').toLowerCase().trim()
+  if (!text) return null
+  let best: RequirementArchetypeMatch | null = null
+  for (const archetype of ARCHETYPES) {
+    if (archetype.id === 'other') continue
+    const score = requirementArchetypeScore(archetype, text)
+    if (score >= 5 && (!best || score > best.score)) {
+      best = { id: archetype.id, label: archetype.label, category: archetype.category, score }
+    }
+  }
+  return best
+}
+
 function isDirectoryOnlyCategory(category: string): boolean {
   const info = categoryInfo(category)
   return !!info && info.group !== 'quickfind'
@@ -1438,6 +1763,7 @@ function scoreArchetype(archetype: Archetype, input: DirectorInput): number {
   const subcategory = String(input.subcategory || '').toLowerCase()
   const tags = String(input.tags || '').toLowerCase()
   const description = String(input.description || '').toLowerCase()
+  const requirement = String(input.requirement || '').toLowerCase()
   const category = String(input.category || '').trim().toLowerCase()
 
   let score = 0
@@ -1446,6 +1772,12 @@ function scoreArchetype(archetype: Archetype, input: DirectorInput): number {
     if (keywordHit(subcategory, keyword)) score += directoryMode ? 5 : 4
     if (keywordHit(tags, keyword)) score += 2
     if (keywordHit(description, keyword)) score += 1
+  }
+  // The provider's free-form requirement is the clearest signal of the trade.
+  // It is scored against the wider Indian-business vocabulary above and wins
+  // over the wizard's default "Grocery & Essentials" category.
+  if (requirement) {
+    score += requirementArchetypeScore(archetype, requirement)
   }
   // For the newly added directories the selected category is a strong signal
   // of the right website, so score it alongside the subcategory (once per
@@ -1484,7 +1816,7 @@ function pickOfferings(archetype: Archetype, input: DirectorInput): DirectorOffe
     keywords: item.keywords
   }))
   const pool = [...core, ...extras]
-  const haystack = [input.name, input.subcategory, input.tags, input.description, input.category]
+  const haystack = [input.name, input.subcategory, input.tags, input.description, input.category, input.requirement]
     .map((value) => String(value || '').toLowerCase())
     .join(' ')
   const ranked = pool
@@ -1570,7 +1902,8 @@ export function directBusinessWebsite(input: DirectorInput): BusinessDirection {
       announcement,
       highlights,
       process,
-      faq
+      faq,
+      kindLabel: archetype.label
     },
     offerings,
     heroCategory: archetype.category,

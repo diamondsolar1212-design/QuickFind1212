@@ -2,6 +2,8 @@
 // The HTML files live untouched in public/premium-templates/<id>/index.html.
 // This module is client-safe (no fs) so pickers and thumbnails can use it.
 
+import { detectRequirementArchetype } from '../site-engine/ai-director'
+
 export interface PremiumTemplateMeta {
   id: string
   name: string
@@ -3227,6 +3229,120 @@ const PREMIUM_OVERRIDES: Array<[RegExp, string]> = [
   [/coaching|school|college|academy|tuition|institute/i, '08-education']
 ]
 
+// Premium template matched to each trade archetype recognised from the
+// provider's requirement brief. This keeps the AI-design card, the generated
+// copy and the recommended template on the same business type instead of
+// falling back to the default Grocery template.
+const ARCHETYPE_PREMIUM_TEMPLATE: Record<string, string> = {
+  grocery: '59-housewares',
+  restaurant: '02-restaurant',
+  'cafe-bakery': '02-restaurant',
+  sweets: '02-restaurant',
+  fashion: '14-apparel',
+  jewellery: '01-gems-jewellery',
+  'beauty-salon': '04-cosmetics',
+  'spa-wellness': '27-ayurveda',
+  'gym-fitness': '54-fitness',
+  doctors: '52-clinic',
+  pharmacy: '11-pharma',
+  'home-services': '56-home-services',
+  'interior-design': '44-architecture',
+  'construction-materials': '05-construction',
+  'real-estate': '05-construction',
+  automobile: '10-automobile',
+  electronics: '15-electronics',
+  'software-digital': '03-it-solutions',
+  'b2b-industrial': '13-industrial-supplies',
+  'packaging-printing': '16-packaging',
+  agriculture: '09-agriculture',
+  logistics: '38-logistics',
+  education: '08-education',
+  'travel-hotel': '07-travel-tourism',
+  'wedding-events': '35-events-weddings',
+  photography: '35-events-weddings',
+  'professional-services': '39-business-audit',
+  'finance-insurance': '40-financial-legal',
+  'furniture-decor': '20-furniture',
+  'laundry-cleaning': '47-housekeeping',
+  pets: '52-clinic',
+  'books-sports': '23-books-stationery',
+  'security-manpower': '28-security-systems',
+  'ngo-social': '35-events-weddings',
+  'hotel-stay': '53-accommodation',
+  'solar-energy': '51-electrical-equipment',
+  'florist-gifts': '58-handicrafts'
+}
+
+// Some archetypes cover several IndiaMART-style industries. These finer rules
+// pick the most specific premium template within the recognised archetype.
+const REQUIREMENT_TEMPLATE_REFINEMENTS: Record<string, Array<[RegExp, string]>> = {
+  'b2b-industrial': [
+    [/\b(call\s*cent(er|re)|bpo|kpo|data\s*entry|back\s*office)\b/i, '41-callcenter-bpo'],
+    [/\b(chemical|chemicals|dyes?|solvents?)\b/i, '17-chemicals'],
+    [/\b(r&d|research\s*(lab|and\s*development)|testing\s*lab)\b/i, '43-rd-labs'],
+    [/\b(lab\s*instruments?|laboratory\s*(equipment|instruments?)|scientific\s*instruments?)\b/i, '19-lab-instruments'],
+    [/\b(pcb|electronic\s*components?|semiconductor|circuit\s*boards?)\b/i, '50-electronics-components'],
+    [/\b(telecom\s*equipment|routers?|network\s*equipment|modem)\b/i, '30-telecom-equipment'],
+    [/\b(media|public\s*relations?|publishing|newspaper|magazine)\b/i, '33-media-pr'],
+    [/\b(paper\s*mill|paper\s*products?|paper\s*manufactur)\b/i, '31-paper-products'],
+    [/\b(metals?|alloys?|minerals?|iron\s*ore|steel\s*supplier|copper|aluminium)\b/i, '60-metals-minerals'],
+    [/\b(hand\s*tools?|power\s*tools?|machine\s*tools?)\b/i, '61-hand-tools'],
+    [/\b(engineering\s*services?|fabrication|welding|cnc\s*job)\b/i, '25-engineering-services'],
+    [/\b(machinery|packaging\s*machine|cnc|lathe|industrial\s*machine)\b/i, '12-machinery'],
+    [/\b(mechanical\s*parts?|bearings?|gears?|fasteners?|spare\s*parts?)\b/i, '18-mechanical-parts'],
+    [/\b(rental|rentals|leasing|on\s*hire)\b/i, '37-rentals'],
+    [/\b(rail|shipping|aviation|airline|air\s*cargo|freight\s*forwarder)\b/i, '46-rail-shipping-aviation'],
+    [/\b(leather|leather\s*goods)\b/i, '48-leather'],
+    [/\b(bags?|wallets?|belts?)\b/i, '32-bags-wallets']
+  ],
+  'software-digital': [
+    [/\b(call\s*cent(er|re)|bpo|kpo|data\s*entry|back\s*office)\b/i, '41-callcenter-bpo'],
+    [/\b(isp|broadband|telecom\s*services?|internet\s*service|voip)\b/i, '36-telecom-services']
+  ],
+  'professional-services': [
+    [/\b(hr|human\s*resources?|recruitment|staffing|placement|job\s*consultancy)\b/i, '45-hr-recruitment']
+  ],
+  doctors: [
+    [/\b(diagnostic|diagnostics|pathology|blood\s*test|scan\s*cent(er|re)|lab\s*report|medical\s*lab|x-?ray|radiology)\b/i, '06-diagnostics'],
+    [/\b(dental|clinic|doctor|hospital|physician|physio|physiotherapist)\b/i, '52-clinic']
+  ],
+  'security-manpower': [
+    [/\b(cctv|security|guards?|bouncers?|surveillance)\b/i, '28-security-systems'],
+    [/\b(hr|human\s*resources?|recruitment|staffing|placement|manpower)\b/i, '45-hr-recruitment']
+  ],
+  automobile: [
+    [/\b(two[\s-]?wheelers?|motor\s?cycles?|scooters?|bikes?|puncture|tyre|tire|denting|wheel\s*alignment)\b/i, '57-two-wheelers'],
+    [/\b(bicycles?|cycles?|rickshaws?)\b/i, '42-bicycles']
+  ],
+  'books-sports': [
+    [/\b(sports?|toys?|games?|cricket\s*bat|football|badminton)\b/i, '29-sports-toys'],
+    [/\b(books?|stationery)\b/i, '23-books-stationery']
+  ],
+  'furniture-decor': [
+    [/\b(handicrafts?|handmade|artisans?|pottery|decoratives?|home\s*decor|wall\s*art)\b/i, '58-handicrafts'],
+    [/\b(furniture|sofa|mattress|curtain|bedsheet|furnishing)\b/i, '20-furniture']
+  ],
+  'construction-materials': [
+    [/\b(marble|granite|stones?|tiles?)\b/i, '34-marble-stones']
+  ],
+  logistics: [
+    [/\b(rail|shipping\s*line|aviation|airline|air\s*cargo|freight\s*forwarder)\b/i, '46-rail-shipping-aviation']
+  ],
+  'home-services': [
+    [/\b(cleaning|housekeeping|laundry|dry\s*clean|dhobi|sanitization)\b/i, '47-housekeeping']
+  ]
+}
+
+function requirementTemplate(requirement: string): string | null {
+  if (!requirement) return null
+  const match = detectRequirementArchetype(requirement)
+  if (!match) return null
+  for (const [re, id] of REQUIREMENT_TEMPLATE_REFINEMENTS[match.id] || []) {
+    if (re.test(requirement)) return id
+  }
+  return ARCHETYPE_PREMIUM_TEMPLATE[match.id] || null
+}
+
 function normKey(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9&]+/g, ' ').replace(/\s+/g, ' ').trim()
 }
@@ -3238,19 +3354,23 @@ export function pickPremiumTemplate(input: {
   subcategory?: string | null
   tags?: string | null
   description?: string | null
+  requirement?: string | null
 }): string {
   const category = normKey(String(input.category || ''))
   const sub = String(input.subcategory || '')
   const tags = String(input.tags || '')
   const name = String(input.name || '')
   const desc = String(input.description || '')
+  const requirement = String(input.requirement || '')
   const strong = [sub, name, tags, desc].join(' ')
   for (const [re, id] of PREMIUM_OVERRIDES) {
     if (re.test(strong)) return id
   }
+  const requirementTemplateId = requirementTemplate(requirement)
+  if (requirementTemplateId) return requirementTemplateId
   const mapped = PREMIUM_CATEGORY_MAP[category]
   if (mapped) return mapped
-  const haystack = [category, sub, tags, name, desc].join(' ').toLowerCase()
+  const haystack = [category, sub, tags, name, desc, requirement].join(' ').toLowerCase()
   let best = '59-housewares'
   let bestScore = 0
   for (const tpl of PREMIUM_TEMPLATES) {
@@ -3301,6 +3421,7 @@ export function premiumCategoryForBusiness(input: {
   subcategory?: string | null
   tags?: string | null
   description?: string | null
+  requirement?: string | null
 }): string {
   return premiumTemplateCategory(pickPremiumTemplate(input))
 }
