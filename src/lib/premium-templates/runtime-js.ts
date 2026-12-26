@@ -251,9 +251,32 @@ function bindContact(){
 }
 
 /* ---------- 4. hero / gallery / image paths ---------- */
+function enhanceHeroBleed(){
+  var hero = document.querySelector('#page-home section.hero, #page-home .hero, section.hero, .hero:not(.page-hero)');
+  if(!hero || hero.closest('.page-hero')) return;
+  var media = hero.querySelector('.hero__media, .hero-art, .hero-visual');
+  var img = media ? media.querySelector('img') : null;
+  if(!media || !img) return;
+  hero.classList.add('ps-hero-cinematic');
+  media.classList.add('ps-hero-media');
+  try{
+    img.setAttribute('loading', 'eager');
+    img.setAttribute('fetchpriority', 'high');
+  }catch(e){}
+}
 function bindHero(){
+  enhanceHeroBleed();
   if(!CFG.heroImgs.length) return;
   var hero = CFG.heroImgs[0];
+  var homeHero = document.querySelector('#page-home section.hero, #page-home .hero, section.hero, .hero:not(.page-hero)');
+  if(homeHero && !homeHero.closest('.page-hero') && !homeHero.querySelector('.hero-bg,.hero__bg,img')){
+    try{
+      var bg = window.getComputedStyle(homeHero).backgroundImage || '';
+      if(bg.indexOf('url(') >= 0){
+        homeHero.style.backgroundImage = bg.replace(/url\((?:"|')?[^)]*(?:"|')?\)/g, 'url("' + hero.replace(/"/g, '%22') + '")');
+      }
+    }catch(e){}
+  }
   each(document.querySelectorAll('.hero-bg'), function(el){
     if(el.querySelector('img')) return;
     el.style.backgroundImage = 'url("' + hero.replace(/"/g, '%22') + '")';
