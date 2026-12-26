@@ -2,7 +2,15 @@
 // No AI call: every option is derived from the business name, the chosen
 // category and the location, so it works offline and is fully deterministic.
 
-import { categoryInfo } from './marketplace-taxonomy'
+import { categoryInfo, MARKETPLACE_CATEGORIES } from './marketplace-taxonomy'
+import {
+  CURATED_BUSINESS_TYPES,
+  defaultRecordForCategory,
+  normalizeBusinessText,
+  recordsForCategory,
+  resolveBusinessType,
+  type BusinessTypeRecord
+} from './business-database'
 
 export interface BusinessDetailSuggestions {
   /** Categories worth offering, best match first. */
@@ -13,13 +21,22 @@ export interface BusinessDetailSuggestions {
   tags: string[]
   /** Three ready-to-use descriptions. */
   descriptions: string[]
+  /** Recognised business type from the big offline business database. */
+  detectedType?: string
+  /** Design Director archetype recognised for the listing. */
+  archetypeId?: string
 }
 
 export interface SuggestionInput {
   name: string
   category: string
+  subcategory?: string
   city?: string
   state?: string
+  /** Free-form AI requirement / brief typed by the provider. */
+  requirement?: string
+  /** True once the provider picked a category by hand, so it is not overridden. */
+  categoryLocked?: boolean
 }
 
 // Name keywords → category. Matching is whole-word (with a plural tolerance) so
@@ -203,10 +220,98 @@ const OFFERINGS: Record<string, string> = {
 const DEFAULT_TAGS = TAGS.Other
 const DEFAULT_OFFERINGS = OFFERINGS.Other
 
-/** Best category match for a business name, or null when nothing matches. */
+// Normalised category lookup so "furniture & supplies", "Furniture and Supplies"
+// and other loose spellings all map back to the canonical taxonomy name.
+const CATEGORY_NAME_MAP = new Map<string, string>(
+  MARKETPLACE_CATEGORIES.map((category) => [normalizeBusinessText(category.name), category.name] as const)
+)
+CATEGORY_NAME_MAP.set('others', 'Other')
+CATEGORY_NAME_MAP.set('other', categoryInfo('Other')?.name || 'Other')
+
+function canonicalCategory(value: string | null | undefined): string | null {
+  const info = categoryInfo(String(value || ''))
+  if (info) return info.name
+  const norm = normalizeBusinessText(value)
+  if (!norm) return null
+  return CATEGORY_NAME_MAP.get(norm) || null
+}
+
+function unique(values: Array<string | null | undefined>): string[] {
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const value of values) {
+    const text = String(value || '').trim()
+    if (!text) continue
+    const key = text.toLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(text)
+  }
+  return out
+}
+
+function relevanceTokens(query: string): string[] {
+  const norm = normalizeBusinessText(query)
+  if (!norm) return []
+  return Array.from(new Set(
+    norm
+      .split(' ')
+      .filter((token) => token.length >= 3 && !['the', 'and', 'for', 'with', 'shop', 'store', 'service', 'services', 'centre', 'center', 'company', 'business', 'india', 'indian', 'local'].includes(token))
+  ))
+}
+
+function rankSubcategories(list: string[], tokens: string[]): string[] {
+  if (tokens.length === 0) return list
+  return list
+    .map((item, index) => {
+      const norm = normalizeBusinessText(item)
+      const score = tokens.reduce((sum, token) => sum + (norm.includes(token) ? token.length : 0), 0)
+      return { item, index, score }
+    })
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((row) => row.item)
+}
+
+function bestRecordForCategory(category: string, query: string): BusinessTypeRecord | null {
+  const records = recordsForCategory(category)
+  if (records.length === 0) return null
+  const tokens = relevanceTokens(query)
+  if (tokens.length === 0) return records[0]
+  let best: { record: BusinessTypeRecord; score: number } | null = null
+  for (const record of records) {
+    const haystack = normalizeBusinessText([
+      record.label,
+      record.subcategory,
+      ...record.keywords,
+      ...record.tags,
+      ...record.offerings
+    ].join(' '))
+    const score = tokens.reduce((sum, token) => sum + (haystack.includes(token) ? token.length : 0), 0)
+    if (score > 0 && (!best || score > best.score)) best = { record, score }
+  }
+  return best?.record || null
+}
+
+function joinOfferings(list: string[]): string {
+  const items = list.map((item) => String(item || '').trim()).filter(Boolean)
+  if (items.length === 0) return ''
+  if (items.length === 1) return items[0]
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
+}
+
+/**
+ * Best category match for a business name, or null when nothing matches.
+ * Uses the big offline business database (curated types + archetypes +
+ * taxonomy), then falls back to the original 18 category keyword hints.
+ */
 export function detectCategoryFromName(name: string): string | null {
   const text = wordsOf(name)
   if (!text.trim()) return null
+  const resolved = resolveBusinessType({ name })
+  if (resolved) {
+    const category = canonicalCategory(resolved.category)
+    if (category) return category
+  }
   let best: { category: string; score: number } | null = null
   for (const hint of CATEGORY_HINTS) {
     const score = hint.keywords.reduce((total, keyword) => total + (hasKeyword(text, keyword) ? 1 : 0), 0)
@@ -215,24 +320,55 @@ export function detectCategoryFromName(name: string): string | null {
   return best ? best.category : null
 }
 
-function unique(values: Array<string | null | undefined>): string[] {
-  return Array.from(new Set(values.filter((value): value is string => !!value)))
-}
-
 export function suggestBusinessDetails(input: SuggestionInput): BusinessDetailSuggestions {
-  const category = input.category || 'Other'
+  const currentCategory = canonicalCategory(input.category) || 'Other'
   const detected = detectCategoryFromName(input.name)
-  const related = RELATED_CATEGORIES[detected || category] || []
-  const categories = unique([detected, category, ...related]).slice(0, 4)
-  const directorySubcategories = categoryInfo(category)?.subcategories || []
-  const hasLegacySuggestions = Boolean(SUBCATEGORIES[category])
-  // Keep the original QuickFind suggestions first for existing categories;
-  // directory-driven categories use their full scraped subcategory list.
+  const requirement = String(input.requirement || '').trim()
+  // Requirement/name resolution comes from the big offline business database:
+  // 111 curated Indian business types, 38 archetypes and the 86-category /
+  // 2,400+ subcategory marketplace taxonomy. Explicit category choices win.
+  const resolved = (requirement || input.name.trim())
+    ? resolveBusinessType({
+        name: input.name,
+        requirement,
+        category: currentCategory
+      })
+    : null
+  const resolvedCategory = canonicalCategory(resolved?.category)
+  const locked = Boolean(input.categoryLocked && categoryInfo(input.category))
+  const targetCategory = locked
+    ? currentCategory
+    : (resolvedCategory || detected || currentCategory)
+  const resolvedMatchesTarget = Boolean(resolvedCategory && resolvedCategory === targetCategory)
+  const query = [input.name, requirement, input.subcategory].filter(Boolean).join(' ')
+
+  const directorySubcategories = categoryInfo(targetCategory)?.subcategories || []
+  const hasLegacySuggestions = Boolean(SUBCATEGORIES[targetCategory])
+  const matchedRecord =
+    (resolvedMatchesTarget ? resolved?.record || null : null) ||
+    bestRecordForCategory(targetCategory, query)
+  const fallbackRecord = !matchedRecord && !hasLegacySuggestions
+    ? defaultRecordForCategory(targetCategory)
+    : null
+  const record = matchedRecord || fallbackRecord
+
+  const related = RELATED_CATEGORIES[targetCategory] || []
+  const categories = unique([
+    targetCategory,
+    resolvedCategory && resolvedCategory !== targetCategory ? resolvedCategory : null,
+    detected && detected !== targetCategory ? detected : null,
+    ...related
+  ]).slice(0, 5)
+
+  const tokens = relevanceTokens(query)
   const subcategories = unique([
-    ...(SUBCATEGORIES[category] || []),
-    ...directorySubcategories
-  ]).slice(0, 6)
-  const displayCategory = category === 'Others' || category === 'Other' ? 'local' : category.toLowerCase()
+    resolvedMatchesTarget && !locked ? resolved?.subcategory : null,
+    record?.subcategory,
+    ...(SUBCATEGORIES[targetCategory] || []),
+    ...rankSubcategories(directorySubcategories, tokens)
+  ]).slice(0, 12)
+
+  const displayCategory = targetCategory === 'Others' || targetCategory === 'Other' ? 'local' : targetCategory.toLowerCase()
   const directoryWords = displayCategory
     .split(/[^a-z0-9]+/)
     .filter((word) => word.length >= 3 && !['and', 'the', 'for', 'with'].includes(word))
@@ -245,21 +381,44 @@ export function suggestBusinessDetails(input: SuggestionInput): BusinessDetailSu
         'quality products'
       ]).slice(0, 8)
     : []
-  const tags = (TAGS[category] || (directoryTags.length > 0 ? directoryTags : DEFAULT_TAGS)).slice(0, 8)
-  const directoryOfferings = !hasLegacySuggestions && directorySubcategories.length > 0
-    ? (category === 'Others'
-        ? DEFAULT_OFFERINGS
-        : `${category.toLowerCase()} products and services`)
-    : ''
-  const offerings = OFFERINGS[category] || directoryOfferings || DEFAULT_OFFERINGS
+  const tags = unique(
+    record
+      ? record.tags
+      : TAGS[targetCategory] || (directoryTags.length > 0 ? directoryTags : DEFAULT_TAGS)
+  ).slice(0, 10)
+
+  const offerings = record?.offerings?.length
+    ? joinOfferings(record.offerings)
+    : OFFERINGS[targetCategory] ||
+      (!hasLegacySuggestions && directorySubcategories.length > 0 && targetCategory !== 'Others'
+        ? `${targetCategory.toLowerCase()} products and services`
+        : DEFAULT_OFFERINGS)
+
   const city = String(input.city || '').trim()
   const place = city ? ` in ${city}` : ''
   const name = String(input.name || '').trim() || 'Your business'
-  const article = /^[aeiou]/i.test(displayCategory) ? 'an' : 'a'
+  const rawLabel = record?.label
+    ? record.label.replace(/&/g, 'and')
+    : (resolvedMatchesTarget && resolved?.label ? resolved.label.replace(/&/g, 'and') : displayCategory)
+  const businessLabel = rawLabel.charAt(0).toLowerCase() + rawLabel.slice(1)
+  const article = /^[aeiou]/i.test(businessLabel) ? 'an' : 'a'
   const descriptions = [
-    `${name} is ${article} ${displayCategory} business${place}. We offer ${offerings} with quality you can trust, friendly service and fair prices. Visit us or call to know more.`,
+    `${name} is ${article} ${businessLabel}${place}. We offer ${offerings} with quality you can trust, friendly service and fair prices. Visit us or call to know more.`,
     `Looking for ${offerings}${place}? ${name} brings you a carefully chosen range, honest pricing and quick service. Get in touch for orders, availability and enquiries.`,
     `${name} serves customers${place} with ${offerings}. From everyday needs to special requests, we focus on quality, value and a service you can rely on.`
   ]
-  return { categories, subcategories, tags, descriptions }
+
+  const detectedType = record?.label || (resolvedMatchesTarget ? resolved?.label : '') || resolved?.label || undefined
+
+  return {
+    categories,
+    subcategories,
+    tags,
+    descriptions,
+    ...(detectedType ? { detectedType } : {}),
+    ...(resolved ? { archetypeId: resolved.archetypeId } : {})
+  }
 }
+
+/** Searchable curated business types, re-exported for autocomplete UIs/tests. */
+export { CURATED_BUSINESS_TYPES }

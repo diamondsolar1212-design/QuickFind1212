@@ -39,7 +39,7 @@ import { autoSiteContent, type AutoContent } from '@/lib/website-autocontent'
 import { generateRequirementContent } from '@/lib/website-requirement-content'
 import { sanitizeStudio, type SiteStudio } from '@/lib/templates/shared'
 import { AiContentPanel } from './AiContentPanel'
-import { AutoDetailsPanel } from './AutoDetailsPanel'
+import { AiWebsiteStudio } from './AiWebsiteStudio'
 import { SITE_TEMPLATES, templateById } from './templateCatalog'
 import { ScaledSiteFrame, TemplateThumb } from './SitePreviewFrame'
 import { toast } from 'sonner'
@@ -295,8 +295,9 @@ export function ListBusinessModal({ open, onClose }: Props) {
   // The exact sample catalogue auto-create wrote last. If the provider has not
   // edited it, a category change regenerates fresh samples for the new trade.
   const [autoSampleJson, setAutoSampleJson] = useState<string | null>(null)
-  // Chooser for the auto-generated description / category / subcategory / tags.
-  const [showSuggestions, setShowSuggestions] = useState(false)
+  // Combined AI Website Studio: 1) theme, 2) name/category/description,
+  // 3) AI builds the complete website.
+  const [studioPhase, setStudioPhase] = useState<1 | 2 | 3>(1)
   // True once the provider chooses a category by hand, so auto-detect does not
   // overwrite their choice on the next auto-create click.
   const [categoryPicked, setCategoryPicked] = useState(false)
@@ -310,8 +311,6 @@ export function ListBusinessModal({ open, onClose }: Props) {
   const [profileImage, setProfileImage] = useState('')
   const [galleryImages, setGalleryImages] = useState<string[]>([])
   const [stockPhotos, setStockPhotos] = useState<StockPhoto[]>([])
-  const [assetDesign, setAssetDesign] = useState<SiteAssetDesign | null>(null)
-  const [assetNote, setAssetNote] = useState('')
   const [liveTracking, setLiveTracking] = useState(false)
   // True once the provider picks a template by hand; until then the template
   // follows the category chosen in the Business Details step.
@@ -379,7 +378,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
   // with appointment booking" or "saree boutique" is recognised for every kind
   // of Indian business instead of staying on the default Grocery category.
   const requirementCategory = !categoryPicked && contentRequirement.trim()
-    ? detectRequirementArchetype(contentRequirement)?.category || null
+    ? detectRequirementArchetype(contentRequirement)?.category || detectCategoryFromName(contentRequirement)
     : null
   const detectedCategory = requirementCategory || (!categoryPicked && form.name.trim() ? detectCategoryFromName(form.name) : null)
   if (detectedCategory && detectedCategory !== form.category) {
@@ -573,7 +572,6 @@ export function ListBusinessModal({ open, onClose }: Props) {
   // business details so the preview always matches the listing.
   const requirementOptions = useMemo(() => {
     const requirement = contentRequirement.trim()
-    if (!requirement) return []
     return generateRequirementContent(
       {
         name: form.name,
@@ -756,10 +754,13 @@ export function ListBusinessModal({ open, onClose }: Props) {
       suggestBusinessDetails({
         name: form.name,
         category: form.category,
+        subcategory: form.subcategory,
         city: form.city,
-        state: form.state
+        state: form.state,
+        requirement: contentRequirement,
+        categoryLocked: categoryPicked
       }),
-    [form.name, form.category, form.city, form.state]
+    [form.name, form.category, form.subcategory, form.city, form.state, contentRequirement, categoryPicked]
   )
 
   // Template-grid previews use the same live business details as the main
@@ -1221,8 +1222,6 @@ export function ListBusinessModal({ open, onClose }: Props) {
     setAiStep(3)
     const assets = await loadSiteAssets()
     setStockPhotos(assets.photos)
-    setAssetDesign(assets.design)
-    setAssetNote(assets.note)
     await wait(240)
     const design = uploadedImageCount > 0
       ? autoDesign
@@ -1310,34 +1309,59 @@ export function ListBusinessModal({ open, onClose }: Props) {
   // Fills the form with the best suggestions for the current name/category.
   // Only empty fields are filled, so anything the provider typed is preserved.
   const applyTopSuggestions = () => {
-    const detected = !categoryPicked && form.name.trim() ? detectCategoryFromName(form.name) : null
-    const targetCategory = detected || form.category
+    const requirement = contentRequirement.trim()
     const next = suggestBusinessDetails({
       name: form.name,
-      category: targetCategory,
+      category: form.category,
       city: form.city,
-      state: form.state
+      state: form.state,
+      requirement,
+      categoryLocked: categoryPicked
     })
+    const targetCategory = categoryPicked
+      ? form.category
+      : (next.categories[0] || detectCategoryFromName(form.name) || form.category)
+    const chosen = targetCategory === next.categories[0]
+      ? next
+      : suggestBusinessDetails({
+          name: form.name,
+          category: targetCategory,
+          city: form.city,
+          state: form.state,
+          requirement,
+          categoryLocked: true
+        })
     setForm((current) => {
       const patch: typeof current = { ...current }
       if (targetCategory !== current.category) patch.category = targetCategory
-      if (!current.subcategory.trim()) patch.subcategory = next.subcategories[0] || ''
-      if (!current.description.trim()) patch.description = next.descriptions[0] || ''
-      if (!current.tags.trim()) patch.tags = next.tags.slice(0, 4).join(', ')
+      if (!current.subcategory.trim()) patch.subcategory = chosen.subcategories[0] || ''
+      if (!current.description.trim()) patch.description = chosen.descriptions[0] || ''
+      if (!current.tags.trim()) patch.tags = chosen.tags.slice(0, 4).join(', ')
       return patch
     })
-    return { category: targetCategory, suggestions: next }
+    return { category: targetCategory, suggestions: chosen }
   }
 
-  /** Opens the chooser with auto-generated description/category/tags options. */
-  const openAutoDetails = () => {
+  /** Fills empty details from the big business database; typed values win. */
+  const applyStudioAutoFill = () => {
     if (!form.name.trim()) {
       toast.error('Enter your business name first')
       return
     }
     const { category } = applyTopSuggestions()
-    setShowSuggestions(true)
-    toast.success(`Auto-created details for ${category} — choose what fits your business.`)
+    toast.success(`Auto-filled ${category} details from the business database - choose what fits.`)
+  }
+
+  /** Theme chosen in step 1 of the studio; later details keep this choice. */
+  const chooseStudioTemplate = (id: string) => {
+    setTemplatePicked(true)
+    update('template', id)
+  }
+
+  /** Category picked in the studio; marks it as a manual choice. */
+  const changeStudioCategory = (value: string) => {
+    setCategoryPicked(true)
+    update('category', value)
   }
 
   const chooseSuggestedCategory = (category: string) => {
@@ -1347,7 +1371,9 @@ export function ListBusinessModal({ open, onClose }: Props) {
       name: form.name,
       category,
       city: form.city,
-      state: form.state
+      state: form.state,
+      requirement: contentRequirement,
+      categoryLocked: true
     })
     setForm((current) => {
       const currentTags = current.tags.split(',').map((tag) => tag.trim()).filter(Boolean)
@@ -1390,31 +1416,19 @@ export function ListBusinessModal({ open, onClose }: Props) {
     update('description', description)
   }
 
-  const useSuggestedDetails = () => {
-    setShowSuggestions(false)
-    handleAutoCreate(false)
-  }
-
-  const publishSuggestedDetails = () => {
-    setShowSuggestions(false)
-    handleAutoCreate(true)
-  }
-
   const reset = () => {
     setStep(1)
     setSuccess(null)
     setProfileImage('')
     setGalleryImages([])
     setStockPhotos([])
-    setAssetDesign(null)
-    setAssetNote('')
     setLiveTracking(false)
     setTemplatePicked(false)
     setAutoCreated(false)
     setAutoSampleJson(null)
     setCopyAuto(false)
     setLinksAuto(false)
-    setShowSuggestions(false)
+    setStudioPhase(1)
     setCategoryPicked(false)
     setTemplateCategory('')
     setContentRequirement('')
@@ -2103,147 +2117,53 @@ export function ListBusinessModal({ open, onClose }: Props) {
                 <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-5">
                   <div className="space-y-4 min-w-0">
                   <h3 className="font-serif font-semibold text-lg">{t('list_step2')}</h3>
-                  {/* One-click of the whole website from the business details */}
-                  <div className="rounded-xl border border-brand/30 bg-gradient-to-r from-brand-soft/50 via-brand-soft/20 to-transparent p-3">
-                    <div className="flex items-start gap-2.5">
-                      <span className="w-8 h-8 rounded-full bg-brand text-brand-foreground flex items-center justify-center shrink-0">
-                        <Sparkles className="w-4 h-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-sm font-semibold">Auto-create your website</div>
-                        <p className="text-[11px] leading-snug text-muted-foreground mt-0.5">
-                          Builds the complete site from your business name, category and details — template, theme,
-                          hero photos, sample products and page copy. You can fine-tune everything afterwards.
-                        </p>
-                      </div>
-                    </div>
-                    {/* The director's read on the business, shown before the build. */}
-                    <div className="mt-2.5 sm:pl-[42px] space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold text-brand">
-                          <Sparkles className="w-3 h-3" />
-                          {direction.label}
-                        </span>
-                        <span className="text-[10px] font-medium text-muted-foreground">
-                          {Math.round(direction.confidence * 100)}% match
-                        </span>
-                        <span className="text-[10px] text-muted-foreground">
-                          · {templateChoices.length} premium templates ready
-                        </span>
-                      </div>
-                      <p className="text-[10px] leading-snug text-muted-foreground">{direction.reason}</p>
-                      <div className="flex flex-wrap gap-1 text-[10px] text-muted-foreground">
-                        {direction.offerings.length > 0 && (
-                          <span className="rounded-full border border-border bg-background px-1.5 py-0.5">
-                            {direction.offerings.length} tailored offerings
-                          </span>
-                        )}
-                        {direction.highlights.length > 0 && (
-                          <span className="rounded-full border border-border bg-background px-1.5 py-0.5">
-                            {direction.highlights.length} trust points
-                          </span>
-                        )}
-                        {direction.process.length > 0 && (
-                          <span className="rounded-full border border-border bg-background px-1.5 py-0.5">
-                            {direction.process.length} process steps
-                          </span>
-                        )}
-                        {direction.faq.length > 0 && (
-                          <span className="rounded-full border border-border bg-background px-1.5 py-0.5">
-                            {direction.faq.length} trade FAQs
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap gap-1">
-                        {[recommendedTemplate, ...templateChoices.map((choice) => choice.id).filter((id) => id !== recommendedTemplate)]
-                          .slice(0, 5)
-                          .map((id, index) => {
-                            const choice = templateById(id)
-                            if (!choice) return null
-                            const active = form.template === id
-                            return (
-                              <button
-                                key={id}
-                                type="button"
-                                onClick={() => {
-                                  setTemplatePicked(true)
-                                  update('template', id)
-                                  toast.success(`${choice.category} template selected — preview updates instantly.`)
-                                }}
-                                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium transition-colors ${
-                                  active
-                                    ? 'border-brand bg-brand text-brand-foreground'
-                                    : 'border-border bg-background text-foreground hover:border-brand/50 hover:bg-brand-soft/30'
-                                }`}
-                              >
-                                {index === 0 && <Sparkles className="w-2.5 h-2.5" />}
-                                {choice.category}
-                              </button>
-                            )
-                          })}
-                      </div>
-                      {assetNote && (
-                        <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-2 py-1.5 text-[10px] leading-snug text-emerald-800">
-                          <div className="flex items-start gap-1.5">
-                            <Images className="w-3 h-3 mt-0.5 shrink-0" />
-                            <span>{assetNote}</span>
-                          </div>
-                          {assetDesign && (
-                            <div className="mt-1 flex flex-wrap items-center gap-1.5 pl-[18px]">
-                              <span className="font-semibold">{assetDesign.label}</span>
-                              {[assetDesign.palette.accent, assetDesign.palette.ink, assetDesign.palette.surface, assetDesign.palette.background].map((color, i) => (
-                                <span
-                                  key={`${color}-${i}`}
-                                  className="inline-block h-2.5 w-2.5 rounded-full border border-black/10"
-                                  style={{ background: color }}
-                                />
-                              ))}
-                              <span className="text-emerald-700/80">palette &amp; typography applied</span>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 mt-2.5 sm:pl-[42px]">
-                      <Button
-                        size="sm"
-                        onClick={openAutoDetails}
-                        className="bg-brand hover:bg-brand/90 text-brand-foreground h-8"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 mr-1" />
-                        Auto-create website
-                      </Button>
-                      <span className="text-[10px] text-muted-foreground">
-                        Pick from ready-made options for description, category, subcategory and keywords.
-                      </span>
-                    </div>
-                  </div>
-                  {showSuggestions && (
-                    <AutoDetailsPanel
-                      suggestions={detailSuggestions}
-                      category={form.category}
-                      subcategory={form.subcategory}
-                      tags={form.tags}
-                      description={form.description}
-                      submitting={submitting}
-                      onCategory={chooseSuggestedCategory}
-                      onSubcategory={chooseSuggestedSubcategory}
-                      onToggleTag={toggleSuggestedTag}
-                      onDescription={chooseSuggestedDescription}
-                      onContinue={useSuggestedDetails}
-                      onPublish={publishSuggestedDetails}
-                      onClose={() => setShowSuggestions(false)}
-                    />
-                  )}
-                  <AiContentPanel
+                  <AiWebsiteStudio
+                    phase={studioPhase}
+                    onPhaseChange={setStudioPhase}
+                    templates={templateChoices}
+                    totalTemplates={SITE_TEMPLATES.length}
+                    templateCategories={templateCategories}
+                    selectedTemplate={form.template}
+                    recommendedTemplate={recommendedTemplate}
+                    templateCategory={templateCategory}
+                    businessTemplateCategory={businessTemplateCategory}
+                    onTemplateCategoryChange={setTemplateCategory}
+                    onSelectTemplate={chooseStudioTemplate}
+                    thumbSeed={thumbSeed}
+                    name={form.name}
+                    onNameChange={(value) => update('name', value)}
+                    category={form.category}
+                    onCategoryChange={changeStudioCategory}
+                    subcategory={form.subcategory}
+                    onSubcategoryChange={(value) => update('subcategory', value)}
+                    subcategoryOptions={subcategoryOptions}
+                    description={form.description}
+                    onDescriptionChange={(value) => update('description', value)}
+                    tags={form.tags}
+                    onTagsChange={(value) => update('tags', value)}
                     requirement={contentRequirement}
                     onRequirementChange={setContentRequirement}
-                    options={requirementOptions}
-                    selectedId={selectedRequirementOption?.id || ''}
-                    onSelect={setSelectedContentOptionId}
-                    onApply={applyRequirementContent}
-                    compact
+                    suggestions={detailSuggestions}
+                    onUseSuggestedCategory={chooseSuggestedCategory}
+                    onUseSuggestedSubcategory={chooseSuggestedSubcategory}
+                    onUseSuggestedDescription={chooseSuggestedDescription}
+                    onToggleSuggestedTag={toggleSuggestedTag}
+                    onAutoFillDetails={applyStudioAutoFill}
+                    direction={direction}
+                    contentOptions={requirementOptions}
+                    selectedContentOptionId={selectedRequirementOption?.id || ''}
+                    onSelectContentOption={setSelectedContentOptionId}
+                    onGenerate={(publish) => handleAutoCreate(publish)}
+                    submitting={submitting}
+                    aiBuilding={aiStep >= 0}
+                    autoCreated={autoCreated}
                   />
+                  <div className="flex items-center gap-2 pt-1">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      Manual details
+                    </span>
+                    <span className="h-px flex-1 bg-border" />
+                  </div>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="sm:col-span-2">
                       <Label>{t('list_field_businessName')} *</Label>
@@ -2748,7 +2668,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                   )}
                 </div>
                 <div className="flex items-center gap-3">
-                  {step === 2 && totalImages < MIN_IMAGES && (
+                  {step === 2 && !autoCreated && totalImages < MIN_IMAGES && (
                     <span className="text-[11px] font-medium text-amber-600 text-right">
                       Add {MIN_IMAGES - totalImages} more image{MIN_IMAGES - totalImages === 1 ? '' : 's'} to continue
                     </span>
@@ -2759,7 +2679,7 @@ export function ListBusinessModal({ open, onClose }: Props) {
                       className="bg-brand hover:bg-brand/90 text-brand-foreground"
                       disabled={
                         (step === 1 && (!form.name || !form.description)) ||
-                        (step === 2 && totalImages < MIN_IMAGES)
+                        (step === 2 && !autoCreated && totalImages < MIN_IMAGES)
                       }
                     >
                       {t('list_next')}

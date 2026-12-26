@@ -14,6 +14,7 @@ import {
   type AutoContentOptions
 } from './website-autocontent'
 import { detectRequirementArchetype, directBusinessWebsite } from './site-engine/ai-director'
+import { resolveBusinessType } from './business-database'
 
 export interface RequirementContentInput extends AutoContentInput {
   /** Free-form brief typed by the provider (English or Hinglish). */
@@ -537,24 +538,63 @@ export function generateRequirementContent(
   // "Grocery & Essentials", so without this every brief would inherit grocery
   // copy, products and tone regardless of the business the provider described.
   const requirementMatch = detectRequirementArchetype(requirement)
+  // Some trades (old age homes, astrologers, marble dealers) are recognised
+  // more precisely by the curated business database than by the broad
+  // archetype vocabulary. Use that resolution instead of inheriting the
+  // wizard's default Grocery category.
+  const resolved = !requirementMatch && requirement
+    ? resolveBusinessType({
+        name: input.name,
+        requirement,
+        category: input.category,
+        subcategory: input.subcategory,
+        tags: input.tags,
+        description: input.description
+      })
+    : null
+  const resolvedCategory = resolved?.record || resolved?.source === 'record' || resolved?.source === 'requirement'
+    ? resolved?.category || null
+    : null
   let effectiveInput: RequirementContentInput = input
   let effectiveOptions: AutoContentOptions = options
-  if (requirementMatch) {
+  let detectedType = requirementMatch?.label || ''
+  if (requirementMatch || resolvedCategory) {
+    const category = requirementMatch?.category || resolvedCategory || input.category
+    const subcategory = resolved?.subcategory || input.subcategory
     const direction = directBusinessWebsite({
       name: input.name,
-      category: requirementMatch.category,
-      subcategory: input.subcategory,
+      category,
+      subcategory,
       tags: input.tags,
       description: input.description,
       requirement,
       city: input.city,
       state: input.state
     })
-    effectiveInput = { ...input, category: requirementMatch.category }
-    effectiveOptions = { ...options, ...direction.content, kindLabel: direction.label }
+    effectiveInput = { ...input, category, subcategory }
+    effectiveOptions = {
+      ...options,
+      ...direction.content,
+      kindLabel: resolved?.label || requirementMatch?.label || direction.label
+    }
+    // When the curated record is more specific than the broad archetype
+    // (old age home, astrologer), write its tagline from the record's actual
+    // offerings instead of the generic archetype line.
+    if (resolved?.record && !requirementMatch && resolved.record.offerings.length > 0) {
+      const recordOfferings = resolved.record.offerings.slice(0, 3).join(', ')
+      effectiveOptions = {
+        ...effectiveOptions,
+        rule: {
+          ...(effectiveOptions.rule || {}),
+          tagline: `${resolved.record.label}: ${recordOfferings}.`
+        }
+      }
+    }
+    detectedType = resolved?.label || requirementMatch?.label || direction.label
   }
-  const detectedType = requirementMatch?.label || clean(effectiveOptions.kindLabel, 80)
-  const base = requirementMatch
+  if (!detectedType) detectedType = clean(effectiveOptions.kindLabel, 80)
+  const matchedTrade = Boolean(requirementMatch || resolvedCategory)
+  const base = matchedTrade
     ? autoSiteContent(effectiveInput, effectiveOptions)
     : (baseContent || autoSiteContent(effectiveInput, effectiveOptions))
   const cues = detectCues(requirement)

@@ -56,7 +56,7 @@ export interface DirectorInput {
   state?: string | null
 }
 
-interface Archetype {
+export interface Archetype {
   id: string
   label: string
   keywords: string[]
@@ -1420,8 +1420,7 @@ const REQUIREMENT_ARCHETYPE_KEYWORDS: Record<string, string[]> = {
   jewellery: [
     'jewellery', 'jewelry', 'jeweller', 'gold', 'sona', 'silver', 'chandi', 'diamond', 'heera',
     'ornament', 'watch', 'imitation jewellery', 'artificial jewellery', 'bridal jewellery', 'gems',
-    'gemstone', 'ratna', 'kundan', 'polki', 'bangles', 'necklace', 'ring', 'astrologer', 'astrology',
-    'jyotish', 'kundli', 'horoscope', 'janam kundli', 'gem stone consultant'
+    'gemstone', 'ratna', 'kundan', 'polki', 'bangles', 'necklace', 'ring', 'gem stone consultant'
   ],
   'beauty-salon': [
     'salon', 'saloon', 'beauty parlour', 'beauty parlor', 'parlour', 'parlor', 'makeup', 'hair', 'haircut',
@@ -1460,7 +1459,7 @@ const REQUIREMENT_ARCHETYPE_KEYWORDS: Record<string, string[]> = {
   ],
   'interior-design': [
     'interior', 'interior designer', 'interior decorator', 'architect', 'architecture', 'renovation',
-    'modular kitchen', 'wardrobe', 'false ceiling', 'home decorator', 'turnkey interior', 'vastu',
+    'modular kitchen', 'wardrobe', 'false ceiling', 'home decorator', 'turnkey interior',
     '3d design', 'interior design'
   ],
   'construction-materials': [
@@ -1486,9 +1485,10 @@ const REQUIREMENT_ARCHETYPE_KEYWORDS: Record<string, string[]> = {
     'mobile recharge', 'computer sales', 'mobile accessories', 'home appliances'
   ],
   'software-digital': [
-    'software', 'website', 'web design', 'web development', 'app development', 'digital marketing',
-    'seo', 'social media', 'it company', 'erp', 'crm', 'cloud', 'hosting', 'cyber cafe',
-    'billing software', 'graphic design', 'website design', 'it services', 'call center',
+    'software', 'software company', 'software services', 'website', 'web design', 'web development',
+    'website development', 'website design', 'app development', 'mobile app', 'digital marketing',
+    'seo', 'social media', 'it company', 'it services', 'it solutions', 'erp', 'crm', 'cloud',
+    'hosting', 'cyber cafe', 'billing software', 'graphic design', 'call center',
     'call centre', 'bpo', 'kpo', 'data entry', 'back office'
   ],
   'b2b-industrial': [
@@ -1621,7 +1621,7 @@ const REQUIREMENT_STRONG_SIGNALS: Record<string, RegExp> = {
   'cafe-bakery': /\b(cafe|coffee shop|bakery|bakehouse|pastry|ice cream parlour|ice cream parlor|juice corner|tea stall)\b/i,
   sweets: /\b(sweet shop|mithai|halwai|namkeen shop|confectionery)\b/i,
   fashion: /\b(boutique|saree|sari|sarees|garments?|tailor|tailoring|darzi|silai|fashion|textile|lehenga|kurta|readymade|clothes|kapda|kapde|uniform|footwear)\b/i,
-  jewellery: /\b(jewellery|jewelry|jeweller|gold shop|silver shop|gold jewellery|silver jewellery|ornament|kundan|polki|bangles|diamond ring|astrologer|astrology|kundli|horoscope)\b/i,
+  jewellery: /\b(jewellery|jewelry|jeweller|gold shop|silver shop|gold jewellery|silver jewellery|ornament|kundan|polki|bangles|diamond ring)\b/i,
   'beauty-salon': /\b(salon|saloon|beauty parlour|beauty parlor|parlour|parlor|makeup|bridal makeup|mehendi|mehndi|barber)\b/i,
   'spa-wellness': /\b(spa|massage|yoga|wellness|ayurveda|ayurvedic|panchakarma)\b/i,
   'gym-fitness': /\b(gym|fitness|workout|crossfit|zumba|personal training|weight loss)\b/i,
@@ -1678,8 +1678,9 @@ function requirementArchetypeScore(archetype: Archetype, requirement: string): n
     if (strongMatch) {
       score += 16
       // The trade written first in the brief is usually its main subject
-      // ("mithai ki dukan aur gift hamper" is a sweet shop, not a gift shop).
-      if (strongMatch.index === 0) score += 3
+      // ("mithai ki dukan aur gift hamper" is a sweet shop, not a gift shop;
+      // "software company for dental clinic websites" is a software business).
+      if (strongMatch.index === 0) score += 8
     }
   }
   return score
@@ -1930,4 +1931,19 @@ export const BUSINESS_ARCHETYPES = ARCHETYPES.map((archetype) => ({
 
 export function archetypeById(id: string): Archetype | undefined {
   return BY_ID.get(id)
+}
+
+/**
+ * Everything the director knows about a trade: core keywords, playbook
+ * keywords and the wider English/Hinglish requirement vocabulary. The big
+ * business database uses this to match free-form names and briefs.
+ */
+export function archetypeKeywords(id: string): string[] {
+  const archetype = BY_ID.get(id)
+  if (!archetype) return []
+  return Array.from(new Set([
+    ...archetype.keywords,
+    ...playbookKeywords(id),
+    ...(REQUIREMENT_ARCHETYPE_KEYWORDS[id] || [])
+  ]))
 }

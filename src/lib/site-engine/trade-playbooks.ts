@@ -956,7 +956,7 @@ export const TRADE_PLAYBOOKS: Record<string, TradePlaybook> = {
       extra('Health & Awareness Camp', 'On request', 'Check-up and awareness camp with local partners.', '🩺', ['health camp', 'camp', 'awareness', 'medical camp']),
       extra('Monthly Giving', 'On request', 'Recurring support for ongoing community work.', '❤️', ['donation', 'donate', 'fund', 'charity', 'giving'])
     ],
-    keywords: ['ngo', 'trust', 'foundation', 'charity', 'social service', 'welfare', 'religious', 'temple', 'church', 'mosque', 'community', 'community centre', 'donation', 'ashram', 'old age home', 'orphanage', 'care home', 'volunteer', 'social work']
+    keywords: ['ngo', 'trust', 'foundation', 'charity', 'social service', 'welfare', 'religious', 'temple', 'church', 'mosque', 'community', 'community centre', 'donation', 'ashram', 'orphanage', 'volunteer', 'social work']
   },
 
   'solar-energy': {
